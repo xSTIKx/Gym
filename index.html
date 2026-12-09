@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Gym</title>
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gym">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Volt: black, neon lime, tall condensed numbers. Sporty, not iPhone-menu style. */
+:root{
+  --bg:#0a0a0a;--card:#141414;--card2:#1b1b1b;--line:#262626;--line2:#333;
+  --ink:#f4f4f4;--mut:#8d8d8d;--faint:#5e5e5e;
+  --acc:#c8ff2e;--acc-dim:rgba(200,255,46,.12);--on:#0a0a0a;
+  --red:#ff4d4d;
+  --disp:"Barlow Condensed","Arial Narrow",sans-serif;
+  --sans:Barlow,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* Header sits below the Dynamic Island / clock. No solid strip up there, so iPhone blurs what scrolls under it. */
+.wrap{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand{font:italic 800 34px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:8px}
+.brand svg{width:22px;height:30px;flex:none}
+.when{font:600 13px var(--sans);color:var(--mut);text-align:right;white-space:nowrap}
+.when b{display:block;color:var(--ink);font:700 15px var(--disp);letter-spacing:.06em;text-transform:uppercase}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{border:0;background:transparent;padding:10px;border-radius:7px;font:800 18px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);min-height:44px}
+.seg button.on{background:var(--acc);color:var(--on)}
+
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin-bottom:8px;scroll-snap-type:x proximity}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;scroll-snap-align:start;min-width:48px;height:48px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:800 20px/1 var(--disp);color:var(--mut);position:relative;padding:0 10px}
+.strip button small{display:block;font:600 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+.strip button.on{border-color:var(--acc);color:var(--ink);background:var(--acc-dim)}
+.strip button.on small{color:var(--acc)}
+.strip button.today::after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.days button{min-width:0;padding:0}
+
+.hero{margin:18px 0 14px;padding:18px 16px 16px;border-radius:14px;background:linear-gradient(135deg,#171a0d 0%,var(--card) 55%);border:1px solid var(--line);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-40px;top:-30px;width:150px;height:260px;background:var(--acc);opacity:.07;transform:rotate(24deg)}
+.eyebrow{font:800 14px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.hero h2{margin:8px 0 6px;font:800 clamp(38px,11vw,52px)/.95 var(--disp);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.hero p{margin:0;color:var(--mut);font-size:15px;max-width:52ch}
+.prog{display:flex;align-items:center;gap:10px;margin-top:14px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.prog b{font:800 18px/1 var(--disp);white-space:nowrap}
+.prog b span{color:var(--mut);font-weight:700}
+
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--acc-dim);border:1px solid rgba(200,255,46,.25);font-size:14.5px;margin-bottom:12px}
+.note b{color:var(--acc)}
+.sec{font:800 15px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:opacity .2s,border-color .2s}
+.step .box{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:800 16px/1 var(--sans);color:var(--on)}
+.step.done{opacity:.45}
+.step.done .box{background:var(--acc);border-color:var(--acc)}
+.step.now{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.nm{font:700 17px/1.25 var(--sans)}
+.how{color:var(--mut);font-size:14px;margin-top:3px}
+.step{align-items:center}
+.big{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.big.n1{grid-template-columns:minmax(0,1fr)}.big.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.big div{background:var(--card2);border-radius:8px;padding:8px 10px;font:800 clamp(19px,6.4vw,26px)/1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:clip}
+.big small{display:block;font:600 12px/1.25 var(--sans);color:var(--mut);margin-top:4px;white-space:normal}
+.big .k{color:var(--acc)}
+.rest{text-align:center;padding:40px 16px;color:var(--mut);border:1px dashed var(--line2);border-radius:12px}
+.rest b{display:block;font:800 30px/1 var(--disp);color:var(--ink);text-transform:uppercase;margin-bottom:6px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+summary{list-style:none;padding:14px 16px;font:800 18px/1.1 var(--disp);letter-spacing:.04em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details>div{padding:0 16px 14px;color:#cfcfcf;font-size:15px}
+details li{margin-bottom:6px}
+details a{color:var(--acc)}
+.hr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-bottom:10px}
+.hr b{font:800 18px var(--disp);color:var(--acc);text-align:right}
+.clear{display:block;margin:18px auto 0;background:transparent;border:1px solid var(--line2);color:var(--mut);border-radius:99px;padding:10px 18px;font:600 14px var(--sans);min-height:44px}
+.foot{color:var(--faint);font-size:12.5px;text-align:center;margin-top:14px}
+
+/* back to top, pull to refresh, toast */
+.totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:12;width:46px;height:46px;border-radius:50%;border:1px solid var(--acc);background:var(--card2);color:var(--acc);font:800 20px/1 var(--sans);box-shadow:0 8px 22px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+.ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:10;transform:translate(-50%,-70px);font:700 13px var(--sans);color:var(--mut);background:var(--card2);border:1px solid var(--line2);border-radius:99px;padding:6px 14px;pointer-events:none;white-space:nowrap}
+.ptr.ready{color:var(--on);background:var(--acc);border-color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;background:#222;border:1px solid var(--line2);color:var(--ink);border-radius:99px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:14px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:var(--acc);color:var(--on);font:800 14px var(--disp);letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:7px 14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ptr" id="ptr">↓ Pull more to refresh</div>
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M14 0 2 17h7l-3 13L20 11h-7l4-11z" fill="#c8ff2e"/></svg>Gym</h1>
+    <div class="when" id="when"></div>
+  </header>
+  <div class="seg" id="who"><button data-p="r">Roman</button><button data-p="m">Mariia</button></div>
+  <div class="strip" id="weeks" aria-label="Week"></div>
+  <div class="strip days" id="days" aria-label="Day"></div>
+  <div id="out"></div>
+  <div class="sec">Good to know</div>
+  <div id="help"></div>
+  <button class="clear" id="reset">Clear today's ticks</button>
+  <div class="foot" id="foot"></div>
+</div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
+
+<script>
+// New version uploaded? Reload once to get it (same as MegaSaver).
+(function () {
+  const BUILD = '20261209021500';
+  window.__BUILD = BUILD;
+  async function check() {
+    try {
+      const t = await (await fetch(location.pathname, { cache: 'reload' })).text();
+      const m = t.match(/const BUILD = '(\d+)'/);
+      if (m && m[1] !== BUILD && sessionStorage.getItem('gym-upd') !== m[1]) { sessionStorage.setItem('gym-upd', m[1]); location.reload(); }
+    } catch (e) {}
+  }
+  check();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+})();
+</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const START = new Date(2026, 11, 7); // week 1 = Mon Dec 7, 2026
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const mph = (k) => (k / 1.609).toFixed(1);
+const T = (min, k, inc, nm) => ({ t: 1, nm, min, k, inc });
+const S = (nm, how, big) => ({ nm, how, big });
+const sets = (w) => (w <= 3 || w === 8) ? 2 : 3;
+const sauna = (w) => w <= 2 ? 10 : 15;
+const warm = [T(2, 4.5, 0, 'Walk: warm-up'), T(3, 5.5, 2, 'Brisk walk: warm-up')];
+const cool = [T(3, 5.0, 0, 'Walk: cool-down'), T(2, 4.0, 0, 'Slow walk: cool-down')];
+const SAUNA = (w) => S('Sauna (with Mariia)', 'Leave watch and phone in the locker. Lower bench is cooler. Water after.', [[sauna(w) + ' min', 'max']]);
+const STRETCH = S('Stretch', '6 stretches, 30 sec each (list below)', [['5 min', 'time']]);
+const HYDRO = S('Hydromassage (with Mariia)', 'In gym clothes. Fine to keep the watch on.', [['15 min', 'max']]);
+const finish = (w) => [STRETCH, HYDRO, SAUNA(w)];
+const finishR = (w) => [STRETCH, SAUNA(w)];
+const A = [['Leg Press','Test set to find weight','12','90 sec','test'],['Leg Extension','','12','60 sec','80 lb'],['Seated Leg Curl','','10-12','60 sec','120-130 lb'],['Chest Press','Handles at mid-chest','10-12','90 sec','test'],['Lat Pulldown','Pull to upper chest','10-12','90 sec','test'],['Shoulder Press','','10-12','60 sec','test'],['Hip Abduction','Legs push out','15','45 sec','100 lb'],['Abdominal Crunch','Machine','12-15','45 sec','light']];
+const B = [['Goblet Squat','One dumbbell held at chest','10','90 sec','10-15 kg'],['Seated Row','Squeeze shoulder blades','10-12','90 sec','test'],['Dumbbell Romanian Deadlift','Flat back, push hips back','10','90 sec','2 x 10 kg'],['Pec Fly','Machine','12','60 sec','test'],['Hip Adduction','Legs squeeze in','15','45 sec','80 lb'],['Biceps Curl','Machine','12','45 sec','test'],['Triceps Pushdown','Cable with rope','12','45 sec','test'],['Dead bug','On a mat, per side','8','45 sec','body']];
+const lift = (L, w) => L.map((e) => S(e[0], e[1], [[sets(w) + ' x ' + e[2], 'sets x reps'], [e[4] === 'test' ? 'Test set' : e[4], 'start weight'], [e[3], 'rest']]));
+const TUE = [null,[12,6.0],[14,6.0],[15,6.0],[15,6.2],[17,6.2],[20,6.2],[20,6.5],[12,6.0],[22,6.3],[25,6.3],[27,6.5],[30,6.5]];
+function friMain(w) {
+  if (w <= 3) return null;
+  if (w <= 6) return [T(w === 4 ? 10 : 12, w === 6 ? 6.2 : 6.0, 1, 'Easy run'), T(10, 5.0, w === 6 ? 7 : 6, 'Incline walk')];
+  if (w === 7) return [T(15, 6.2, 1, 'Easy run')];
+  if (w === 8) return [T(10, 6.0, 1, 'Easy run')];
+  if (w === 12) return [T(15, 6.3, 1, 'Easy run')];
+  const n = { 9: 4, 10: 5, 11: 6 }[w], f = { 9: 7.0, 10: 7.2, 11: 7.5 }[w];
+  return [{ t: 1, nm: 'Intervals: ' + n + ' rounds', min: n * 3, k: f, inc: 1, how: '1 min faster at this speed, then 2 min easy at ' + mph(6.0) + ' mph (6.0 km/h). Repeat ' + n + ' times.' }];
+}
+const core = S('Core on a mat', '2 rounds: plank 30 sec, dead bug 8 per side, side plank 20 sec per side', [['10 min', 'time']]);
+function roman(w, d) {
+  const wt = sets(w) === 2 ? 'About 70 min' : 'About 85 min';
+  if (d === 'Mon') return { h: 'Weights A', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, ...lift(A, w), ...finish(w)] };
+  if (d === 'Thu') return { h: 'Weights B', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, ...lift(B, w), ...finish(w)] };
+  if (d === 'Tue' || d === 'Fri') {
+    const main = d === 'Tue' ? [T(TUE[w][0], TUE[w][1], 1, 'Easy run')] : friMain(w);
+    if (!main) return { h: 'Rest day', s: 'Friday runs start in week 4. Rest, or come for sauna only.', steps: [] };
+    const tot = 5 + main.reduce((a, x) => a + x.min, 0) + 5 + 10 + 5 + sauna(w);
+    return { h: 'Run', s: 'About ' + tot + ' min including sauna. Easy pace: you can say short sentences. Heart rate under 155.', steps: [...warm.map((x) => ({ ...x, inc: x.inc === 2 ? 1 : 0 })), ...main, ...cool, core, ...finishR(w)] };
+  }
+  if (d === 'Wed') {
+    const inc = w <= 3 ? 4 : w <= 7 ? 5 : w === 8 ? 3 : 6, mn = (w >= 4 && w <= 7) || w >= 9 ? 25 : 20;
+    return { h: 'Easy walk with Mariia', s: 'Optional. About ' + (mn + 15 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(mn, 5.0, inc, 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), ...finishR(w)] };
+  }
+  return { h: 'Rest day', s: 'Weekend off. A walk outside is a bonus.', steps: [] };
+}
+const F1 = [S('Warm-up: Thrusters','10 lb (4.5 kg) dumbbells',[['20','reps']]),S('Thrusters + Lateral raise with hold','Back to back = 1 round. Thrusters 20 lb (9 kg), raises 10 lb (4.5 kg)',[['3 rounds',''],['10 + 15','reps']]),S('Single-leg deadlift ("crane") + Band side steps','Crane 20 lb (9 kg), same leg all 15. Heavy band.',[['3 rounds',''],['15 + 10','reps']]),S('Wall push-ups + Wide-grip lat pulldown','Pulldown at 27 on the machine',[['3 rounds',''],['12 + 12','reps']]),S('Superman + Glute bridge','On a mat',[['3 rounds',''],['15 + 15','reps']])];
+const F2 = [S('Warm-up: Squats + light jump squats','Bodyweight',[['20 + 8-10','reps']]),S('Thrusters + Close reverse-grip pulldown','Thrusters 5 kg (11 lb) dumbbells, pulldown about 20 kg (45 lb)',[['4 rounds',''],['20 + ask friend','reps']]),S('Reverse lunges + Standing dumbbell press','Lunges no weight, alternating. Press 5 kg (11 lb)',[['4 rounds',''],['30 + 15','reps']]),S('Dumbbell deadlift + Straight-arm lateral raise','Deadlift about 10 kg (22 lb), raises 5 kg (11 lb)',[['4 rounds',''],['20 + 15','reps']]),S('Dead bug + Plank shoulder taps','On a mat. Taps: as many as her friend says',[['20 + ask friend','reps']])];
+function mariia(w, d) {
+  const end = [S('Stretch','Same 6 stretches as Roman (list below)',[['5 min','time']]),S('Hydromassage (with Roman)','If her membership includes it. In gym clothes.',[['15 min','max']]),S('Sauna (with Roman)','Leave watch and phone in the locker. Water after.',[['10 min','max']])];
+  const mob = S('Mobility on a mat',"2 rounds: cat-cow 8, hip circles 8 per side, glute bridge 12, child's pose 30 sec",[['10 min','time']]);
+  const glute = S('Core and glute circuit','2 rounds: glute bridge 15, bird dog 8 per side, side plank 20 sec per side, band side steps 10 per side, dead bug 8 per side',[['15 min','time']]);
+  const easy = [T(30, 4.8, 3, 'Easy incline walk (or bike 30 min)'), mob, ...end];
+  const cardio = [{ t: 1, nm: 'Cardio: bike, elliptical or incline walk', min: 30, k: 5.0, inc: 5, how: '4 min moving, 1 min slow, repeat. Speed and incline shown are for the treadmill.' }, glute, ...end];
+  if (['Mon','Wed','Fri'].includes(d)) return { h: 'Lunch + 4:30', s: "Lunch workout 40-50 min with her friend (workout 1 or 2, whichever the friend picks). At 4:30 she trains about as long as Roman, then hydromassage and sauna together.", steps: [{ sec: 'Lunch, workout 1' }, ...F1, { sec: 'Lunch, workout 2' }, ...F2, { sec: '4:30 with Roman, about 70 min' }, ...easy] };
+  if (d === 'Tue' || d === 'Thu') return { h: '4:30 with Roman', s: 'No heavy lifting today. About 75 min with recovery, so she finishes when Roman does. Breathing harder but able to talk.', steps: cardio };
+  return { h: 'Rest day', s: 'Weekend off.', steps: [] };
+}
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---- state
+const st = { p: 'r', w: 1, d: 'Mon' };
+let today, dkey, tw, td;
+function setToday() {
+  const n = new Date();
+  today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  dkey = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate();
+  tw = Math.min(12, Math.max(1, Math.floor((today - START) / 864e5 / 7) + 1));
+  td = DAYS[(today.getDay() + 6) % 7];
+}
+setToday(); st.w = tw; st.d = td;
+let ticks = {};
+try { const s = JSON.parse(localStorage.getItem('gym-who') || '{}'); if (s.p) st.p = s.p; ticks = JSON.parse(localStorage.getItem('gym-ticks') || '{}'); } catch (e) {}
+// keep ticks from the last 14 days only
+const save = () => { try { localStorage.setItem('gym-who', JSON.stringify({ p: st.p })); localStorage.setItem('gym-ticks', JSON.stringify(ticks)); } catch (e) {} };
+(function prune() { const cut = Date.now() - 14 * 864e5; for (const k of Object.keys(ticks)) { const m = k.match(/(\d{4})-(\d+)-(\d+):/); if (m && new Date(+m[1], m[2] - 1, +m[3]) < cut) delete ticks[k]; } save(); })();
+
+function stepHTML(x, i, key, nowI) {
+  if (x.sec) return '<div class="sec">' + esc(x.sec) + '</div>';
+  const done = ticks[key + i] ? ' done' : '';
+  const now = i === nowI ? ' now' : '';
+  const head = '<div class="step' + done + now + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div><div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + '</div>';
+  if (x.t) return head + '<div class="big"><div>' + x.min + '<small>min</small></div><div class="k">' + mph(x.k) + '<small>mph<br>' + x.k.toFixed(1) + ' km/h</small></div><div>' + x.inc + '%<small>incline</small></div></div></div>';
+  return head + '<div class="big n' + x.big.length + '">' + x.big.map((b) => '<div>' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</div>').join('') + '</div></div>';
+}
+const dateOf = (w, i) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + i).getDate();
+function render() {
+  $('when').innerHTML = '<b>' + today.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }) + '</b>Week ' + tw + ' of 12';
+  document.querySelectorAll('#who button').forEach((b) => b.classList.toggle('on', b.dataset.p === st.p));
+  $('weeks').innerHTML = Array.from({ length: 12 }, (_, i) => '<button data-w="' + (i + 1) + '" class="' + (st.w === i + 1 ? 'on ' : '') + (tw === i + 1 ? 'today' : '') + '">' + (i + 1) + '<small>wk</small></button>').join('');
+  $('days').innerHTML = DAYS.map((d, i) => '<button data-d="' + d + '" class="' + (st.d === d ? 'on ' : '') + (td === d && tw === st.w ? 'today' : '') + '">' + dateOf(st.w, i) + '<small>' + d + '</small></button>').join('');
+  const r = (st.p === 'r' ? roman : mariia)(st.w, st.d);
+  const key = st.p + st.w + st.d + dkey + ':';
+  const real = r.steps.map((x, i) => x.sec ? -1 : i).filter((i) => i >= 0);
+  const doneN = real.filter((i) => ticks[key + i]).length;
+  const nowI = real.find((i) => !ticks[key + i]);
+  const isToday = st.w === tw && st.d === td;
+  let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '') + '</div><h2>' + esc(r.h) + '</h2><p>' + esc(r.s) + '</p>' +
+    (real.length ? '<div class="prog"><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div><b>' + doneN + '<span> / ' + real.length + '</span></b></div>' : '') + '</div>';
+  if (st.p === 'r' && (st.d === 'Tue' || st.d === 'Fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. Heart rate over 155: slow down 0.3 mph or walk 1 min.</span></div>';
+  h += r.steps.map((x, i) => stepHTML(x, i, key, nowI)).join('');
+  if (!r.steps.length) h += '<div class="rest"><b>Recover</b>Nothing planned today.</div>';
+  $('out').innerHTML = h; $('out').dataset.key = key;
+  $('foot').textContent = 'Plan updated Dec 8, 2026 · app build ' + window.__BUILD;
+}
+
+$('help').innerHTML = `
+<details><summary>Stretches · 5 min</summary><div><p>Muscles are warm, so it is the easiest time to keep hips, legs and chest from getting stiff. Hold at mild tightness, never pain.</p><ol>
+<li><b>Front thigh:</b> stand, hold the wall, pull one heel to your butt. 30 sec per leg.</li>
+<li><b>Back thigh:</b> sit, one leg straight, reach toward your toes. 30 sec per leg.</li>
+<li><b>Hip front:</b> kneel on one knee, push hips forward gently. 30 sec per side.</li>
+<li><b>Calf:</b> hands on the wall, one leg back, heel down. 30 sec per leg.</li>
+<li><b>Chest:</b> forearm on a post, turn your body away. 30 sec per side.</li>
+<li><b>Back:</b> kneel, sit back on your heels, arms forward on the mat. 30 sec.</li></ol></div></details>
+<details><summary>Heart rate · Roman</summary><div><div class="hr">
+<span>Warm-up walk</span><b>105-120</b><span>Easy run</span><b>120-155</b><span>Fast minutes (weeks 9-11)</span><b>150-170</b><span>Cool-down</span><b>below 120</b><span>Wednesday walk</span><b>105-130</b></div>
+<p>Over 170: slow down or walk 1 min until under 150. Chest pain, fainting, or a racing heart that won't slow with rest: call 911. Dizziness or skipping heartbeat: see a doctor (Health Links nurse line 204-788-8200).</p></div></details>
+<details><summary>Picking weights</summary><div><ul>
+<li><b>Test set:</b> set the pin about one third down the stack, do 10 reps. Easy? 1-2 plates heavier. Couldn't finish? 1-2 lighter.</li>
+<li><b>Going up:</b> when every set hits the top reps, one plate heavier next time.</li>
+<li><b>Sets:</b> 2 in weeks 1-3 and 8, 3 in the other weeks.</li>
+<li><b>Machine taken?</b> Do the next one and come back.</li></ul></div></details>
+<details><summary>Why it's built this way</summary><div><ul>
+<li>Whole body twice a week: training each muscle twice a week grows it more than once (<a href="https://pubmed.ncbi.nlm.nih.gov/27102172/">Schoenfeld 2016</a>); ACSM says all major muscles at least 2 days a week (<a href="https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf">ACSM 2026</a>).</li>
+<li>Runs on their own days: fresh legs for both. If you ever do both in one visit, weights first (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5752732/">Eddens 2017</a>).</li>
+<li>Sauna max 15-20 min, water after (<a href="https://www.harvardhealth.org/healthy-aging-and-longevity/saunas-and-your-health">Harvard Health</a>). Hydromassage max 15 min (<a href="https://dahlc.mayoclinic.org/?p=2784">Mayo Clinic</a>).</li></ul></div></details>`;
+
+// ---- toast
+let toastT;
+function toast(msg, undo) {
+  $('toastMsg').textContent = msg;
+  const b = $('toastBtn'); b.hidden = !undo; b.onclick = () => { hide(); undo && undo(); };
+  $('toast').classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(hide, 4000);
+  function hide() { $('toast').classList.remove('show'); }
+}
+
+// ---- events
+$('who').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.p = b.dataset.p; save(); render(); } });
+$('weeks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.w = +b.dataset.w; render(); } });
+$('days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.d = b.dataset.d; render(); } });
+const tog = (e) => {
+  const s = e.target.closest('.step'); if (!s || e.target.closest('a')) return;
+  const k = $('out').dataset.key + s.dataset.i;
+  if (ticks[k]) delete ticks[k]; else ticks[k] = 1;
+  save(); render();
+};
+$('out').addEventListener('click', tog);
+$('out').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(e); } });
+$('reset').addEventListener('click', () => {
+  const old = Object.assign({}, ticks);
+  let n = 0; for (const k of Object.keys(ticks)) if (k.includes(dkey + ':')) { delete ticks[k]; n++; }
+  save(); render();
+  toast(n ? 'Cleared ' + n + ' ticks' : 'Nothing to clear', n ? () => { ticks = old; save(); render(); } : null);
+});
+function centerOn(stripId) { const b = document.querySelector('#' + stripId + ' .on'); if (b) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+
+// ---- back to top (tapping the very top of the iPhone screen also works, because the whole page scrolls)
+const totop = $('totop');
+window.addEventListener('scroll', () => totop.classList.toggle('show', window.scrollY > 500), { passive: true });
+totop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+// ---- new day while the app stayed open: jump to today
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const old = dkey; setToday();
+  if (dkey !== old) { st.w = tw; st.d = td; render(); centerOn('weeks'); }
+});
+
+// ---- pull down at the top of the page to refresh (a long, deliberate pull; a small one does nothing)
+(function () {
+  const ind = $('ptr'), PULL = 170;
+  let y0 = null, d = 0;
+  const reset = () => { ind.style.transition = 'transform .2s'; ind.style.transform = ''; ind.classList.remove('ready'); setTimeout(() => { ind.style.transition = ''; }, 220); };
+  window.addEventListener('touchstart', (e) => { y0 = window.scrollY <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; d = 0; }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (y0 == null) return;
+    d = e.touches[0].clientY - y0;
+    if (d <= 0 || window.scrollY > 0) { d = 0; ind.style.transform = ''; return; }
+    ind.style.transform = d < 50 ? '' : 'translate(-50%,' + (-70 + Math.min(d - 50, 160) * 0.55) + 'px)';
+    ind.classList.toggle('ready', d > PULL);
+    ind.textContent = d > PULL ? '↻ Release to refresh' : '↓ Pull more to refresh';
+  }, { passive: true });
+  window.addEventListener('touchend', () => {
+    if (y0 == null) return;
+    if (d > PULL) { ind.textContent = '↻ Refreshing…'; setTimeout(() => location.reload(), 150); }
+    else reset();
+    y0 = null; d = 0;
+  }, { passive: true });
+})();
+
+render();
+centerOn('weeks');
+}
+</script>
+</body>
+</html>

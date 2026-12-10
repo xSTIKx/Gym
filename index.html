@@ -72,13 +72,16 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .sec::after{content:"";flex:1;height:1px;background:var(--line)}
 
 .step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:opacity .2s,border-color .2s}
+.ph-w,.step.ph-w{--pc:#ffad33}.ph-m,.step.ph-m{--pc:#c8ff2e}.ph-r,.step.ph-r{--pc:#5cc8ff}
+.step{--pc:var(--acc);border-left:6px solid var(--pc);background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 12%,var(--card)) 0%,var(--card) 55%)}
 .step .box{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:800 16px/1 var(--sans);color:var(--on)}
 .step.done{opacity:.45}
-.step.done .box{background:var(--acc);border-color:var(--acc)}
-.step.now{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.step.done .box{background:var(--pc);border-color:var(--pc)}
+.step.now{border-color:#fff;border-left-color:var(--pc);box-shadow:0 0 0 1px #fff,0 0 22px rgba(255,255,255,.12)}
 .nm{font:700 17px/1.25 var(--sans)}
 .tag{display:flex;gap:8px;margin-bottom:3px;font:800 12.5px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.tag b{color:var(--on);background:var(--acc);padding:2px 6px;border-radius:4px;font-weight:800}
+.tag span{color:var(--pc)}
+.tag b{color:#0a0a0a;background:#fff;padding:2px 6px;border-radius:4px;font-weight:800}
 .tag span{padding:2px 0}
 .how{color:var(--mut);font-size:14px;margin-top:3px}
 .step{align-items:center}
@@ -86,7 +89,8 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .big.n1{grid-template-columns:minmax(0,1fr)}.big.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .big div{background:var(--card2);border-radius:8px;padding:8px 10px;font:800 clamp(19px,6.4vw,26px)/1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:clip}
 .big small{display:block;font:600 12px/1.25 var(--sans);color:var(--mut);margin-top:4px;white-space:normal}
-.big .k{color:var(--acc)}
+.big .k{color:var(--pc)}
+.legend{display:flex;gap:16px;margin:2px 0 4px;font:700 13px var(--sans);color:var(--mut)}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pc);margin-right:6px}
 .yt{display:inline-flex;align-items:center;min-height:36px;margin-top:4px;color:var(--acc);font:700 14px var(--sans);text-decoration:none}
 .rest{text-align:center;padding:40px 16px;color:var(--mut);border:1px dashed var(--line2);border-radius:12px}
 .rest b{display:block;font:800 30px/1 var(--disp);color:var(--ink);text-transform:uppercase;margin-bottom:6px}
@@ -125,6 +129,7 @@ details a{color:var(--acc)}
   <div class="seg" id="who"><button data-p="r">Roman</button><button data-p="m">Mariia</button></div>
   <div class="strip" id="weeks" aria-label="Week"></div>
   <div class="strip days" id="days" aria-label="Day"></div>
+  <div class="legend"><span class="ph-w">Warm-up</span><span class="ph-m">Workout</span><span class="ph-r">Recovery</span></div>
   <div id="out"></div>
   <div class="sec">Good to know</div>
   <div id="help"></div>
@@ -137,7 +142,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261210192000';
+  const BUILD = '20261210193000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -162,7 +167,7 @@ const sets = (w) => (w <= 3 || w === 8) ? 2 : 3;
 const sauna = (w) => w <= 2 ? 10 : 15;
 const warm = [T(2, 4.5, 0, 'Walk: warm-up'), T(3, 5.5, 2, 'Brisk walk: warm-up')];
 const wset = (n) => S('Warm-up set: ' + n, 'Half your working weight. Gets the joints ready. Does not count as a set.', [['1 x 10', 'reps'], ['half', 'weight']]);
-const dyn = S('Leg swings + arm circles', 'Moving, not holding. Optional, quick.', [['10 each', 'per side'], ['1 min', 'time']]);
+const dyn = S('Warm-up: leg swings + arm circles', 'Moving, not holding. Optional, quick.', [['10 each', 'per side'], ['1 min', 'time']]);
 const cool = [T(3, 5.0, 0, 'Walk: cool-down'), T(2, 4.0, 0, 'Slow walk: cool-down')];
 const SAUNA = (w) => S('Sauna (with Mariia)', 'Leave watch and phone in the locker. Lower bench is cooler. Water after.', [[sauna(w) + ' min', 'max']]);
 const STRETCH = S('Stretch', '6 stretches, 30 sec each (list below)', [['5 min', 'time']]);
@@ -230,12 +235,14 @@ try { const s = JSON.parse(localStorage.getItem('gym-who') || '{}'); if (s.p) st
 const save = () => { try { localStorage.setItem('gym-who', JSON.stringify({ p: st.p })); localStorage.setItem('gym-ticks', JSON.stringify(ticks)); } catch (e) {} };
 (function prune() { const cut = Date.now() - 14 * 864e5; for (const k of Object.keys(ticks)) { const m = k.match(/(\d{4})-(\d+)-(\d+):/); if (m && new Date(+m[1], m[2] - 1, +m[3]) < cut) delete ticks[k]; } save(); })();
 
+const ph = (x) => /warm-up/i.test(x.nm) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(x.nm) ? 'r' : 'm';
+const PHN = { w: 'Warm-up', m: 'Workout', r: 'Recovery' };
 const yt = (n) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(n + ' machine how to beginner');
 function stepHTML(x, i, key, nowI) {
   if (x.sec) return '<div class="sec">' + esc(x.sec) + '</div>';
   const done = ticks[key + i] ? ' done' : '';
   const now = i === nowI ? ' now' : '';
-  const head = '<div class="step' + done + now + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div>' + (x.t || now ? '<div class="tag">' + (now ? '<b>Next up</b>' : '') + (x.t ? '<span>Treadmill</span>' : '') + '</div>' : '') + '<div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + (x.lift ? '<a class="yt" href="' + yt(x.nm) + '" target="_blank" rel="noopener">▶&#xFE0E; Watch how on YouTube</a>' : '') + '</div>';
+  const head = '<div class="step ph-' + ph(x) + done + now + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div>' + '<div class="tag">' + (now ? '<b>Next up</b>' : '') + '<span>' + PHN[ph(x)] + (x.t ? ' · Treadmill' : '') + '</span></div>' + '<div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + (x.lift ? '<a class="yt" href="' + yt(x.nm) + '" target="_blank" rel="noopener">▶&#xFE0E; Watch how on YouTube</a>' : '') + '</div>';
   if (x.t) return head + '<div class="big"><div>' + x.min + '<small>min</small></div><div class="k">' + mph(x.k) + '<small>mph<br>' + x.k.toFixed(1) + ' km/h</small></div><div>' + x.inc + '%<small>incline</small></div></div></div>';
   return head + '<div class="big n' + x.big.length + '">' + x.big.map((b) => '<div>' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</div>').join('') + '</div></div>';
 }

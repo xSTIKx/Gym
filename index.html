@@ -71,7 +71,7 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .sec{font:800 15px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
 .sec::after{content:"";flex:1;height:1px;background:var(--line)}
 
-.step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:opacity .2s,border-color .2s}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:12px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:opacity .2s,border-color .2s}
 .ph-w,.step.ph-w{--pc:#ffad33}.ph-m,.step.ph-m{--pc:#c8ff2e}.ph-r,.step.ph-r{--pc:#5cc8ff}
 .step{--pc:var(--acc);border-left:6px solid var(--pc);background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 12%,var(--card)) 0%,var(--card) 55%)}
 .step .box{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:800 16px/1 var(--sans);color:var(--on)}
@@ -85,6 +85,7 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .tag span{padding:2px 0}
 .how{color:var(--mut);font-size:14px;margin-top:3px}
 .step{align-items:center}
+.step>.box{order:2}.step>.big{order:3}
 .big{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .big.n1{grid-template-columns:minmax(0,1fr)}.big.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .big div{background:var(--card2);border-radius:8px;padding:8px 10px;font:800 clamp(19px,6.4vw,26px)/1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:clip}
@@ -142,7 +143,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261210193000';
+  const BUILD = '20261210194000';
   window.__BUILD = BUILD;
   async function check() {
     try {

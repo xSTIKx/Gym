@@ -143,13 +143,14 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261210194000';
+  const BUILD = '20261210232000';
   window.__BUILD = BUILD;
   async function check() {
     try {
       const t = await (await fetch(location.pathname, { cache: 'reload' })).text();
       const m = t.match(/const BUILD = '(\d+)'/);
-      if (m && m[1] !== BUILD && sessionStorage.getItem('gym-upd') !== m[1]) { sessionStorage.setItem('gym-upd', m[1]); location.reload(); }
+      // Load the new version from a fresh address so iPhone can't hand back its saved copy.
+      if (m && m[1] !== BUILD && sessionStorage.getItem('gym-upd') !== m[1]) { sessionStorage.setItem('gym-upd', m[1]); location.replace(location.pathname + '?v=' + m[1]); }
     } catch (e) {}
   }
   check();
@@ -348,7 +349,7 @@ document.addEventListener('visibilitychange', () => {
   }, { passive: true });
   window.addEventListener('touchend', () => {
     if (y0 == null) return;
-    if (d > PULL) { ind.textContent = '↻ Refreshing…'; setTimeout(() => location.reload(), 150); }
+    if (d > PULL) { ind.textContent = '↻ Refreshing…'; setTimeout(() => location.replace(location.pathname + '?r=' + Date.now()), 150); }
     else reset();
     y0 = null; d = 0;
   }, { passive: true });

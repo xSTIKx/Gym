@@ -77,6 +77,9 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .step.done .box{background:var(--acc);border-color:var(--acc)}
 .step.now{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
 .nm{font:700 17px/1.25 var(--sans)}
+.tag{display:flex;gap:8px;margin-bottom:3px;font:800 12.5px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.tag b{color:var(--on);background:var(--acc);padding:2px 6px;border-radius:4px;font-weight:800}
+.tag span{padding:2px 0}
 .how{color:var(--mut);font-size:14px;margin-top:3px}
 .step{align-items:center}
 .big{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -134,7 +137,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261210191000';
+  const BUILD = '20261210192000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -232,7 +235,7 @@ function stepHTML(x, i, key, nowI) {
   if (x.sec) return '<div class="sec">' + esc(x.sec) + '</div>';
   const done = ticks[key + i] ? ' done' : '';
   const now = i === nowI ? ' now' : '';
-  const head = '<div class="step' + done + now + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div><div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + (x.lift ? '<a class="yt" href="' + yt(x.nm) + '" target="_blank" rel="noopener">▶&#xFE0E; Watch how on YouTube</a>' : '') + '</div>';
+  const head = '<div class="step' + done + now + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div>' + (x.t || now ? '<div class="tag">' + (now ? '<b>Next up</b>' : '') + (x.t ? '<span>Treadmill</span>' : '') + '</div>' : '') + '<div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + (x.lift ? '<a class="yt" href="' + yt(x.nm) + '" target="_blank" rel="noopener">▶&#xFE0E; Watch how on YouTube</a>' : '') + '</div>';
   if (x.t) return head + '<div class="big"><div>' + x.min + '<small>min</small></div><div class="k">' + mph(x.k) + '<small>mph<br>' + x.k.toFixed(1) + ' km/h</small></div><div>' + x.inc + '%<small>incline</small></div></div></div>';
   return head + '<div class="big n' + x.big.length + '">' + x.big.map((b) => '<div>' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</div>').join('') + '</div></div>';
 }

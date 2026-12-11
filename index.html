@@ -81,6 +81,12 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .nm{font:700 17px/1.25 var(--sans)}
 .tag{display:flex;gap:8px;margin-bottom:3px;font:800 12.5px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .tag span{color:var(--pc)}
+.tag em{font-style:normal;color:var(--mut);margin-left:auto;letter-spacing:.04em}
+.log{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px 10px}
+.log div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.log div:last-of-type{border-bottom:0}
+.log b{font:800 18px/1.2 var(--disp);color:var(--acc);white-space:nowrap}
+.log p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
 .tag b{color:#0a0a0a;background:#fff;padding:2px 6px;border-radius:4px;font-weight:800}
 .tag span{padding:2px 0}
 .how{color:var(--mut);font-size:14px;margin-top:3px}
@@ -114,8 +120,9 @@ details a{color:var(--acc)}
 .totop.show{opacity:1;pointer-events:auto}
 .ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:10;transform:translate(-50%,-70px);font:700 13px var(--sans);color:var(--mut);background:var(--card2);border:1px solid var(--line2);border-radius:99px;padding:6px 14px;pointer-events:none;white-space:nowrap}
 .ptr.ready{color:var(--on);background:var(--acc);border-color:var(--acc)}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;background:#222;border:1px solid var(--line2);color:var(--ink);border-radius:99px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:14px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.6)}
-.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast{position:fixed;left:16px;right:76px;max-width:480px;justify-content:space-between;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;background:#222;border:1px solid var(--line2);color:var(--ink);border-radius:99px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:14px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+.toast.show{opacity:1;transform:none;pointer-events:auto}
+.toast span{overflow:hidden;text-overflow:ellipsis}
 .toast button{border:0;background:var(--acc);color:var(--on);font:800 14px var(--disp);letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:7px 14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -143,7 +150,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261210233000';
+  const BUILD = '20261211003000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -244,18 +251,19 @@ function setToday() {
 setToday(); st.w = tw; st.d = td;
 let ticks = {};
 try { const s = JSON.parse(localStorage.getItem('gym-who') || '{}'); if (s.p) st.p = s.p; ticks = JSON.parse(localStorage.getItem('gym-ticks') || '{}'); } catch (e) {}
-// keep ticks from the last 14 days only
+// ticks: key -> time it was tapped (ms). Kept 120 days.
 const save = () => { try { localStorage.setItem('gym-who', JSON.stringify({ p: st.p })); localStorage.setItem('gym-ticks', JSON.stringify(ticks)); } catch (e) {} };
-(function prune() { const cut = Date.now() - 14 * 864e5; for (const k of Object.keys(ticks)) { const m = k.match(/(\d{4})-(\d+)-(\d+):/); if (m && new Date(+m[1], m[2] - 1, +m[3]) < cut) delete ticks[k]; } save(); })();
+(function prune() { const cut = Date.now() - 120 * 864e5; for (const k of Object.keys(ticks)) { const m = k.match(/(\d{4})-(\d+)-(\d+):/); if (m && new Date(+m[1], m[2] - 1, +m[3]) < cut) delete ticks[k]; } save(); })();
 
 const ph = (x) => /warm-up/i.test(x.nm) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(x.nm) ? 'r' : 'm';
 const PHN = { w: 'Warm-up', m: 'Workout', r: 'Recovery' };
 const yt = (n) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(n + ' machine how to beginner');
+const fmt = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 function stepHTML(x, i, key, nowI) {
   if (x.sec) return '<div class="sec">' + esc(x.sec) + '</div>';
   const done = ticks[key + i] ? ' done' : '';
   const now = i === nowI ? ' now' : '';
-  const head = '<div class="step ph-' + ph(x) + done + now + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div>' + '<div class="tag">' + (now ? '<b>Next up</b>' : '') + '<span>' + PHN[ph(x)] + (x.t ? ' · Treadmill' : '') + '</span></div>' + '<div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + (x.lift ? '<a class="yt" href="' + yt(x.nm) + '" target="_blank" rel="noopener">▶&#xFE0E; Watch how on YouTube</a>' : '') + '</div>';
+  const head = '<div class="step ph-' + ph(x) + done + now + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div>' + '<div class="tag">' + (now ? '<b>Next up</b>' : '') + '<span>' + PHN[ph(x)] + (x.t ? ' · Treadmill' : '') + '</span>' + (ticks[key + i] > 1 ? '<em>✓ ' + fmt(ticks[key + i]) + '</em>' : '') + '</div>' + '<div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + (x.lift ? '<a class="yt" href="' + yt(x.nm) + '" target="_blank" rel="noopener">▶&#xFE0E; Watch how on YouTube</a>' : '') + '</div>';
   if (x.t) return head + '<div class="big"><div>' + x.min + '<small>min</small></div><div class="k">' + mph(x.k) + '<small>mph<br>' + x.k.toFixed(1) + ' km/h</small></div><div>' + x.inc + '%<small>incline</small></div></div></div>';
   return head + '<div class="big n' + x.big.length + '">' + x.big.map((b) => '<div>' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</div>').join('') + '</div></div>';
 }
@@ -276,6 +284,12 @@ function render() {
   if (st.p === 'r' && (st.d === 'Tue' || st.d === 'Fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. Heart rate over 155: slow down 0.3 mph or walk 1 min.</span></div>';
   h += r.steps.map((x, i) => stepHTML(x, i, key, nowI)).join('');
   if (!r.steps.length) h += '<div class="rest"><b>Recover</b>Nothing planned today.</div>';
+  const logged = real.filter((i) => ticks[key + i] > 1).map((i) => ({ i, t: ticks[key + i] })).sort((a, b) => a.t - b.t);
+  if (logged.length) {
+    const t0 = logged[0].t, t1 = logged[logged.length - 1].t;
+    h += '<div class="sec">Today\'s log</div><div class="log">' + logged.map((o) => '<div><b>' + fmt(o.t) + '</b><span>' + esc(r.steps[o.i].nm) + '</span></div>').join('') +
+      (logged.length > 1 ? '<p>' + fmt(t0) + ' – ' + fmt(t1) + ' · ' + Math.round((t1 - t0) / 6e4) + ' min between first and last tick</p>' : '') + '</div>';
+  }
   $('out').innerHTML = h; $('out').dataset.key = key;
   $('foot').textContent = 'Plan updated Dec 10, 2026 · app build ' + window.__BUILD;
 }
@@ -316,11 +330,18 @@ function toast(msg, undo) {
 $('who').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.p = b.dataset.p; save(); render(); } });
 $('weeks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.w = +b.dataset.w; render(); } });
 $('days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.d = b.dataset.d; render(); } });
+let lastTap = { k: '', t: 0 };
 const tog = (e) => {
   const s = e.target.closest('.step'); if (!s || e.target.closest('a')) return;
   const k = $('out').dataset.key + s.dataset.i;
-  if (ticks[k]) delete ticks[k]; else ticks[k] = 1;
+  const t = Date.now();
+  if (lastTap.k === k && t - lastTap.t < 700) return; // double tap = ignore the second one
+  lastTap = { k, t };
+  const prev = ticks[k], nm = s.querySelector('.nm').textContent;
+  if (prev) delete ticks[k]; else ticks[k] = t;
   save(); render();
+  const short = nm.length > 22 ? nm.slice(0, 21) + '…' : nm;
+  toast(prev ? 'Unticked ' + short : '✓ ' + fmt(t) + ' · ' + short, () => { if (prev) ticks[k] = prev; else delete ticks[k]; save(); render(); });
 };
 $('out').addEventListener('click', tog);
 $('out').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(e); } });

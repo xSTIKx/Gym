@@ -150,7 +150,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261211003000';
+  const BUILD = '20261211035500';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -176,6 +176,7 @@ const sets = (w) => (w <= 3 || w === 8) ? 2 : 3;
 const sauna = (w) => w <= 2 ? 10 : 15;
 const warm = [T(2, 4.5, 0, 'Walk: warm-up'), T(3, 5.5, 2, 'Brisk walk: warm-up')];
 const wset = (n) => S('Warm-up set: ' + n, 'Half your working weight. Gets the joints ready. Does not count as a set.', [['1 x 10', 'reps'], ['half', 'weight']]);
+const wsetBW=S('Warm-up set: bodyweight squats','No dumbbell. Slow and controlled. Gets hips and knees ready. Does not count as a set.',[['1 x 10','reps'],['body','weight']]);
 const dyn = S('Warm-up: leg swings + arm circles', 'Moving, not holding. Optional, quick.', [['10 each', 'per side'], ['1 min', 'time']]);
 const cool = [T(3, 5.0, 0, 'Walk: cool-down'), T(2, 4.0, 0, 'Slow walk: cool-down')];
 const SAUNA = (w) => S('Sauna (with Mariia)', 'Leave watch and phone in the locker. Lower bench is cooler. Water after.', [[sauna(w) + ' min', 'max']]);
@@ -184,7 +185,7 @@ const HYDRO = S('Hydromassage (with Mariia)', 'In gym clothes. Fine to keep the 
 const finish = (w) => [STRETCH, HYDRO, SAUNA(w)];
 const finishR = (w) => [STRETCH, SAUNA(w)];
 const A=[['Leg Press','Feet shoulder-width, don\'t lock knees','12','90 sec','~150 lb · 68 kg'],['Leg Extension','','12','60 sec','80 lb · 36 kg'],['Seated Leg Curl','','10-12','60 sec','120-130 lb · 54-59 kg'],['Chest Press','Handles at mid-chest','10-12','90 sec','~70 lb · 32 kg'],['Lat Pulldown','Pull to upper chest','10-12','90 sec','~90 lb · 41 kg'],['Shoulder Press','Stop if the shoulder pinches','10-12','60 sec','~50 lb · 23 kg'],['Hip Abduction','Legs push out','15','45 sec','100 lb · 45 kg'],['Abdominal Crunch','Machine','12-15','45 sec','~60 lb · 27 kg']];
-const B=[['Goblet Squat','One dumbbell held at chest','10','90 sec','20-30 lb · 9-14 kg'],['Seated Row','Squeeze shoulder blades','10-12','90 sec','~80 lb · 36 kg'],['Dumbbell Romanian Deadlift','Flat back, push hips back','10','90 sec','2 x 20 lb · 2 x 9 kg'],['Pec Fly','Machine','12','60 sec','~60 lb · 27 kg'],['Hip Adduction','Legs squeeze in','15','45 sec','80 lb · 36 kg'],['Biceps Curl','Machine','12','45 sec','~40 lb · 18 kg'],['Triceps Pushdown','Cable with rope','12','45 sec','~35 lb · 16 kg'],['Dead bug','On a mat, per side','8','45 sec','body']];
+const B=[['Goblet Squat','One dumbbell held at chest','10','90 sec','20 lb · 9 kg'],['Dumbbell Romanian Deadlift','Flat back, push hips back. Stop if your lower back hurts.','10','90 sec','2 x 15 lb · 2 x 7 kg'],['Hip Adduction','Legs squeeze in','15','45 sec','80 lb · 36 kg'],['Triceps Pushdown','Cable with rope','12','45 sec','33 lb · 15 kg'],['Seated Row (Diverging Low Row)','Lower floor (-1). Squeeze shoulder blades.','10-12','90 sec','90 lb · 41 kg'],['Pec Fly','Machine. Lower floor (-1).','12','60 sec','100 lb · 45 kg'],['Biceps Curl','Machine. Lower floor (-1).','12','45 sec','25 lb · 11 kg'],['Dead bug','On a mat, per side','8','45 sec','body']];
 // Gym machines and dumbbells are in pounds: show lb big, kg small. Dumbbells come in 5 lb steps.
 const r5 = (n) => Math.max(5, Math.round(n * 2.2046 / 5) * 5);
 function both(v) {
@@ -211,7 +212,7 @@ const core = S('Core on a mat', '2 rounds: plank 30 sec, dead bug 8 per side, si
 function roman(w, d) {
   const wt = sets(w) === 2 ? 'About 70 min' : 'About 85 min';
   if (d === 'Mon') return { h: 'Weights A', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, dyn, wset('Leg Press'), ...lift(A, w), ...finish(w)] };
-  if (d === 'Thu') return { h: 'Weights B', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, dyn, wset('Goblet Squat'), ...lift(B, w), ...finish(w)] };
+  if (d === 'Thu') return { h: 'Weights B', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, dyn, wsetBW, ...lift(B, w), ...finish(w)] };
   if (d === 'Tue' || d === 'Fri') {
     const main = d === 'Tue' ? [T(TUE[w][0], TUE[w][1], 1, 'Easy run')] : friMain(w);
     if (!main) return { h: 'Rest day', s: 'Friday runs start in week 4. Rest, or come for sauna only.', steps: [] };
@@ -291,7 +292,7 @@ function render() {
       (logged.length > 1 ? '<p>' + fmt(t0) + ' – ' + fmt(t1) + ' · ' + Math.round((t1 - t0) / 6e4) + ' min between first and last tick</p>' : '') + '</div>';
   }
   $('out').innerHTML = h; $('out').dataset.key = key;
-  $('foot').textContent = 'Plan updated Dec 10, 2026 · app build ' + window.__BUILD;
+  $('foot').textContent = 'Plan updated Dec 11, 2026 · app build ' + window.__BUILD;
 }
 
 $('help').innerHTML = `

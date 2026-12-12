@@ -150,7 +150,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261211184000';
+  const BUILD = '20261212064000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -185,7 +185,7 @@ const HYDRO = S('Hydromassage (with Mariia)', 'In gym clothes. Fine to keep the 
 const finish = (w) => [STRETCH, HYDRO, SAUNA(w)];
 const finishR = (w) => [STRETCH, SAUNA(w)];
 const A=[['Leg Press','Feet shoulder-width, don\'t lock knees','12','90 sec','~150 lb · 68 kg'],['Leg Extension','','12','60 sec','80 lb · 36 kg'],['Seated Leg Curl','','10-12','60 sec','120-130 lb · 54-59 kg'],['Chest Press','Handles at mid-chest','10-12','90 sec','~70 lb · 32 kg'],['Lat Pulldown','Pull to upper chest','10-12','90 sec','~90 lb · 41 kg'],['Shoulder Press','Stop if the shoulder pinches','10-12','60 sec','~50 lb · 23 kg'],['Hip Abduction','Legs push out','15','45 sec','100 lb · 45 kg'],['Abdominal Crunch','Machine','12-15','45 sec','~60 lb · 27 kg']];
-const B=[['Goblet Squat','One dumbbell held at chest. 2nd floor.','10','90 sec','20 lb · 9 kg'],['Dumbbell Romanian Deadlift','Flat back, push hips back. Lower only to knee height, where you feel a stretch. Stop if you feel a pop or lower back pain. 2nd floor.','10','90 sec','2 x 15 lb · 2 x 7 kg'],['Hip Adduction','Legs squeeze in. 2nd floor.','15','45 sec','80 lb · 36 kg'],['Dead bug','On a mat, per side. 2nd floor.','8','45 sec','body'],['Seated Row (Diverging Low Row)','1st floor. Squeeze shoulder blades.','10-12','90 sec','90 lb · 41 kg'],['Pec Fly','Machine. 1st floor.','12','60 sec','100 lb · 45 kg'],['Biceps Curl','Machine. 1st floor.','12','45 sec','25 lb · 11 kg'],['Triceps Pushdown','Cable with rope. 1st floor.','12','45 sec','33 lb · 15 kg']];
+const B=[['Goblet Squat','One dumbbell held at chest. 2nd floor.','10','90 sec','20 lb · 9 kg'],['Dumbbell Romanian Deadlift','Flat back, push hips back. Lower only to knee height, where you feel a stretch. Stop if you feel a pop or lower back pain. 2nd floor.','10','90 sec','2 x 15 lb · 2 x 7 kg'],['Hip Adduction','Legs squeeze in. 2nd floor.','15','45 sec','80 lb · 36 kg'],['Dead bug','On a mat, per side. 2nd floor.','8','45 sec','body'],['Seated Row (Diverging Low Row)','1st floor. Squeeze shoulder blades.','10-12','90 sec','90 lb · 41 kg'],['Pec Fly','Machine. 1st floor. Seat so the handles are at chest height. Back flat on the pad. Small bend in the elbows, the same all set. Slow, squeeze the chest.','12','60 sec','70 lb · 32 kg'],['Biceps Curl','Machine. 1st floor.','12','45 sec','25 lb · 11 kg'],['Triceps Pushdown','Cable with rope. 1st floor.','12','45 sec','33 lb · 15 kg']];
 // Gym machines and dumbbells are in pounds: show lb big, kg small. Dumbbells come in 5 lb steps.
 const r5 = (n) => Math.max(5, Math.round(n * 2.2046 / 5) * 5);
 function both(v) {

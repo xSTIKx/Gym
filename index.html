@@ -30,7 +30,7 @@
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 /* Header sits below the Dynamic Island / clock. No solid strip up there, so iPhone blurs what scrolls under it. */
-.wrap{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(90px + env(safe-area-inset-bottom)) 16px}
 button{font:inherit;color:inherit;cursor:pointer}
 button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -189,7 +189,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261215210000';
+  const BUILD = '20261215220000';
   window.__BUILD = BUILD;
   async function check() {
     try {

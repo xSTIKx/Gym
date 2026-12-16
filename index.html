@@ -138,8 +138,7 @@ details a{color:var(--acc)}
   .totop{right:max(16px,calc((100vw - 1100px)/2))}
 }
 
-/* Edges (Dec 15): keep buttons clear of the Duo's side camera strip / notch. */
-.totop{right:calc(16px + env(safe-area-inset-right))}
+/* Edges (Dec 15): the up button stays in the bottom-right corner; the Duo camera strip is only at the top. */
 /* Small phones / Duo closed (~375 x 680, short): tighter so more fits (Roman: "too big"). */
 @media (max-width:440px){
   .wrap{padding-top:calc(8px + env(safe-area-inset-top))}
@@ -189,7 +188,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261215233000';
+  const BUILD = '20261215234000';
   window.__BUILD = BUILD;
   async function check() {
     try {

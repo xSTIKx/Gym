@@ -35,10 +35,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.top{display:flex;align-items:center;justify-content:flex-start;gap:16px;margin-bottom:16px} /* date next to the logo: the right corner is under the Duo camera strip (Dec 15) */
 .brand{font:italic 800 34px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:8px}
 .brand svg{width:22px;height:30px;flex:none}
-.when{font:600 13px var(--sans);color:var(--mut);text-align:right;white-space:nowrap}
+.when{font:600 13px var(--sans);color:var(--mut);text-align:left;white-space:nowrap}
 .when b{display:block;color:var(--ink);font:700 15px var(--disp);letter-spacing:.06em;text-transform:uppercase}
 
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-bottom:12px}
@@ -189,7 +189,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261215220000';
+  const BUILD = '20261215233000';
   window.__BUILD = BUILD;
   async function check() {
     try {

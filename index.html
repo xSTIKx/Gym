@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Gym">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<!-- No web manifest on purpose (Dec 15): with one, iPhone Duo kept a grey strip by the clock; MegaSaver + TimePlan have none and fill it. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
@@ -189,7 +189,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261215200000';
+  const BUILD = '20261215210000';
   window.__BUILD = BUILD;
   async function check() {
     try {

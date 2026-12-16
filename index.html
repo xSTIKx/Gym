@@ -125,11 +125,24 @@ details a{color:var(--acc)}
 .toast span{overflow:hidden;text-overflow:ellipsis}
 .toast button{border:0;background:var(--acc);color:var(--on);font:800 14px var(--disp);letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:7px 14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* All screens (Dec 15): Pro, Pro Max, iPhone Duo closed (~380 wide) + open (~890 x 626), Mac.
+   Wide: controls + "Good to know" on the left, today's workout on the right. */
+@media (min-width:760px){
+  .wrap{max-width:1100px;display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:26px;
+    grid-template-areas:"ctl out" "info out";align-items:start}
+  .ctl{grid-area:ctl}.info{grid-area:info}#out{grid-area:out}
+  #out>.hero:first-child,#out>:first-child{margin-top:0}
+  .hero h2{font-size:clamp(38px,5vw,52px)}
+  .big div{font-size:26px}
+  .totop{right:max(16px,calc((100vw - 1100px)/2))}
+}
 </style>
 </head>
 <body>
 <div class="ptr" id="ptr">↓ Pull more to refresh</div>
 <div class="wrap">
+  <div class="ctl">
   <header class="top">
     <h1 class="brand"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M14 0 2 17h7l-3 13L20 11h-7l4-11z" fill="#c8ff2e"/></svg>Gym</h1>
     <div class="when" id="when"></div>
@@ -138,11 +151,14 @@ details a{color:var(--acc)}
   <div class="strip" id="weeks" aria-label="Week"></div>
   <div class="strip days" id="days" aria-label="Day"></div>
   <div class="legend"><span class="ph-w">Warm-up</span><span class="ph-m">Workout</span><span class="ph-r">Recovery</span></div>
+  </div>
   <div id="out"></div>
+  <div class="info">
   <div class="sec">Good to know</div>
   <div id="help"></div>
   <button class="clear" id="reset">Clear today's ticks</button>
   <div class="foot" id="foot"></div>
+  </div>
 </div>
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
@@ -150,7 +166,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261213053500';
+  const BUILD = '20261215190000';
   window.__BUILD = BUILD;
   async function check() {
     try {

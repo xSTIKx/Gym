@@ -188,7 +188,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261220160000';
+  const BUILD = '20261220170000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -257,6 +257,12 @@ const LIGHT = { h: 'Light comeback day', s: 'About 50 min. Easy only: you can ta
   S('Side plank (knees down)', 'Easy version. Stop if you start coughing.', [['2 x 20 sec', 'per side']]),
   S('Long stretch', 'The 6 stretches (list below), 45 sec each, plus child\'s pose 1 min. Breathe slowly.', [['10 min', 'time']]),
   S('No sauna today', 'Your body is still getting over being sick. Drink water. Sauna is back from Monday.', [['water', '']])] };
+const MLIGHT = { h: 'Easy day with Roman', s: 'About 50 min. Easy: you can talk the whole time. A good first try of the mat moves from your new plan.', steps: [
+  T(5, 4.5, 0, 'Walk: warm-up'), { ...T(20, 4.8, 5, 'Incline walk'), how: 'Steady. Breathing a bit harder but able to talk. Don\'t hold the rails.' }, T(5, 4.0, 0, 'Slow walk: cool-down'),
+  S('Mobility on a mat', "2 rounds: cat-cow 8, hip circles 8 per side, child's pose 30 sec", [['5 min', 'time']]),
+  S('Core on a mat', 'The same core as your new plan. 2 rounds: dead bug 8 per side, bird dog 8 per side, plank on knees 20 sec', [['8 min', 'time']]),
+  S('Long stretch', 'The 6 stretches (list below), 45 sec each.', [['8 min', 'time']]),
+  S('Sauna (optional)', 'Up to 10 min. Roman skips it today. Leave watch and phone in the locker. Water after.', [['10 min', 'max']])] };
 function roman(w, d) {
   const wt = sets(w) === 2 ? 'About 70 min' : 'About 85 min';
   if (d === 'Mon') return { h: 'Weights A', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, dyn, wset('Leg Press'), ...lift(A, w), ...finish(w)] };
@@ -341,12 +347,12 @@ function render() {
   $('weeks').innerHTML = Array.from({ length: 12 }, (_, i) => '<button data-w="' + (i + 1) + '" class="' + (st.w === i + 1 ? 'on ' : '') + (tw === i + 1 ? 'today' : '') + '">' + (i + 1) + '<small>wk</small></button>').join('');
   $('days').innerHTML = DAYS.map((d, i) => '<button data-d="' + d + '" class="' + (st.d === d ? 'on ' : '') + (td === d && tw === st.w ? 'today' : '') + '">' + dateOf(st.w, i) + '<small>' + d + '</small></button>').join('');
   const isToday = st.w === tw && st.d === td;
-  const r = (st.p === 'r' && isToday && today < START) ? LIGHT : (st.p === 'r' ? roman : mariia)(st.w, st.d);
+  const r = (isToday && today < START) ? (st.p === 'r' ? LIGHT : MLIGHT) : (st.p === 'r' ? roman : mariia)(st.w, st.d);
   const key = st.p + st.w + st.d + dkey + ':';
   const real = r.steps.map((x, i) => x.sec ? -1 : i).filter((i) => i >= 0);
   const doneN = real.filter((i) => ticks[key + i]).length;
   const nowI = real.find((i) => !ticks[key + i]);
-    let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + (r === LIGHT ? ' · Today, Sun Dec 20' : ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '')) + '</div><h2>' + esc(r.h) + '</h2><p>' + esc(r.s) + '</p>' +
+    let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ((r === LIGHT || r === MLIGHT) ? ' · Today, Sun Dec 20' : ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '')) + '</div><h2>' + esc(r.h) + '</h2><p>' + esc(r.s) + '</p>' +
     (real.length ? '<div class="prog"><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div><b>' + doneN + '<span> / ' + real.length + '</span></b></div>' : '') + '</div>';
   if (st.p === 'r' && (st.d === 'Tue' || st.d === 'Fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. Heart rate over 155: slow down 0.3 mph or walk 1 min.</span></div>';
   h += r.steps.map((x, i) => stepHTML(x, i, key, nowI)).join('');

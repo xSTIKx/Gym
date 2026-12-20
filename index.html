@@ -188,7 +188,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261215234000';
+  const BUILD = '20261220130000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -205,7 +205,7 @@ details a{color:var(--acc)}
 <script>
 {
 const $ = (id) => document.getElementById(id);
-const START = new Date(2026, 11, 7); // week 1 = Mon Dec 7, 2026
+const START = new Date(2026, 11, 21); // week 1 = Mon Dec 21, 2026 (restart after sick week; first start was Dec 7)
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const mph = (k) => (k / 1.609).toFixed(1);
 const T = (min, k, inc, nm) => ({ t: 1, nm, min, k, inc });
@@ -247,6 +247,16 @@ function friMain(w) {
   return [{ t: 1, nm: 'Intervals: ' + n + ' rounds', min: n * 3, k: f, inc: 1, how: '1 min faster at this speed, then 2 min easy at ' + mph(6.0) + ' mph (6.0 km/h). Repeat ' + n + ' times.' }];
 }
 const core = S('Core on a mat', '2 rounds: plank 30 sec, dead bug 8 per side, side plank 20 sec per side', [['10 min', 'time']]);
+// Sun Dec 20: light comeback day after the sick week (shown only before the new week 1 starts).
+const LIGHT = { h: 'Light comeback day', s: 'About 50 min. Easy only: you can talk the whole time, heart rate under 130. Only if no fever in the last 24 h and no chest cold. Feel worse? Stop and rest.', steps: [
+  T(5, 4.5, 0, 'Walk: warm-up'), T(20, 5.0, 2, 'Easy walk (or walk outside)'), T(5, 4.0, 0, 'Slow walk: cool-down'),
+  S('Cat-cow', 'On hands and knees. Slow, with your breath.', [['8', 'reps'], ['1 min', 'time']]),
+  S('Dead bug', 'On a mat. Lower back stays on the floor. Slow.', [['2 x 8', 'per side'], ['45 sec', 'rest']]),
+  S('Glute bridge', 'On a mat. Squeeze your butt at the top for 1 sec.', [['2 x 12', 'reps'], ['45 sec', 'rest']]),
+  S('Bird dog', 'On hands and knees. Opposite arm and leg, hold 2 sec.', [['2 x 8', 'per side'], ['45 sec', 'rest']]),
+  S('Side plank (knees down)', 'Easy version. Stop if you start coughing.', [['2 x 20 sec', 'per side']]),
+  S('Long stretch', 'The 6 stretches (list below), 45 sec each, plus child\'s pose 1 min. Breathe slowly.', [['10 min', 'time']]),
+  S('No sauna today', 'Your body is still getting over being sick. Drink water. Sauna is back from Monday.', [['water', '']])] };
 function roman(w, d) {
   const wt = sets(w) === 2 ? 'About 70 min' : 'About 85 min';
   if (d === 'Mon') return { h: 'Weights A', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, dyn, wset('Leg Press'), ...lift(A, w), ...finish(w)] };
@@ -308,17 +318,17 @@ function stepHTML(x, i, key, nowI) {
 }
 const dateOf = (w, i) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + i).getDate();
 function render() {
-  $('when').innerHTML = '<b>' + today.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }) + '</b>Week ' + tw + ' of 12';
+  $('when').innerHTML = '<b>' + today.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }) + '</b>' + (today < START ? 'Week 1 starts Mon Dec 21' : 'Week ' + tw + ' of 12');
   document.querySelectorAll('#who button').forEach((b) => b.classList.toggle('on', b.dataset.p === st.p));
   $('weeks').innerHTML = Array.from({ length: 12 }, (_, i) => '<button data-w="' + (i + 1) + '" class="' + (st.w === i + 1 ? 'on ' : '') + (tw === i + 1 ? 'today' : '') + '">' + (i + 1) + '<small>wk</small></button>').join('');
   $('days').innerHTML = DAYS.map((d, i) => '<button data-d="' + d + '" class="' + (st.d === d ? 'on ' : '') + (td === d && tw === st.w ? 'today' : '') + '">' + dateOf(st.w, i) + '<small>' + d + '</small></button>').join('');
-  const r = (st.p === 'r' ? roman : mariia)(st.w, st.d);
+  const isToday = st.w === tw && st.d === td;
+  const r = (st.p === 'r' && isToday && today < START) ? LIGHT : (st.p === 'r' ? roman : mariia)(st.w, st.d);
   const key = st.p + st.w + st.d + dkey + ':';
   const real = r.steps.map((x, i) => x.sec ? -1 : i).filter((i) => i >= 0);
   const doneN = real.filter((i) => ticks[key + i]).length;
   const nowI = real.find((i) => !ticks[key + i]);
-  const isToday = st.w === tw && st.d === td;
-  let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '') + '</div><h2>' + esc(r.h) + '</h2><p>' + esc(r.s) + '</p>' +
+    let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + (r === LIGHT ? ' · Today, Sun Dec 20' : ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '')) + '</div><h2>' + esc(r.h) + '</h2><p>' + esc(r.s) + '</p>' +
     (real.length ? '<div class="prog"><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div><b>' + doneN + '<span> / ' + real.length + '</span></b></div>' : '') + '</div>';
   if (st.p === 'r' && (st.d === 'Tue' || st.d === 'Fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. Heart rate over 155: slow down 0.3 mph or walk 1 min.</span></div>';
   h += r.steps.map((x, i) => stepHTML(x, i, key, nowI)).join('');
@@ -330,7 +340,7 @@ function render() {
       (logged.length > 1 ? '<p>' + fmt(t0) + ' – ' + fmt(t1) + ' · ' + Math.round((t1 - t0) / 6e4) + ' min between first and last tick</p>' : '') + '</div>';
   }
   $('out').innerHTML = h; $('out').dataset.key = key;
-  $('foot').textContent = 'Plan updated Dec 11, 2026 · app build ' + window.__BUILD;
+  $('foot').textContent = 'Plan updated Dec 20, 2026 (restart: week 1 = Dec 21) · app build ' + window.__BUILD;
 }
 
 $('help').innerHTML = `

@@ -27,6 +27,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 /* Header sits below the Dynamic Island / clock. No solid strip up there, so iPhone blurs what scrolls under it. */
@@ -168,6 +169,17 @@ details a{color:var(--acc)}
 .secrow .sec{flex:1;margin:0}
 .secrow .edbar{flex:none}
 .secrow .edbar button{flex:none;width:44px}
+#login{width:min(420px,calc(100% - 24px));border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);padding:18px;margin:auto}
+#login::backdrop{background:rgba(0,0,0,.72)}
+#login h3{margin:0 0 8px;font:800 26px/1 var(--disp);text-transform:uppercase}
+#login .rl{margin:0 0 12px;color:var(--mut);font-size:14px}
+#login label{display:block;font:600 13px var(--sans);color:var(--mut);margin-bottom:10px}
+#login input{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--ink);font:500 16px var(--sans);padding:10px;min-height:44px}
+#login .lgerr{color:var(--red);font-size:14px;min-height:20px;margin-bottom:6px}
+#login .btns{display:flex;gap:8px}
+#login .btns button{flex:1;min-height:46px;border-radius:99px;border:1px solid var(--line2);background:transparent;font:800 16px var(--disp);letter-spacing:.06em;text-transform:uppercase}
+#login .btns .pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#login .btns button:disabled{opacity:.6}
 #relog{width:min(420px,calc(100% - 24px));border:1px solid rgba(255,77,77,.5);border-radius:14px;background:var(--card);color:var(--ink);padding:18px;margin:auto}
 #relog::backdrop{background:rgba(0,0,0,.72)}
 #relog h3{margin:0 0 8px;font:800 26px/1 var(--disp);text-transform:uppercase;color:var(--red)}
@@ -246,6 +258,11 @@ details a{color:var(--acc)}
   <div class="foot" id="foot"></div>
   </div>
 </div>
+<dialog id="login"><form id="lgf" autocomplete="on"><h3>Log in</h3><p class="rl">Your Home Assistant name and password. Roman and Mariia each use their own. This phone then stays logged in.</p>
+<div id="lguser"><label>Username<input name="user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label>Password<input name="pw" type="password" autocomplete="current-password"></label></div>
+<div id="lgcode" hidden><label>Code from your authenticator app<input name="code" inputmode="numeric" autocomplete="one-time-code"></label></div>
+<div class="lgerr" id="lgerr"></div>
+<div class="btns"><button type="button" id="lgcancel">Cancel</button><button type="submit" class="pri" id="lgbtn">Log in</button></div></form></dialog>
 <dialog id="relog"><form method="dialog"><h3>⚠ Logged out</h3><p class="rl">This phone was logged out of Home Assistant, so plan changes don't sync. Log in again to keep both phones the same.</p>
 <div class="btns"><button value="later" type="submit">Not now</button><button value="in" type="submit" class="pri">Log in</button></div></form></dialog>
 <dialog id="ed"><form method="dialog" id="edf"><h3 id="edt">Edit</h3><div id="edbody"></div>
@@ -256,7 +273,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261220240000';
+  const BUILD = '20261220260000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -491,9 +508,30 @@ const Sync = (() => {
     return busy;
   }
   function later() { if (!auth) return; clearTimeout(timer); timer = setTimeout(push, 700); }
-  function login() {
-    const st = Math.random().toString(36).slice(2); sessionStorage.setItem('gym-state', st);
-    location.href = HA + '/auth/authorize?response_type=code&client_id=' + encodeURIComponent(CLIENT) + '&redirect_uri=' + encodeURIComponent(CLIENT) + '&state=' + st;
+  // Log in right here (Dec 20): HA's own login steps over fetch, so the Home Screen app keeps the login.
+  // The password goes only to Home Assistant and is never saved here; only HA's login keys are kept.
+  let flow = null;
+  async function lf(path, body) {
+    const r = await fetch(HA + '/auth/login_flow' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ client_id: CLIENT, ...body }) });
+    if (!r.ok) throw new Error('HA ' + r.status); return r.json();
+  }
+  function login() { $('lgerr').textContent = ''; $('lgf').reset(); $('lgcode').hidden = true; $('lguser').hidden = false; flow = null; $('login').showModal(); }
+  async function submitLogin() {
+    const f = $('lgf').elements, btn = $('lgbtn'), err = $('lgerr');
+    btn.disabled = true; btn.textContent = 'Checking…'; err.textContent = '';
+    try {
+      let r;
+      if (flow && flow.step_id === 'mfa') r = await lf('/' + flow.flow_id, { code: f.code.value.trim() });
+      else { const a = await lf('', { handler: ['homeassistant', null], redirect_uri: CLIENT }); r = await lf('/' + a.flow_id, { username: f.user.value.trim(), password: f.pw.value }); }
+      if (r.type === 'create_entry') {
+        const j = await tokenReq({ grant_type: 'authorization_code', code: r.result });
+        saveAuth({ access: j.access_token, refresh: j.refresh_token, exp: Date.now() + j.expires_in * 1000 });
+        $('login').close(); sessionStorage.removeItem('gym-relog-skip'); toast('✓ Logged in to Home Assistant. Sync is on.'); state = 'busy'; paint(); pull();
+      } else if (r.type === 'form' && r.step_id === 'mfa') { flow = r; $('lguser').hidden = true; $('lgcode').hidden = false; f.code.focus(); err.textContent = r.errors && r.errors.base ? 'Wrong code. Try again.' : ''; }
+      else if (r.type === 'form') { err.textContent = (r.errors || {}).base === 'invalid_auth' ? 'Wrong name or password.' : 'Home Assistant said no. Try again.'; }
+      else err.textContent = 'Login did not work. Try again.';
+    } catch (e) { err.textContent = "Can't reach Home Assistant. Is Tailscale on?"; }
+    btn.disabled = false; btn.textContent = 'Log in';
   }
   function logout() { saveAuth(null); try { localStorage.removeItem('gym-was-in'); } catch (e) {} status = ''; state = 'off'; paint(); toast('Logged out. Changes stay on this phone only.'); }
   // Logged out by itself (not by tapping Log out) → a sheet asks to log in again. "Not now" waits until the app is opened next time.
@@ -504,8 +542,8 @@ const Sync = (() => {
   }
   function paint() {
     const ch = document.getElementById('syncchip');
-    if (ch) { ch.hidden = state === 'off'; ch.className = 'chip ' + ({ ok: 'ok', busy: 'busy', err: 'err', out: 'err' }[state] || '');
-      ch.textContent = { ok: '✓ Synced' + (last ? ' ' + fmt(last) : ''), busy: '⇄ Syncing…', err: '⚠ Not synced', out: '⚠ Logged out' }[state] || ''; }
+    if (ch) { ch.hidden = false; ch.className = 'chip ' + ({ ok: 'ok', busy: 'busy', err: 'err', out: 'err' }[state] || '');
+      ch.textContent = { ok: '✓ Synced' + (last ? ' ' + fmt(last) : ''), busy: '⇄ Syncing…', err: '⚠ Not synced', out: '⚠ Logged out', off: '○ Sync off · Log in' }[state] || ''; }
     const el = document.getElementById('sync'); if (!el) return;
     const sh = document.getElementById('share'); if (sh) sh.hidden = !!auth;
     el.innerHTML = auth
@@ -521,7 +559,7 @@ const Sync = (() => {
     saveAuth({ access: j.access_token, refresh: j.refresh_token, exp: Date.now() + j.expires_in * 1000 });
     state = 'busy'; setTimeout(() => toast('✓ Logged in to Home Assistant. Sync is on.'), 400);
   })().catch(() => { status = 'Login did not work. Try again.'; state = 'out'; setTimeout(() => toast('⚠ Login did not work. Try again.'), 400); });
-  return { pull, later, login, logout, paint, ready, askLogin, get on() { return !!auth; }, get state() { return state; } };
+  return { pull, later, login, submitLogin, logout, paint, ready, askLogin, get on() { return !!auth; }, get state() { return state; } };
 })();
 let cur = { dk: '', steps: [] };
 const ph = (x) => /warm-up/i.test(x.nm) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(x.nm) ? 'r' : 'm';
@@ -688,8 +726,10 @@ $('edf').addEventListener('submit', (ev) => {
   edCtx = null; saveEd(); render(); toast('Saved', () => restore(c.dk, before));
 });
 // ---- send edits to the other phone with a link
+$('lgf').addEventListener('submit', (e) => { e.preventDefault(); Sync.submitLogin(); });
+$('lgcancel').addEventListener('click', () => $('login').close());
 $('relog').addEventListener('close', () => { if ($('relog').returnValue === 'in') Sync.login(); else sessionStorage.setItem('gym-relog-skip', '1'); });
-$('syncchip').addEventListener('click', () => { if (!Sync.on) { sessionStorage.removeItem('gym-relog-skip'); Sync.askLogin(); return; } $('sync').scrollIntoView({ behavior: 'smooth', block: 'center' }); Sync.pull(); });
+$('syncchip').addEventListener('click', () => { if (!Sync.on) { Sync.login(); return; } $('sync').scrollIntoView({ behavior: 'smooth', block: 'center' }); Sync.pull(); });
 $('sync').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const a = b.dataset.s;
   if (a === 'in') Sync.login(); else if (a === 'out') confirm2(b, 'Sure? Log out', Sync.logout); else { b.textContent = 'Syncing…'; Sync.pull().then(() => { Sync.paint(); toast(document.querySelector('#syncchip.ok') ? '✓ Synced' : '⚠ Not synced. Is Tailscale on?'); }); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) Sync.pull(); });

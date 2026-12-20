@@ -188,7 +188,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261220130000';
+  const BUILD = '20261220160000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -273,17 +273,35 @@ function roman(w, d) {
   }
   return { h: 'Rest day', s: 'Weekend off. A walk outside is a bonus.', steps: [] };
 }
-const F1 = [S('Warm-up: Thrusters','10 lb (4.5 kg) dumbbells',[['20','reps']]),S('Thrusters + Lateral raise with hold','Back to back = 1 round. Thrusters 20 lb (9 kg), raises 10 lb (4.5 kg)',[['3 rounds',''],['10 + 15','reps']]),S('Single-leg deadlift ("crane") + Band side steps','Crane 20 lb (9 kg), same leg all 15. Heavy band.',[['3 rounds',''],['15 + 10','reps']]),S('Wall push-ups + Wide-grip lat pulldown','Pulldown at 27 on the machine',[['3 rounds',''],['12 + 12','reps']]),S('Superman + Glute bridge','On a mat',[['3 rounds',''],['15 + 15','reps']])];
-const F2=[S('Warm-up: Squats + light jump squats','Bodyweight',[['20 + 8-10','reps']]),S('Thrusters + Close reverse-grip pulldown','Thrusters 11 lb (5 kg) dumbbells, pulldown about 45 lb (20 kg)',[['4 rounds',''],['20 + ask friend','reps']]),S('Reverse lunges + Standing dumbbell press','Lunges no weight, alternating. Press 11 lb (5 kg)',[['4 rounds',''],['30 + 15','reps']]),S('Dumbbell deadlift + Straight-arm lateral raise','Deadlift about 22 lb (10 kg), raises 11 lb (5 kg)',[['4 rounds',''],['20 + 15','reps']]),S('Dead bug + Plank shoulder taps','On a mat. Taps: as many as her friend says',[['20 + ask friend','reps']])];
+// Mariia, plan v1 (Dec 20, 2026). Main plan = evenings with Roman. Lunch with her friend (Mon/Wed/Fri) is extra and set by the friend.
+// Strength Tue + Thu (not after lunch days). Start light; double progression (10-15 reps). No running, no jumps.
+const msets = (w) => (w <= 2 || w === 8) ? 2 : 3;
+const minc = (w) => w <= 2 ? 5 : w <= 4 ? 6 : w <= 6 ? 7 : 8;
+const mwalk = (w) => [T(3, 4.5, 0, 'Walk: warm-up'), { ...T(w <= 2 ? 12 : 15, 4.8, minc(w), 'Incline walk: warm-up'), how: 'Steady. Breathing harder but able to talk. Don\'t hold the rails.' }];
+// Lunch with her friend is already full-body and leg-heavy (lunges, RDL, thrusters, abduction/adduction, bridges).
+// So evenings = back, chest, shoulders, arms + ONE leg machine she doesn't do at lunch. Same arm moves and core both days (less to learn).
+const MW1 = [['Leg Press', 'Feet shoulder-width. Lower slowly, push through heels. Don\'t lock knees.', '~70 lb · 32 kg'],
+  ['Lat Pulldown (wide grip)', 'Pull the bar to the top of your chest. Chest up, no leaning back.', '~35 lb · 16 kg'],
+  ['Chest Press', 'Machine. Handles at mid-chest. Push out, come back slowly.', '~20 lb · 9 kg'],
+  ['Biceps Curl (dumbbells)', 'Standing. Elbows stay at your sides. No swinging.', '2 x 10 lb · 2 x 4.5 kg'],
+  ['Triceps Pushdown', 'Cable with rope. Elbows stay at your sides.', '~15 lb · 7 kg']];
+const MW2 = [['Seated Leg Curl', 'Pad just above the heels. Curl down, come back slowly.', '~30 lb · 14 kg'],
+  ['Seated Row', 'Chest up, pull to your belly, squeeze shoulder blades.', '~25 lb · 11 kg'],
+  ['Shoulder Press (dumbbells, seated)', 'Back on the bench. Press up, lower to ear height. Stop if the shoulder pinches.', '2 x 5 lb · 2 x 2.3 kg'],
+  ['Biceps Curl (dumbbells)', 'Standing. Elbows stay at your sides. No swinging.', '2 x 10 lb · 2 x 4.5 kg'],
+  ['Triceps Pushdown', 'Cable with rope. Elbows stay at your sides.', '~15 lb · 7 kg']];
+const mlift = (L, w) => L.map((e) => { const u = both(e[2]); return { ...S(e[0], e[1], [[msets(w) + ' x 10-12', 'sets x reps'], [u[0], u[1] ? u[1] + ' · start weight' : 'start weight'], ['60-90 sec', 'rest']]), lift: 1 }; });
+const MCORE = S('Core on a mat', 'Same both days. 2 rounds: dead bug 8 per side, bird dog 8 per side, plank on knees 20 sec', [['8 min', 'time']]);
+const MCORE1 = MCORE, MCORE2 = MCORE;
+const MLUNCH = S('Lunch with your friend (extra)', "Do your friend's workout, 40-50 min. Not planned here. Skip any jumps; go lighter if something feels too heavy.", [['40-50 min', 'lunch']]);
 function mariia(w, d) {
-  const end = [S('Stretch','Same 6 stretches as Roman (list below)',[['5 min','time']]),S('Hydromassage (with Roman)','If her membership includes it. In gym clothes.',[['15 min','max']]),S('Sauna (with Roman)','Leave watch and phone in the locker. Water after.',[['10 min','max']])];
-  const mob = S('Mobility on a mat',"2 rounds: cat-cow 8, hip circles 8 per side, glute bridge 12, child's pose 30 sec",[['10 min','time']]);
-  const glute = S('Core and glute circuit','2 rounds: glute bridge 15, bird dog 8 per side, side plank 20 sec per side, band side steps 10 per side, dead bug 8 per side',[['15 min','time']]);
-  const easy = [T(30, 4.8, 3, 'Easy incline walk (or bike 30 min)'), mob, ...end];
-  const cardio = [{ t: 1, nm: 'Cardio: bike, elliptical or incline walk', min: 30, k: 5.0, inc: 5, how: '4 min moving, 1 min slow, repeat. Speed and incline shown are for the treadmill.' }, glute, ...end];
-  if (['Mon','Wed','Fri'].includes(d)) return { h: 'Lunch + 4:30', s: "Lunch workout 40-50 min with her friend (workout 1 or 2, whichever the friend picks). At 4:30 she trains about as long as Roman, then hydromassage and sauna together.", steps: [{ sec: 'Lunch, workout 1' }, ...F1, { sec: 'Lunch, workout 2' }, ...F2, { sec: '4:30 with Roman, about 70 min' }, ...easy] };
-  if (d === 'Tue' || d === 'Thu') return { h: '4:30 with Roman', s: 'No heavy lifting today. About 75 min with recovery, so she finishes when Roman does. Breathing harder but able to talk.', steps: cardio };
-  return { h: 'Rest day', s: 'Weekend off.', steps: [] };
+  const end = [S('Stretch', 'Same 6 stretches as Roman (list below)', [['5 min', 'time']]), S('Hydromassage', 'In gym clothes. Fine to keep the watch on.', [['15 min', 'max']]), S('Sauna (with Roman)', 'Leave watch and phone in the locker. Water after.', [['10 min', 'max']])];
+  const mob = S('Mobility on a mat', "2 rounds: cat-cow 8, hip circles 8 per side, glute bridge 12, child's pose 30 sec", [['10 min', 'time']]);
+  const wk = msets(w) + ' sets of each this week. About ' + (msets(w) === 2 ? 75 : 85) + ' min with hydromassage and sauna.';
+  if (d === 'Tue') return { h: 'Strength 1 (with Roman)', s: wk + ' Pick a weight you could lift 3 more times.', steps: [...mwalk(w), ...mlift(MW1, w), MCORE1, ...end] };
+  if (d === 'Thu') return { h: 'Strength 2 (with Roman)', s: wk + ' Pick a weight you could lift 3 more times.', steps: [...mwalk(w), ...mlift(MW2, w), MCORE2, ...end] };
+  if (['Mon', 'Wed', 'Fri'].includes(d)) return { h: 'Easy evening (with Roman)', s: 'You trained at lunch, so the evening is easy: walk, mobility, recovery. About 70 min. No lunch workout today? Still just this.', steps: [{ sec: 'Lunch' }, MLUNCH, { sec: '4:30 with Roman' }, T(30, 4.8, minc(w) - 2, 'Easy incline walk (or bike 30 min)'), mob, ...end] };
+  return { h: 'Rest day', s: 'Weekend off. A walk outside is a bonus.', steps: [] };
 }
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -359,6 +377,22 @@ $('help').innerHTML = `
 <li><b>Going up:</b> when every set hits the top reps, one plate heavier next time.</li>
 <li><b>Sets:</b> 2 in weeks 1-3 and 8, 3 in the other weeks.</li>
 <li><b>Machine taken?</b> Do the next one and come back.</li></ul></div></details>
+<details><summary>Mariia · how to progress</summary><div><ul>
+<li><b>Reps 10-12, then up to 15:</b> each week try 1 more rep. When all sets reach 15 reps with good form, go one weight step heavier and start again at 10.</li>
+<li><b>Sets:</b> 2 in weeks 1-2 and 8, 3 in the other weeks.</li>
+<li><b>Warm-up walk:</b> incline 5% in weeks 1-2, 6% in weeks 3-4, 7% in weeks 5-6, then 8%. 12 min in weeks 1-2, 15 min after.</li>
+<li><b>Too heavy?</b> If the last 2 reps look shaky, it is too heavy. Go lighter.</li>
+<li><b>Week 8 is an easy week:</b> 2 sets, same weights.</li>
+<li><b>Why evenings are mostly upper body:</b> lunch with your friend already works legs and glutes 3 times a week. Evenings add back, chest, shoulders and arms, plus one leg machine you don't do at lunch.</li>
+<li><b>Still sore or tired after 2 days?</b> Do Tuesday as the easy walk only.</li></ul></div></details>
+<details><summary>Mariia · lunch moves to go easy on</summary><div><p>Lunch stays your friend's plan. In the first weeks, take the easier version of these:</p><ul>
+<li><b>Jump squats:</b> skip. Do normal squats.</li>
+<li><b>Thrusters 20 lb:</b> use 10 lb.</li>
+<li><b>Crane (single-leg deadlift) 20 lb:</b> bodyweight, one hand on a rail.</li>
+<li><b>Lateral raise with hold 10 lb:</b> use 5 lb.</li>
+<li><b>Weighted reverse lunges:</b> bodyweight, hold a rail.</li>
+<li><b>Dumbbell pullover 8-10 kg:</b> use 5 lb (2 kg) or skip.</li>
+<li><b>Dynamic plank / shoulder taps:</b> knees down.</li></ul></div></details>
 <details><summary>Why it's built this way</summary><div><ul>
 <li>Whole body twice a week: training each muscle twice a week grows it more than once (<a href="https://pubmed.ncbi.nlm.nih.gov/27102172/">Schoenfeld 2016</a>); ACSM says all major muscles at least 2 days a week (<a href="https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf">ACSM 2026</a>).</li>
 <li>Runs on their own days: fresh legs for both. If you ever do both in one visit, weights first (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5752732/">Eddens 2017</a>).</li>

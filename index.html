@@ -139,6 +139,11 @@ details a{color:var(--acc)}
     border-left:1px solid rgba(200,255,46,.28);border-bottom-left-radius:26px}
 }
 /* Sync box (Dec 20) */
+.chip{display:inline-flex;align-items:center;gap:5px;margin-top:5px;border:1px solid var(--line2);background:var(--card);border-radius:99px;padding:0 10px;min-height:28px;font:700 12.5px var(--sans);color:var(--mut);white-space:nowrap;position:relative}
+.chip::after{content:"";position:absolute;inset:-8px -4px}
+.chip.ok{color:var(--acc);border-color:rgba(200,255,46,.35)}
+.chip.err{color:var(--red);border-color:rgba(255,77,77,.5)}
+.chip.busy{color:var(--ink)}
 .syn{margin-top:16px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .syn.on{border-color:rgba(200,255,46,.3)}
 .syn b{flex:1 1 100%;font:800 17px/1.1 var(--disp);letter-spacing:.05em;text-transform:uppercase}
@@ -163,6 +168,13 @@ details a{color:var(--acc)}
 .secrow .sec{flex:1;margin:0}
 .secrow .edbar{flex:none}
 .secrow .edbar button{flex:none;width:44px}
+#relog{width:min(420px,calc(100% - 24px));border:1px solid rgba(255,77,77,.5);border-radius:14px;background:var(--card);color:var(--ink);padding:18px;margin:auto}
+#relog::backdrop{background:rgba(0,0,0,.72)}
+#relog h3{margin:0 0 8px;font:800 26px/1 var(--disp);text-transform:uppercase;color:var(--red)}
+#relog .rl{margin:0 0 14px;color:var(--mut);font-size:15px}
+#relog .btns{display:flex;gap:8px}
+#relog .btns button{flex:1;min-height:46px;border-radius:99px;border:1px solid var(--line2);background:transparent;font:800 16px var(--disp);letter-spacing:.06em;text-transform:uppercase}
+#relog .btns .pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
 #ed{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 32px);border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);padding:16px;margin:auto;overflow:auto}
 #ed::backdrop{background:rgba(0,0,0,.72)}
 #ed h3{margin:0 0 12px;font:800 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
@@ -217,7 +229,7 @@ details a{color:var(--acc)}
   <div class="ctl">
   <header class="top">
     <h1 class="brand"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M14 0 2 17h7l-3 13L20 11h-7l4-11z" fill="#c8ff2e"/></svg>Gym</h1>
-    <div class="when" id="when"></div>
+    <div><div class="when" id="when"></div><button class="chip" id="syncchip" type="button" hidden></button></div>
   </header>
   <div class="seg" id="who"><button data-p="r">Roman</button><button data-p="m">Mariia</button></div>
   <div class="strip" id="weeks" aria-label="Week"></div>
@@ -234,6 +246,8 @@ details a{color:var(--acc)}
   <div class="foot" id="foot"></div>
   </div>
 </div>
+<dialog id="relog"><form method="dialog"><h3>⚠ Logged out</h3><p class="rl">This phone was logged out of Home Assistant, so plan changes don't sync. Log in again to keep both phones the same.</p>
+<div class="btns"><button value="later" type="submit">Not now</button><button value="in" type="submit" class="pri">Log in</button></div></form></dialog>
 <dialog id="ed"><form method="dialog" id="edf"><h3 id="edt">Edit</h3><div id="edbody"></div>
 <div class="btns"><button value="cancel" type="submit" formnovalidate>Cancel</button><button value="ok" type="submit" class="pri">Save</button></div></form></dialog>
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
@@ -242,7 +256,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261220220000';
+  const BUILD = '20261220240000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -414,25 +428,30 @@ const HA = 'https://homeassistant.tail8c8f58.ts.net', SYNC_LIST = 'todo.gym_plan
 const CLIENT = location.origin + location.pathname.replace(/index\.html$/, '');
 const Sync = (() => {
   let auth = null; try { auth = JSON.parse(localStorage.getItem('gym-auth') || 'null'); } catch (e) {}
-  const saveAuth = (a) => { auth = a; try { a ? localStorage.setItem('gym-auth', JSON.stringify(a)) : localStorage.removeItem('gym-auth'); } catch (e) {} };
-  let status = '', last = +(localStorage.getItem('gym-sync-last') || 0), timer = 0, busy = null;
+  const saveAuth = (a) => { auth = a; try { a ? localStorage.setItem('gym-auth', JSON.stringify(a)) : localStorage.removeItem('gym-auth'); if (a) localStorage.setItem('gym-was-in', '1'); } catch (e) {} };
+  let state = auth ? 'busy' : 'off', status = '', last = +(localStorage.getItem('gym-sync-last') || 0), timer = 0, busy = null;
   const tokenReq = async (body) => {
     const r = await fetch(HA + '/auth/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: CLIENT, ...body }) });
     if (!r.ok) { const e = new Error('login ' + r.status); e.status = r.status; throw e; }
     return r.json();
   };
-  async function token() {
+  // Stay logged in: the 30-min access key is renewed with the long login key whenever needed.
+  // The login is dropped ONLY when HA answers that the long key itself is invalid (400 invalid_grant / 401),
+  // never for no signal, Tailscale off, timeouts or HA restarting.
+  async function token(force) {
     if (!auth) return null;
-    if (auth.exp > Date.now() + 60000) return auth.access;
-    try { const j = await tokenReq({ grant_type: 'refresh_token', refresh_token: auth.refresh }); saveAuth({ ...auth, access: j.access_token, exp: Date.now() + j.expires_in * 1000 }); return auth.access; }
-    catch (e) { if (e.status >= 400 && e.status < 500) saveAuth(null); throw e; }
+    if (!force && auth.exp > Date.now() + 60000) return auth.access;
+    let j;
+    try { j = await tokenReq({ grant_type: 'refresh_token', refresh_token: auth.refresh }); }
+    catch (e) { if (e.status === 400 || e.status === 401) { saveAuth(null); throw new Error('Please log in again'); } throw e; }
+    saveAuth({ ...auth, access: j.access_token, exp: Date.now() + j.expires_in * 1000 }); return auth.access;
   }
-  async function svc(service, data, ret) {
-    const t = await token(); if (!t) throw new Error('not logged in');
+  async function svc(service, data, ret, again) {
+    const t = await token(again); if (!t) throw new Error('Please log in again');
     const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
     try {
       const r = await fetch(HA + '/api/services/todo/' + service + (ret ? '?return_response' : ''), { method: 'POST', signal: ctl.signal, headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ entity_id: SYNC_LIST, ...data }) });
-      if (r.status === 401) { saveAuth(null); throw new Error('Please log in again'); }
+      if (r.status === 401) { if (again) { saveAuth(null); throw new Error('Please log in again'); } return svc(service, data, ret, true); }
       if (!r.ok) throw new Error('HA ' + r.status);
       const x = await r.text(); return x ? JSON.parse(x) : null;
     } finally { clearTimeout(to); }
@@ -443,9 +462,10 @@ const Sync = (() => {
     if (!it) return null;
     try { return JSON.parse(it.description || 'null'); } catch (e) { return { t: 0, edits: {} }; }
   }
-  const ok = () => { last = Date.now(); status = ''; try { localStorage.setItem('gym-sync-last', String(last)); } catch (e) {} paint(); };
-  const fail = (e) => { status = /log in/i.test(e.message) ? 'Please log in again.' : "Can't reach Home Assistant. Is Tailscale on?"; paint(); };
+  const ok = () => { last = Date.now(); status = ''; state = 'ok'; try { localStorage.setItem('gym-sync-last', String(last)); } catch (e) {} paint(); };
+  const fail = (e) => { const out = /log in/i.test(e.message) || !auth; if (out) setTimeout(askLogin, 300); status = out ? 'You were logged out. Log in again to sync.' : "Can't reach Home Assistant. Is Tailscale on?"; state = out ? 'out' : 'err'; paint(); };
   async function push() {
+    state = 'busy'; paint();
     const body = JSON.stringify({ t: edT, edits });
     try {
       try { await svc('update_item', { item: SYNC_ITEM, description: body }); }
@@ -457,6 +477,7 @@ const Sync = (() => {
     if (!auth) return;
     if (busy) return busy;
     busy = (async () => {
+      state = 'busy'; paint();
       try {
         const r = await remote();
         if (r && r.t > edT) {
@@ -474,13 +495,22 @@ const Sync = (() => {
     const st = Math.random().toString(36).slice(2); sessionStorage.setItem('gym-state', st);
     location.href = HA + '/auth/authorize?response_type=code&client_id=' + encodeURIComponent(CLIENT) + '&redirect_uri=' + encodeURIComponent(CLIENT) + '&state=' + st;
   }
-  function logout() { saveAuth(null); status = ''; paint(); }
+  function logout() { saveAuth(null); try { localStorage.removeItem('gym-was-in'); } catch (e) {} status = ''; state = 'off'; paint(); toast('Logged out. Changes stay on this phone only.'); }
+  // Logged out by itself (not by tapping Log out) → a sheet asks to log in again. "Not now" waits until the app is opened next time.
+  function askLogin() {
+    let was = ''; try { was = localStorage.getItem('gym-was-in'); } catch (e) {}
+    if (auth || !was || sessionStorage.getItem('gym-relog-skip') || $('relog').open) return;
+    state = 'out'; paint(); $('relog').showModal();
+  }
   function paint() {
+    const ch = document.getElementById('syncchip');
+    if (ch) { ch.hidden = state === 'off'; ch.className = 'chip ' + ({ ok: 'ok', busy: 'busy', err: 'err', out: 'err' }[state] || '');
+      ch.textContent = { ok: '✓ Synced' + (last ? ' ' + fmt(last) : ''), busy: '⇄ Syncing…', err: '⚠ Not synced', out: '⚠ Logged out' }[state] || ''; }
     const el = document.getElementById('sync'); if (!el) return;
     const sh = document.getElementById('share'); if (sh) sh.hidden = !!auth;
     el.innerHTML = auth
-      ? '<div class="syn on"><b>⇄ Synced with Home Assistant</b><span>' + (status ? '<em>' + esc(status) + '</em>' : 'Both phones share changes.' + (last ? ' Last sync ' + fmt(last) + '.' : '')) + '</span><button data-s="now">Sync now</button><button data-s="out">Log out</button></div>'
-      : '<div class="syn"><b>Share changes between phones</b><span>Log in once with your Home Assistant user. Changes then show on both phones. Needs Tailscale on.</span><button data-s="in" class="pri">Log in with Home Assistant</button></div>';
+      ? '<div class="syn on"><b>' + (state === 'err' ? '⚠ Sync problem' : '✓ Sync is on') + '</b><span>' + (status ? '<em>' + esc(status) + '</em>' : 'Both phones share changes.' + (last ? ' Last sync ' + fmt(last) + '.' : '')) + '</span><button data-s="now">Sync now</button><button data-s="out">Log out</button></div>'
+      : '<div class="syn"><b>' + (state === 'out' ? '⚠ Logged out' : 'Share changes between phones') + '</b><span>' + (status ? '<em>' + esc(status) + '</em> ' : '') + 'Log in once with your Home Assistant user. Changes then show on both phones. Needs Tailscale on.</span><button data-s="in" class="pri">Log in with Home Assistant</button></div>';
   }
   const ready = (async () => {
     const q = new URLSearchParams(location.search), code = q.get('code');
@@ -489,8 +519,9 @@ const Sync = (() => {
     if (q.get('state') !== sessionStorage.getItem('gym-state')) return;
     const j = await tokenReq({ grant_type: 'authorization_code', code });
     saveAuth({ access: j.access_token, refresh: j.refresh_token, exp: Date.now() + j.expires_in * 1000 });
-  })().catch(() => { status = 'Login did not work. Try again.'; });
-  return { pull, later, login, logout, paint, ready, get on() { return !!auth; } };
+    state = 'busy'; setTimeout(() => toast('✓ Logged in to Home Assistant. Sync is on.'), 400);
+  })().catch(() => { status = 'Login did not work. Try again.'; state = 'out'; setTimeout(() => toast('⚠ Login did not work. Try again.'), 400); });
+  return { pull, later, login, logout, paint, ready, askLogin, get on() { return !!auth; }, get state() { return state; } };
 })();
 let cur = { dk: '', steps: [] };
 const ph = (x) => /warm-up/i.test(x.nm) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(x.nm) ? 'r' : 'm';
@@ -657,8 +688,10 @@ $('edf').addEventListener('submit', (ev) => {
   edCtx = null; saveEd(); render(); toast('Saved', () => restore(c.dk, before));
 });
 // ---- send edits to the other phone with a link
+$('relog').addEventListener('close', () => { if ($('relog').returnValue === 'in') Sync.login(); else sessionStorage.setItem('gym-relog-skip', '1'); });
+$('syncchip').addEventListener('click', () => { if (!Sync.on) { sessionStorage.removeItem('gym-relog-skip'); Sync.askLogin(); return; } $('sync').scrollIntoView({ behavior: 'smooth', block: 'center' }); Sync.pull(); });
 $('sync').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const a = b.dataset.s;
-  if (a === 'in') Sync.login(); else if (a === 'out') confirm2(b, 'Sure? Log out', Sync.logout); else { b.textContent = 'Syncing…'; Sync.pull().then(() => { Sync.paint(); toast('Synced'); }); } });
+  if (a === 'in') Sync.login(); else if (a === 'out') confirm2(b, 'Sure? Log out', Sync.logout); else { b.textContent = 'Syncing…'; Sync.pull().then(() => { Sync.paint(); toast(document.querySelector('#syncchip.ok') ? '✓ Synced' : '⚠ Not synced. Is Tailscale on?'); }); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) Sync.pull(); });
 $('share').addEventListener('click', async () => {
   if (!Object.keys(edits).length) { toast('No changes to send'); return; }
@@ -720,7 +753,7 @@ document.addEventListener('visibilitychange', () => {
 render();
 centerOn('weeks');
 Sync.paint();
-Sync.ready.then(() => { Sync.paint(); return Sync.pull(); });
+Sync.ready.then(() => { Sync.paint(); if (!Sync.on) Sync.askLogin(); return Sync.pull(); });
 }
 </script>
 </body>

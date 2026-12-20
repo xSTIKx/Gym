@@ -124,6 +124,47 @@ details a{color:var(--acc)}
 .toast.show{opacity:1;transform:none;pointer-events:auto}
 .toast span{overflow:hidden;text-overflow:ellipsis}
 .toast button{border:0;background:var(--acc);color:var(--on);font:800 14px var(--disp);letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:7px 14px}
+/* iPhone Duo closed (Dec 20): the clock/LTE pill floats over the top-right corner (about 64 px wide, 200 px tall).
+   The controls keep clear of it, and the corner gets a lime side rail, so it looks designed, not cut off.
+   Legend moves up and the day row starts below the pill, full width. */
+@media (max-width:440px) and (max-height:760px){
+  .ctl{display:flex;flex-direction:column;position:relative}
+  .ctl>.top,.ctl>.seg,#weeks,.ctl>.legend{margin-right:64px}
+  .ctl>.legend{order:3;margin:2px 64px 12px 0;gap:12px;font-size:12.5px}
+  #days{order:4}
+  .ctl>*{position:relative;z-index:1}
+  .ctl::before{content:"";position:absolute;z-index:0;pointer-events:none;right:-16px;width:66px;
+    top:calc(-8px - env(safe-area-inset-top));height:calc(206px + env(safe-area-inset-top));
+    background:linear-gradient(180deg,rgba(200,255,46,.04) 0%,rgba(200,255,46,.13) 70%,rgba(200,255,46,.02) 100%);
+    border-left:1px solid rgba(200,255,46,.28);border-bottom-left-radius:26px}
+}
+/* Edit mode (Dec 20): change any day right in the app */
+.edbtn{margin-top:12px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 16px;min-height:44px;font:700 14px var(--sans);position:relative}
+.edbtn.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.edtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.edtools p{flex:1 1 100%;margin:0;color:var(--mut);font-size:13.5px}
+.edtools button,.edbar button{flex:1 1 0;min-height:44px;border:1px solid var(--line2);background:var(--card2);border-radius:8px;font:700 14px var(--sans);color:var(--ink);padding:0 8px;white-space:nowrap}
+.edtools button.warn,.edbar button.warn{border-color:var(--red);color:var(--red)}
+.edbar{grid-column:1/-1;display:flex;gap:6px;order:4}
+.edbar button:disabled{opacity:.3}
+.step.ed{cursor:default;grid-template-columns:minmax(0,1fr)}
+.step.ed .box{display:none}
+.tag i{font-style:normal;color:var(--acc);letter-spacing:.06em}
+.secrow{display:flex;gap:8px;align-items:center;margin:16px 0 8px}
+.secrow .sec{flex:1;margin:0}
+.secrow .edbar{flex:none}
+.secrow .edbar button{flex:none;width:44px}
+#ed{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 32px);border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);padding:16px;margin:auto;overflow:auto}
+#ed::backdrop{background:rgba(0,0,0,.72)}
+#ed h3{margin:0 0 12px;font:800 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
+#ed label{display:block;font:600 13px var(--sans);color:var(--mut);margin-bottom:10px}
+#ed input,#ed textarea{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--ink);font:500 16px var(--sans);padding:10px;min-height:44px}
+#ed .pair{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
+#ed .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#ed .hint{color:var(--faint);font-size:12.5px;margin:-4px 0 10px}
+#ed .btns{display:flex;gap:8px;margin-top:6px}
+#ed .btns button{flex:1;min-height:46px;border-radius:99px;border:1px solid var(--line2);background:transparent;font:800 16px var(--disp);letter-spacing:.06em;text-transform:uppercase}
+#ed .btns .pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* All screens (Dec 15): Pro, Pro Max, iPhone Duo closed (~380 wide) + open (~890 x 626), Mac.
@@ -179,16 +220,19 @@ details a{color:var(--acc)}
   <div class="sec">Good to know</div>
   <div id="help"></div>
   <button class="clear" id="reset">Clear today's ticks</button>
+  <button class="clear" id="share">Send my plan changes to the other phone</button>
   <div class="foot" id="foot"></div>
   </div>
 </div>
+<dialog id="ed"><form method="dialog" id="edf"><h3 id="edt">Edit</h3><div id="edbody"></div>
+<div class="btns"><button value="cancel" type="submit" formnovalidate>Cancel</button><button value="ok" type="submit" class="pri">Save</button></div></form></dialog>
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
 
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261220170000';
+  const BUILD = '20261220210000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -260,15 +304,15 @@ const LIGHT = { h: 'Light comeback day', s: 'About 50 min. Easy only: you can ta
 const MLIGHT = { h: 'Easy day with Roman', s: 'About 50 min. Easy: you can talk the whole time. A good first try of the mat moves from your new plan.', steps: [
   T(5, 4.5, 0, 'Walk: warm-up'), { ...T(20, 4.8, 5, 'Incline walk'), how: 'Steady. Breathing a bit harder but able to talk. Don\'t hold the rails.' }, T(5, 4.0, 0, 'Slow walk: cool-down'),
   S('Mobility on a mat', "2 rounds: cat-cow 8, hip circles 8 per side, child's pose 30 sec", [['5 min', 'time']]),
-  S('Core on a mat', 'The same core as your new plan. 2 rounds: dead bug 8 per side, bird dog 8 per side, plank on knees 20 sec', [['8 min', 'time']]),
+  S('Core on a mat', '2 rounds: dead bug 8 per side, bird dog 8 per side, plank on knees 20 sec', [['8 min', 'time']]),
   S('Long stretch', 'The 6 stretches (list below), 45 sec each.', [['8 min', 'time']]),
   S('Sauna (optional)', 'Up to 10 min. Roman skips it today. Leave watch and phone in the locker. Water after.', [['10 min', 'max']])] };
 function roman(w, d) {
   const wt = sets(w) === 2 ? 'About 70 min' : 'About 85 min';
-  if (d === 'Mon') return { h: 'Weights A', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, dyn, wset('Leg Press'), ...lift(A, w), ...finish(w)] };
+  if (d === 'Tue') return { h: 'Weights A', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, dyn, wset('Leg Press'), ...lift(A, w), ...finish(w)] };
   if (d === 'Thu') return { h: 'Weights B', s: wt + ' including hydromassage and sauna. ' + sets(w) + ' sets of each this week.', steps: [...warm, dyn, wsetBW, ...lift(B, w), ...finish(w)] };
-  if (d === 'Tue' || d === 'Fri') {
-    const main = d === 'Tue' ? [T(TUE[w][0], TUE[w][1], 1, 'Easy run')] : friMain(w);
+  if (d === 'Mon' || d === 'Fri') {
+    const main = d === 'Mon' ? [T(TUE[w][0], TUE[w][1], 1, 'Easy run')] : friMain(w);
     if (!main) return { h: 'Rest day', s: 'Friday runs start in week 4. Rest, or come for sauna only.', steps: [] };
     const tot = 5 + main.reduce((a, x) => a + x.min, 0) + 5 + 10 + 5 + sauna(w);
     return { h: 'Run', s: 'About ' + tot + ' min including sauna. Easy pace: you can say short sentences. Heart rate under 155.', steps: [...warm.map((x) => ({ ...x, inc: x.inc === 2 ? 1 : 0 })), ...main, ...cool, core, ...finishR(w)] };
@@ -279,34 +323,43 @@ function roman(w, d) {
   }
   return { h: 'Rest day', s: 'Weekend off. A walk outside is a bonus.', steps: [] };
 }
-// Mariia, plan v1 (Dec 20, 2026). Main plan = evenings with Roman. Lunch with her friend (Mon/Wed/Fri) is extra and set by the friend.
-// Strength Tue + Thu (not after lunch days). Start light; double progression (10-15 reps). No running, no jumps.
-const msets = (w) => (w <= 2 || w === 8) ? 2 : 3;
-const minc = (w) => w <= 2 ? 5 : w <= 4 ? 6 : w <= 6 ? 7 : 8;
-const mwalk = (w) => [T(3, 4.5, 0, 'Walk: warm-up'), { ...T(w <= 2 ? 12 : 15, 4.8, minc(w), 'Incline walk: warm-up'), how: 'Steady. Breathing harder but able to talk. Don\'t hold the rails.' }];
-// Lunch with her friend is already full-body and leg-heavy (lunges, RDL, thrusters, abduction/adduction, bridges).
-// So evenings = back, chest, shoulders, arms + ONE leg machine she doesn't do at lunch. Same arm moves and core both days (less to learn).
-const MW1 = [['Leg Press', 'Feet shoulder-width. Lower slowly, push through heels. Don\'t lock knees.', '~70 lb · 32 kg'],
-  ['Lat Pulldown (wide grip)', 'Pull the bar to the top of your chest. Chest up, no leaning back.', '~35 lb · 16 kg'],
-  ['Chest Press', 'Machine. Handles at mid-chest. Push out, come back slowly.', '~20 lb · 9 kg'],
-  ['Biceps Curl (dumbbells)', 'Standing. Elbows stay at your sides. No swinging.', '2 x 10 lb · 2 x 4.5 kg'],
-  ['Triceps Pushdown', 'Cable with rope. Elbows stay at your sides.', '~15 lb · 7 kg']];
-const MW2 = [['Seated Leg Curl', 'Pad just above the heels. Curl down, come back slowly.', '~30 lb · 14 kg'],
-  ['Seated Row', 'Chest up, pull to your belly, squeeze shoulder blades.', '~25 lb · 11 kg'],
-  ['Shoulder Press (dumbbells, seated)', 'Back on the bench. Press up, lower to ear height. Stop if the shoulder pinches.', '2 x 5 lb · 2 x 2.3 kg'],
-  ['Biceps Curl (dumbbells)', 'Standing. Elbows stay at your sides. No swinging.', '2 x 10 lb · 2 x 4.5 kg'],
-  ['Triceps Pushdown', 'Cable with rope. Elbows stay at your sides.', '~15 lb · 7 kg']];
-const mlift = (L, w) => L.map((e) => { const u = both(e[2]); return { ...S(e[0], e[1], [[msets(w) + ' x 10-12', 'sets x reps'], [u[0], u[1] ? u[1] + ' · start weight' : 'start weight'], ['60-90 sec', 'rest']]), lift: 1 }; });
-const MCORE = S('Core on a mat', 'Same both days. 2 rounds: dead bug 8 per side, bird dog 8 per side, plank on knees 20 sec', [['8 min', 'time']]);
-const MCORE1 = MCORE, MCORE2 = MCORE;
-const MLUNCH = S('Lunch with your friend (extra)', "Do your friend's workout, 40-50 min. Not planned here. Skip any jumps; go lighter if something feels too heavy.", [['40-50 min', 'lunch']]);
+// Mariia, plan v2 (Dec 20, 2026): she trains WITH Roman, same days, same exercises, her own weights.
+// Strength Tue + Thu (no lunch with her friend those days). Mon/Wed/Fri: friend's lunch, then an easy evening next to Roman.
+// Her weights for Roman's A and B lists, same order.
+const MA = ['~70 lb · 32 kg', '~30 lb · 14 kg', '~30 lb · 14 kg', '~20 lb · 9 kg', '~35 lb · 16 kg', '~15 lb · 7 kg', '~50 lb · 23 kg', '~20 lb · 9 kg'];
+const MB = ['10 lb · 4.5 kg', '2 x 10 lb · 2 x 4.5 kg', '~40 lb · 18 kg', 'body', '~15 lb/arm · 7 kg/arm', '~20 lb · 9 kg', '~10 lb/arm · 4.5 kg/arm', '~15 lb · 7 kg'];
+const MCUE = { 'Goblet Squat': 'One dumbbell held at chest. Sit back to a bench, touch it, stand up. 2nd floor.' };
+const mlift = (L, W, w) => L.map((e, i) => { const u = both(W[i]); return { ...S(e[0], MCUE[e[0]] || e[1], [[sets(w) + ' x ' + e[2], 'sets x reps'], [u[0], u[1] ? u[1] + ' · her start weight' : 'her start weight'], [e[3], 'rest']]), lift: 1 }; });
+// Lunch with her friend, planned (Dec 20): 40-50 min, built around Tue + Thu weights with Roman.
+// Mon: upper body + core (legs rest before Tue). Wed: cardio + mobility (between two weights days). Fri: cardio intervals + glutes/core.
+const lwarm = { ...T(8, 4.8, 4, 'Lunch warm-up: incline walk (or bike)'), how: 'Easy. Then start the circuit.' };
+const LUNCH = {
+  Mon: [lwarm,
+    S('Knee push-ups + Lat Pulldown (wide grip)', 'Only 2 rounds: tomorrow is weights with Roman. Back to back = 1 round. Push-ups on knees (or on a wall). Pulldown to the top of the chest.', [['2 rounds', ''], ['10 + 12', 'reps'], ['~35 lb · 16 kg', 'pulldown']]),
+    S('Lateral raise + Seated Row', 'Raise only to shoulder height, 5 lb (2 kg) each hand. Row: chest up, squeeze shoulder blades.', [['2 rounds', ''], ['12 + 12', 'reps'], ['~25 lb · 11 kg', 'row']]),
+    S('Standing dumbbell press + Biceps curl', 'Press 5 lb (2 kg) each hand, curl 10 lb (4.5 kg) each hand. No swinging.', [['2 rounds', ''], ['10 + 12', 'reps']]),
+    S('Glute bridge + Superman', 'On a mat. Squeeze at the top for 1 sec.', [['3 rounds', ''], ['15 + 12', 'reps']]),
+    S('Dead bug + Shoulder taps (knees down)', 'On a mat. Slow.', [['2 rounds', ''], ['8/side + 16', 'reps']])],
+  Wed: [{ ...T(25, 5.0, 6, 'Cardio: incline walk, bike or elliptical'), how: 'Steady, breathing harder but able to talk. Pick any machine; speed and incline shown are for the treadmill.' },
+    S('Mobility + glutes on a mat', "2 rounds: cat-cow 8, hip circles 8 per side, band side steps 10 per side (light band), bird dog 8 per side, child's pose 30 sec", [['12 min', 'time']]),
+    S('Stretch', 'The 6 stretches (list below), 30 sec each.', [['5 min', 'time']])],
+  Fri: [lwarm,
+    { t: 1, nm: 'Cardio intervals: bike or elliptical', min: 18, k: 5.5, inc: 6, how: '1 min harder, 2 min easy. 6 rounds. No running, no jumps. Speed and incline shown are for a treadmill.' },
+    S('Band side steps + Glute bridge', 'Light or medium band above the knees.', [['3 rounds', ''], ['10/side + 15', 'reps']]),
+    S('Bird dog + Side plank (knees down)', 'On a mat. Slow.', [['2 rounds', ''], ['8/side + 20 sec/side', '']]),
+    S('Stretch', 'The 6 stretches (list below), 30 sec each.', [['5 min', 'time']])]
+};
 function mariia(w, d) {
-  const end = [S('Stretch', 'Same 6 stretches as Roman (list below)', [['5 min', 'time']]), S('Hydromassage', 'In gym clothes. Fine to keep the watch on.', [['15 min', 'max']]), S('Sauna (with Roman)', 'Leave watch and phone in the locker. Water after.', [['10 min', 'max']])];
-  const mob = S('Mobility on a mat', "2 rounds: cat-cow 8, hip circles 8 per side, glute bridge 12, child's pose 30 sec", [['10 min', 'time']]);
-  const wk = msets(w) + ' sets of each this week. About ' + (msets(w) === 2 ? 75 : 85) + ' min with hydromassage and sauna.';
-  if (d === 'Tue') return { h: 'Strength 1 (with Roman)', s: wk + ' Pick a weight you could lift 3 more times.', steps: [...mwalk(w), ...mlift(MW1, w), MCORE1, ...end] };
-  if (d === 'Thu') return { h: 'Strength 2 (with Roman)', s: wk + ' Pick a weight you could lift 3 more times.', steps: [...mwalk(w), ...mlift(MW2, w), MCORE2, ...end] };
-  if (['Mon', 'Wed', 'Fri'].includes(d)) return { h: 'Easy evening (with Roman)', s: 'You trained at lunch, so the evening is easy: walk, mobility, recovery. About 70 min. No lunch workout today? Still just this.', steps: [{ sec: 'Lunch' }, MLUNCH, { sec: '4:30 with Roman' }, T(30, 4.8, minc(w) - 2, 'Easy incline walk (or bike 30 min)'), mob, ...end] };
+  const end = [STRETCH, HYDRO, SAUNA(w)].map((x) => ({ ...x, nm: x.nm.replace('with Mariia', 'with Roman') }));
+  const mcore = S('Core on a mat (same as Roman)', '2 rounds: plank 20-30 sec (knees down is fine), dead bug 8 per side, side plank on knees 20 sec per side', [['10 min', 'time']]);
+  if (d === 'Tue' || d === 'Thu') {
+    const A_ = d === 'Tue';
+    return { h: (A_ ? 'Weights A' : 'Weights B') + ' with Roman', s: 'Same exercises as Roman, side by side, your own weights. ' + sets(w) + ' sets of each this week. Weights with "~" are a guess: first set too easy, go 1 plate up; too hard, 1 down. Write down what worked.', steps: [...warm, dyn, A_ ? wset('Leg Press') : wsetBW, ...mlift(A_ ? A : B, A_ ? MA : MB, w), ...finish(w).map((x) => ({ ...x, nm: x.nm.replace('with Mariia', 'with Roman') }))] };
+  }
+  if (['Mon', 'Wed', 'Fri'].includes(d)) {
+    const mn = d === 'Wed' ? 25 : 30, inc = w <= 2 ? 4 : w <= 6 ? 5 : 6;
+    return { h: 'Easy evening with Roman', s: 'Lunch is planned below: show your friend. The evening is easy: walk on the treadmill next to Roman, then stretch and sauna (Wed: also the same core as him). About 50-60 min.', steps: [{ sec: 'Lunch with your friend (' + ({ Mon: 'upper body + core', Wed: 'cardio + mobility', Fri: 'cardio + glutes' })[d] + ', 40-50 min). Show her this card.' }, ...LUNCH[d], { sec: '4:30 with Roman' }, T(5, 4.5, 0, 'Walk: warm-up'), { ...T(mn, 4.8, inc, 'Incline walk'), how: 'Next to Roman. Breathing a bit harder but able to talk.' }, T(5, 4.0, 0, 'Slow walk: cool-down'), ...(d === 'Wed' ? [mcore] : []), ...end.filter((x) => !/Hydro/.test(x.nm))] };
+  }
   return { h: 'Rest day', s: 'Weekend off. A walk outside is a bonus.', steps: [] };
 }
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -328,17 +381,34 @@ try { const s = JSON.parse(localStorage.getItem('gym-who') || '{}'); if (s.p) st
 const save = () => { try { localStorage.setItem('gym-who', JSON.stringify({ p: st.p })); localStorage.setItem('gym-ticks', JSON.stringify(ticks)); } catch (e) {} };
 (function prune() { const cut = Date.now() - 120 * 864e5; for (const k of Object.keys(ticks)) { const m = k.match(/(\d{4})-(\d+)-(\d+):/); if (m && new Date(+m[1], m[2] - 1, +m[3]) < cut) delete ticks[k]; } save(); })();
 
+// ---- edits (Dec 20): change any day right in the app. Saved on this phone, for that person + weekday, every week.
+// "Send my plan changes" makes a link; opening it on the other phone loads the same changes.
+let edits = {}, editing = false;
+try { edits = JSON.parse(localStorage.getItem('gym-edits') || '{}'); } catch (e) {}
+const saveEd = () => { try { localStorage.setItem('gym-edits', JSON.stringify(edits)); } catch (e) {} };
+function withIds(steps) { const c = {}; return steps.map((x) => { const b = x.sec ? 'sec:' + x.sec : x.nm; c[b] = (c[b] || 0) + 1; return { ...x, id: b + '#' + c[b] }; }); }
+function applyEd(steps, dk) {
+  let out = withIds(steps); const e = edits[dk]; if (!e) return out;
+  const del = e.del || {}, ed = e.ed || {};
+  out = out.filter((x) => !del[x.id]).map((x) => ed[x.id] ? { ...x, ...ed[x.id], edited: 1 } : x);
+  out = out.concat((e.add || []).map((x) => ({ ...x, edited: 1 })));
+  if (e.ord) { const pos = {}; e.ord.forEach((id, i) => { pos[id] = i; }); out = out.map((x, i) => ({ x, i })).sort((a, b) => (pos[a.x.id] ?? 1000 + a.i) - (pos[b.x.id] ?? 1000 + b.i)).map((o) => o.x); }
+  return out;
+}
+const edOf = (dk) => (edits[dk] = edits[dk] || {});
+let cur = { dk: '', steps: [] };
 const ph = (x) => /warm-up/i.test(x.nm) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(x.nm) ? 'r' : 'm';
 const PHN = { w: 'Warm-up', m: 'Workout', r: 'Recovery' };
 const yt = (n) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(n + ' machine how to beginner');
 const fmt = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 function stepHTML(x, i, key, nowI) {
-  if (x.sec) return '<div class="sec">' + esc(x.sec) + '</div>';
-  const done = ticks[key + i] ? ' done' : '';
-  const now = i === nowI ? ' now' : '';
-  const head = '<div class="step ph-' + ph(x) + done + now + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div>' + '<div class="tag">' + (now ? '<b>Next up</b>' : '') + '<span>' + PHN[ph(x)] + (x.t ? ' · Treadmill' : '') + '</span>' + (ticks[key + i] > 1 ? '<em>✓ ' + fmt(ticks[key + i]) + '</em>' : '') + '</div>' + '<div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + (x.lift ? '<a class="yt" href="' + yt(x.nm) + '" target="_blank" rel="noopener">▶&#xFE0E; Watch how on YouTube</a>' : '') + '</div>';
-  if (x.t) return head + '<div class="big"><div>' + x.min + '<small>min</small></div><div class="k">' + mph(x.k) + '<small>mph<br>' + x.k.toFixed(1) + ' km/h</small></div><div>' + x.inc + '%<small>incline</small></div></div></div>';
-  return head + '<div class="big n' + x.big.length + '">' + x.big.map((b) => '<div>' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</div>').join('') + '</div></div>';
+  const bar = editing ? '<div class="edbar"><button data-a="up" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>↑</button><button data-a="dn" aria-label="Move down"' + (i === cur.steps.length - 1 ? ' disabled' : '') + '>↓</button>' + (x.sec ? '' : '<button data-a="ed">✎ Edit</button>') + '<button data-a="del" aria-label="Delete">✕</button></div>' : '';
+  if (x.sec) return editing ? '<div class="secrow" data-i="' + i + '"><div class="sec">' + esc(x.sec) + '</div>' + bar + '</div>' : '<div class="sec">' + esc(x.sec) + '</div>';
+  const done = !editing && ticks[key + x.id] ? ' done' : '';
+  const now = !editing && i === nowI ? ' now' : '';
+  const head = '<div class="step ph-' + ph(x) + done + now + (editing ? ' ed' : '') + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div>' + '<div class="tag">' + (now ? '<b>Next up</b>' : '') + '<span>' + PHN[ph(x)] + (x.t ? ' · Treadmill' : '') + '</span>' + (x.edited ? '<i>· changed</i>' : '') + (!editing && ticks[key + x.id] > 1 ? '<em>✓ ' + fmt(ticks[key + x.id]) + '</em>' : '') + '</div>' + '<div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + (x.lift ? '<a class="yt" href="' + yt(x.nm) + '" target="_blank" rel="noopener">▶&#xFE0E; Watch how on YouTube</a>' : '') + '</div>';
+  if (x.t) return head + '<div class="big"><div>' + x.min + '<small>min</small></div><div class="k">' + mph(x.k) + '<small>mph<br>' + x.k.toFixed(1) + ' km/h</small></div><div>' + x.inc + '%<small>incline</small></div></div>' + bar + '</div>';
+  return head + '<div class="big n' + x.big.length + '">' + x.big.map((b) => '<div>' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</div>').join('') + '</div>' + bar + '</div>';
 }
 const dateOf = (w, i) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + i).getDate();
 function render() {
@@ -347,24 +417,28 @@ function render() {
   $('weeks').innerHTML = Array.from({ length: 12 }, (_, i) => '<button data-w="' + (i + 1) + '" class="' + (st.w === i + 1 ? 'on ' : '') + (tw === i + 1 ? 'today' : '') + '">' + (i + 1) + '<small>wk</small></button>').join('');
   $('days').innerHTML = DAYS.map((d, i) => '<button data-d="' + d + '" class="' + (st.d === d ? 'on ' : '') + (td === d && tw === st.w ? 'today' : '') + '">' + dateOf(st.w, i) + '<small>' + d + '</small></button>').join('');
   const isToday = st.w === tw && st.d === td;
-  const r = (isToday && today < START) ? (st.p === 'r' ? LIGHT : MLIGHT) : (st.p === 'r' ? roman : mariia)(st.w, st.d);
+  const r0 = (isToday && today < START) ? (st.p === 'r' ? LIGHT : MLIGHT) : (st.p === 'r' ? roman : mariia)(st.w, st.d);
+  const dk = st.p + ':' + ((r0 === LIGHT || r0 === MLIGHT) ? 'light' : st.d);
+  const r = { ...r0, steps: applyEd(r0.steps, dk) }; cur = { dk, steps: r.steps };
   const key = st.p + st.w + st.d + dkey + ':';
   const real = r.steps.map((x, i) => x.sec ? -1 : i).filter((i) => i >= 0);
-  const doneN = real.filter((i) => ticks[key + i]).length;
-  const nowI = real.find((i) => !ticks[key + i]);
-    let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ((r === LIGHT || r === MLIGHT) ? ' · Today, Sun Dec 20' : ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '')) + '</div><h2>' + esc(r.h) + '</h2><p>' + esc(r.s) + '</p>' +
-    (real.length ? '<div class="prog"><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div><b>' + doneN + '<span> / ' + real.length + '</span></b></div>' : '') + '</div>';
-  if (st.p === 'r' && (st.d === 'Tue' || st.d === 'Fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. Heart rate over 155: slow down 0.3 mph or walk 1 min.</span></div>';
+  const tk = (i) => ticks[key + r.steps[i].id];
+  const doneN = real.filter((i) => tk(i)).length;
+  const nowI = real.find((i) => !tk(i));
+    let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ((r0 === LIGHT || r0 === MLIGHT) ? ' · Today, Sun Dec 20' : ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '')) + '</div><h2>' + esc(r.h) + '</h2><p>' + esc(r.s) + '</p>' +
+    (real.length && !editing ? '<div class="prog"><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div><b>' + doneN + '<span> / ' + real.length + '</span></b></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button></div>';
+  if (editing) h += '<div class="edtools"><p>Changes count for every ' + (dk.endsWith('light') ? 'light day' : st.d) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks. Saved on this phone.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + '</div>';
+  if (st.p === 'r' && (st.d === 'Mon' || st.d === 'Fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. Heart rate over 155: slow down 0.3 mph or walk 1 min.</span></div>';
   h += r.steps.map((x, i) => stepHTML(x, i, key, nowI)).join('');
-  if (!r.steps.length) h += '<div class="rest"><b>Recover</b>Nothing planned today.</div>';
-  const logged = real.filter((i) => ticks[key + i] > 1).map((i) => ({ i, t: ticks[key + i] })).sort((a, b) => a.t - b.t);
+  if (!r.steps.length && !editing) h += '<div class="rest"><b>Recover</b>Nothing planned today.</div>';
+  const logged = editing ? [] : real.filter((i) => tk(i) > 1).map((i) => ({ i, t: tk(i) })).sort((a, b) => a.t - b.t);
   if (logged.length) {
     const t0 = logged[0].t, t1 = logged[logged.length - 1].t;
     h += '<div class="sec">Today\'s log</div><div class="log">' + logged.map((o) => '<div><b>' + fmt(o.t) + '</b><span>' + esc(r.steps[o.i].nm) + '</span></div>').join('') +
       (logged.length > 1 ? '<p>' + fmt(t0) + ' – ' + fmt(t1) + ' · ' + Math.round((t1 - t0) / 6e4) + ' min between first and last tick</p>' : '') + '</div>';
   }
   $('out').innerHTML = h; $('out').dataset.key = key;
-  $('foot').textContent = 'Plan updated Dec 20, 2026 (restart: week 1 = Dec 21) · app build ' + window.__BUILD;
+  $('foot').textContent = 'Plan updated Dec 20, 2026 (restart: week 1 = Dec 21; weights Tue + Thu, together) · app build ' + window.__BUILD;
 }
 
 $('help').innerHTML = `
@@ -383,22 +457,17 @@ $('help').innerHTML = `
 <li><b>Going up:</b> when every set hits the top reps, one plate heavier next time.</li>
 <li><b>Sets:</b> 2 in weeks 1-3 and 8, 3 in the other weeks.</li>
 <li><b>Machine taken?</b> Do the next one and come back.</li></ul></div></details>
-<details><summary>Mariia · how to progress</summary><div><ul>
-<li><b>Reps 10-12, then up to 15:</b> each week try 1 more rep. When all sets reach 15 reps with good form, go one weight step heavier and start again at 10.</li>
-<li><b>Sets:</b> 2 in weeks 1-2 and 8, 3 in the other weeks.</li>
-<li><b>Warm-up walk:</b> incline 5% in weeks 1-2, 6% in weeks 3-4, 7% in weeks 5-6, then 8%. 12 min in weeks 1-2, 15 min after.</li>
-<li><b>Too heavy?</b> If the last 2 reps look shaky, it is too heavy. Go lighter.</li>
-<li><b>Week 8 is an easy week:</b> 2 sets, same weights.</li>
-<li><b>Why evenings are mostly upper body:</b> lunch with your friend already works legs and glutes 3 times a week. Evenings add back, chest, shoulders and arms, plus one leg machine you don't do at lunch.</li>
-<li><b>Still sore or tired after 2 days?</b> Do Tuesday as the easy walk only.</li></ul></div></details>
-<details><summary>Mariia · lunch moves to go easy on</summary><div><p>Lunch stays your friend's plan. In the first weeks, take the easier version of these:</p><ul>
-<li><b>Jump squats:</b> skip. Do normal squats.</li>
-<li><b>Thrusters 20 lb:</b> use 10 lb.</li>
-<li><b>Crane (single-leg deadlift) 20 lb:</b> bodyweight, one hand on a rail.</li>
-<li><b>Lateral raise with hold 10 lb:</b> use 5 lb.</li>
-<li><b>Weighted reverse lunges:</b> bodyweight, hold a rail.</li>
-<li><b>Dumbbell pullover 8-10 kg:</b> use 5 lb (2 kg) or skip.</li>
-<li><b>Dynamic plank / shoulder taps:</b> knees down.</li></ul></div></details>
+<details><summary>Mariia · how the week works</summary><div><ul>
+<li><b>Tue + Thu: weights with Roman.</b> Same exercises, same order, side by side. Only the weight is yours (on your card).</li>
+<li><b>Mon, Wed, Fri: lunch with your friend</b> (planned on your card), then an easy evening: treadmill walk next to Roman, same core, stretch, sauna.</li>
+<li><b>Why weights are not on Mon:</b> two workouts in one day is too much, so weights are on the days with no lunch workout.</li>
+<li><b>Going up:</b> when every set hits the top reps and the last 2 reps still look clean, one plate heavier next time.</li>
+<li><b>Tired or sore 2+ days?</b> Skip that lunch workout, not the evening.</li></ul></div></details>
+<details><summary>Mariia · why lunch looks like this</summary><div><ul>
+<li><b>Mon: upper body + core.</b> Legs rest, because Tuesday is legs with Roman.</li>
+<li><b>Wed: cardio + mobility.</b> Easy, between the two weights days.</li>
+<li><b>Fri: cardio + glutes.</b> Legs got weights on Thursday, so no squats or lunges.</li>
+<li><b>No jumps, no running.</b> Too tired? Skip lunch, not the evening with Roman.</li></ul></div></details>
 <details><summary>Why it's built this way</summary><div><ul>
 <li>Whole body twice a week: training each muscle twice a week grows it more than once (<a href="https://pubmed.ncbi.nlm.nih.gov/27102172/">Schoenfeld 2016</a>); ACSM says all major muscles at least 2 days a week (<a href="https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf">ACSM 2026</a>).</li>
 <li>Runs on their own days: fresh legs for both. If you ever do both in one visit, weights first (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5752732/">Eddens 2017</a>).</li>
@@ -422,7 +491,8 @@ $('days').addEventListener('click', (e) => { const b = e.target.closest('button'
 let lastTap = { k: '', t: 0 };
 const tog = (e) => {
   const s = e.target.closest('.step'); if (!s || e.target.closest('a')) return;
-  const k = $('out').dataset.key + s.dataset.i;
+  if (editing) return;
+  const k = $('out').dataset.key + cur.steps[+s.dataset.i].id;
   const t = Date.now();
   if (lastTap.k === k && t - lastTap.t < 700) return; // double tap = ignore the second one
   lastTap = { k, t };
@@ -432,7 +502,79 @@ const tog = (e) => {
   const short = nm.length > 22 ? nm.slice(0, 21) + '…' : nm;
   toast(prev ? 'Unticked ' + short : '✓ ' + fmt(t) + ' · ' + short, () => { if (prev) ticks[k] = prev; else delete ticks[k]; save(); render(); });
 };
-$('out').addEventListener('click', tog);
+$('out').addEventListener('click', (e) => {
+  if (e.target.closest('#edbtn')) { editing = !editing; render(); return; }
+  const t = e.target.closest('[data-t]');
+  if (t) { const a = t.dataset.t; if (a === 'add') openEd(null, false); else if (a === 'addt') openEd(null, true); else if (a === 'reset') confirm2(t, 'Sure? Undo all', () => { const dk = cur.dk, old = edits[dk]; delete edits[dk]; saveEd(); render(); toast('Back to the plan', () => { edits[dk] = old; saveEd(); render(); }); }); return; }
+  const b = e.target.closest('[data-a]');
+  if (b) { const row = b.closest('[data-i]'); edAct(b, b.dataset.a, +row.dataset.i); return; }
+  tog(e);
+});
+// Delete needs two taps (first tap turns the button red), then Undo in the toast.
+function confirm2(btn, txt, fn) {
+  if (btn.dataset.armed) { fn(); return; }
+  btn.dataset.armed = 1; const old = btn.textContent; btn.textContent = txt; btn.classList.add('warn');
+  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = old; btn.classList.remove('warn'); } }, 3000);
+}
+const snap = () => JSON.stringify(edits[cur.dk] || null);
+const restore = (dk, j) => { const v = JSON.parse(j); if (v) edits[dk] = v; else delete edits[dk]; saveEd(); render(); };
+function edAct(btn, a, i) {
+  const dk = cur.dk, ids = cur.steps.map((x) => x.id), x = cur.steps[i];
+  if (a === 'up' || a === 'dn') {
+    const j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j], ids[i]]; edOf(dk).ord = ids; saveEd(); render();
+    const nb = document.querySelector('#out [data-i="' + j + '"] [data-a="' + a + '"]'); if (nb && !nb.disabled) nb.focus({ preventScroll: true });
+  } else if (a === 'ed') openEd(i, !!x.t);
+  else if (a === 'del') confirm2(btn, 'Delete?', () => {
+    const before = snap(), e = edOf(dk);
+    if (String(x.id).startsWith('new')) e.add = (e.add || []).filter((y) => y.id !== x.id); else (e.del = e.del || {})[x.id] = 1;
+    saveEd(); render(); toast('Deleted ' + (x.nm || x.sec), () => restore(dk, before));
+  });
+}
+// ---- the edit sheet
+let edCtx = null;
+const stripKg = (l) => String(l || '').replace(/^[^·]*\bkg(\/arm)?\s*·\s*/, '');
+function openEd(i, isT) {
+  const x = i == null ? (isT ? { t: 1, nm: '', min: 10, k: 5.0, inc: 0 } : { nm: '', how: '', big: [['2 x 12', 'sets x reps'], ['', 'weight'], ['60 sec', 'rest']], lift: 1 }) : cur.steps[i];
+  edCtx = { i, isT, dk: cur.dk, x };
+  $('edt').textContent = i == null ? (isT ? 'New treadmill step' : 'New exercise') : 'Edit step';
+  let h = '<label>Name<input name="nm" value="' + esc(x.nm) + '" placeholder="e.g. Leg Press" required></label><label>How / notes<textarea name="how" rows="2">' + esc(x.how || '') + '</textarea></label>';
+  if (isT) h += '<div class="row3"><label>Minutes<input name="min" type="number" inputmode="decimal" step="any" value="' + x.min + '"></label><label>Speed mph<input name="mph" type="number" inputmode="decimal" step="0.1" value="' + mph(x.k) + '"></label><label>Incline %<input name="inc" type="number" inputmode="decimal" step="0.5" value="' + x.inc + '"></label></div>';
+  else {
+    const big = (x.big || []).slice(0, 3).map((b) => [b[0], b[1]]); while (big.length < 3) big.push(['', '']);
+    h += big.map((b, n) => '<div class="pair"><label>' + (n ? '' : 'Number') + '<input name="v' + n + '" value="' + esc(b[0]) + '" placeholder="' + ['2 x 12', '80 lb', '60 sec'][n] + '"></label><label>' + (n ? '' : 'Label') + '<input name="l' + n + '" value="' + esc(stripKg(b[1])) + '" placeholder="' + ['sets x reps', 'weight', 'rest'][n] + '"></label></div>').join('');
+    h += '<p class="hint">Weights: type lb (e.g. 85 lb), kg is added for you. Leave a row empty to hide it.</p>';
+  }
+  $('edbody').innerHTML = h; $('ed').returnValue = ''; $('ed').showModal();
+}
+$('edf').addEventListener('submit', (ev) => {
+  if (!ev.submitter || ev.submitter.value !== 'ok' || !edCtx) { edCtx = null; return; }
+  const f = $('edf').elements, c = edCtx, before = JSON.stringify(edits[c.dk] || null);
+  const nm = f.nm.value.trim(); if (!nm) { edCtx = null; return; }
+  let v = { nm, how: f.how.value.trim() };
+  if (c.isT) { const n = (k, d) => { const z = parseFloat(f[k].value); return isFinite(z) ? z : d; }; v = { ...v, t: 1, min: n('min', 10), k: +(n('mph', 3) * 1.609).toFixed(2), inc: n('inc', 0) }; }
+  else v.big = [0, 1, 2].map((n) => { const val = f['v' + n].value.trim(); let lab = f['l' + n].value.trim(); if (!val) return null; if (/\d\s*lb/i.test(val) && !/kg/i.test(val)) { const u = both(val); if (u[1]) lab = u[1] + (lab ? ' · ' + lab : ''); } return [val, lab]; }).filter(Boolean);
+  const e = edOf(c.dk);
+  if (c.i == null) { const nid = 'new' + Date.now() + Math.random().toString(36).slice(2, 6); (e.add = e.add || []).push({ ...v, ...(c.isT ? {} : { lift: 1 }), id: nid }); if (e.ord) e.ord.push(nid); }
+  else if (String(c.x.id).startsWith('new')) e.add = e.add.map((y) => y.id === c.x.id ? { ...y, ...v } : y);
+  else (e.ed = e.ed || {})[c.x.id] = v;
+  edCtx = null; saveEd(); render(); toast('Saved', () => restore(c.dk, before));
+});
+// ---- send edits to the other phone with a link
+$('share').addEventListener('click', async () => {
+  if (!Object.keys(edits).length) { toast('No changes to send'); return; }
+  const url = location.origin + location.pathname + '#e=' + btoa(unescape(encodeURIComponent(JSON.stringify(edits))));
+  try { if (navigator.share) { await navigator.share({ title: 'Gym plan changes', url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('Link copied: send it to the other phone'); } catch (e) { prompt('Copy this link:', url); }
+});
+(function importShared() {
+  const m = location.hash.match(/^#e=(.+)$/); if (!m) return;
+  history.replaceState(null, '', location.pathname);
+  try {
+    const inc = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+    if (confirm('Load the plan changes from the other phone? They replace the changes on this phone.')) { const old = edits; edits = inc; saveEd(); setTimeout(() => toast('Plan changes loaded', () => { edits = old; saveEd(); render(); }), 300); }
+  } catch (e) {}
+})();
 $('out').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(e); } });
 $('reset').addEventListener('click', () => {
   const old = Object.assign({}, ticks);

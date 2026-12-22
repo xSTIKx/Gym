@@ -72,7 +72,7 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .sec{font:800 15px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
 .sec::after{content:"";flex:1;height:1px;background:var(--line)}
 
-.step{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:12px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:opacity .2s,border-color .2s}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:opacity .2s,border-color .2s}
 .ph-w,.step.ph-w{--pc:#ffad33}.ph-m,.step.ph-m{--pc:#c8ff2e}.ph-r,.step.ph-r{--pc:#5cc8ff}
 .step{--pc:var(--acc);border-left:6px solid var(--pc);background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 12%,var(--card)) 0%,var(--card) 55%)}
 .step .box{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:800 16px/1 var(--sans);color:var(--on)}
@@ -82,7 +82,7 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .nm{font:700 17px/1.25 var(--sans)}
 .tag{display:flex;gap:8px;margin-bottom:3px;font:800 12.5px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .tag span{color:var(--pc)}
-.tag em{font-style:normal;color:var(--mut);margin-left:auto;letter-spacing:.04em}
+.tag em{font-style:normal;color:var(--mut);letter-spacing:.04em}
 .log{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px 10px}
 .log div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .log div:last-of-type{border-bottom:0}
@@ -92,7 +92,8 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .tag span{padding:2px 0}
 .how{color:var(--mut);font-size:14px;margin-top:3px}
 .step{align-items:center}
-.step>.box{order:2}.step>.big{order:3}
+/* circle on the left (Dec 22): never behind the Duo clock */
+.step>.big{order:3}
 .big{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .big.n1{grid-template-columns:minmax(0,1fr)}.big.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .big div{background:var(--card2);border-radius:8px;padding:8px 10px;font:800 clamp(19px,6.4vw,26px)/1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:clip}
@@ -104,15 +105,15 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .rest b{display:block;font:800 30px/1 var(--disp);color:var(--ink);text-transform:uppercase;margin-bottom:6px}
 
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-summary{list-style:none;padding:14px 16px;font:800 18px/1.1 var(--disp);letter-spacing:.04em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:48px}
+summary{list-style:none;padding:14px 16px;font:800 18px/1.1 var(--disp);letter-spacing:.04em;text-transform:uppercase;display:flex;gap:12px;align-items:center;cursor:pointer;min-height:48px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1}
+summary::after{content:"+";order:-1;width:14px;text-align:center;color:var(--acc);font-size:24px;line-height:1}
 details[open] summary::after{content:"–"}
 details>div{padding:0 16px 14px;color:#cfcfcf;font-size:15px}
 details li{margin-bottom:6px}
 details a{color:var(--acc)}
-.hr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-bottom:10px}
-.hr b{font:800 18px var(--disp);color:var(--acc);text-align:right}
+.hr{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:10px}
+.hr b{font:800 18px var(--disp);color:var(--acc)}
 .clear{display:block;margin:18px auto 0;background:transparent;border:1px solid var(--line2);color:var(--mut);border-radius:99px;padding:10px 18px;font:600 14px var(--sans);min-height:44px}
 .foot{color:var(--faint);font-size:12.5px;text-align:center;margin-top:14px}
 
@@ -125,20 +126,6 @@ details a{color:var(--acc)}
 .toast.show{opacity:1;transform:none;pointer-events:auto}
 .toast span{overflow:hidden;text-overflow:ellipsis}
 .toast button{border:0;background:var(--acc);color:var(--on);font:800 14px var(--disp);letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:7px 14px}
-/* iPhone Duo closed (Dec 20): the clock/LTE pill floats over the top-right corner (about 64 px wide, 200 px tall).
-   The controls keep clear of it, and the corner gets a lime side rail, so it looks designed, not cut off.
-   Legend moves up and the day row starts below the pill, full width. */
-@media (max-width:440px) and (max-height:760px){
-  .ctl{display:flex;flex-direction:column;position:relative}
-  .ctl>.top,.ctl>.seg,#weeks,.ctl>.legend{margin-right:64px}
-  .ctl>.legend{order:3;margin:2px 64px 12px 0;gap:12px;font-size:12.5px}
-  #days{order:4}
-  .ctl>*{position:relative;z-index:1}
-  .ctl::before{content:"";position:absolute;z-index:0;pointer-events:none;right:-16px;width:66px;
-    top:calc(-8px - env(safe-area-inset-top));height:calc(206px + env(safe-area-inset-top));
-    background:linear-gradient(180deg,rgba(200,255,46,.04) 0%,rgba(200,255,46,.13) 70%,rgba(200,255,46,.02) 100%);
-    border-left:1px solid rgba(200,255,46,.28);border-bottom-left-radius:26px}
-}
 /* Sync box (Dec 20) */
 .chip{display:inline-flex;align-items:center;gap:5px;margin-top:5px;border:1px solid var(--line2);background:var(--card);border-radius:99px;padding:0 10px;min-height:28px;font:700 12.5px var(--sans);color:var(--mut);white-space:nowrap;position:relative}
 .chip::after{content:"";position:absolute;inset:-8px -4px}
@@ -216,8 +203,8 @@ details a{color:var(--acc)}
 }
 
 /* Edges (Dec 15): the up button stays in the bottom-right corner; the Duo camera strip is only at the top. */
-/* Small phones / Duo closed (~375 x 680, short): tighter so more fits (Roman: "too big"). */
-@media (max-width:440px){
+/* Small phones / Duo closed (466 x 678, short): tighter so more fits (Roman: "too big"). */
+@media (max-width:480px){
   .wrap{padding-top:calc(8px + env(safe-area-inset-top))}
   .top{margin-bottom:10px}
   .brand{font-size:28px}
@@ -235,6 +222,18 @@ details a{color:var(--acc)}
   .big div{font-size:21px;padding:6px 8px}
   .big small{font-size:11px}
   summary{padding:11px 14px;font-size:17px}
+}
+/* iPhone Duo (Dec 22, Roman): cards keep the full width; nothing to tap or read sits behind the clock.
+   Closed = 466 x 678 page, clock over the last ~76 px on the right, 167 px down. Open sideways = 951 x 669, same corner. */
+@media (max-width:599px) and (max-height:760px){
+  .ctl{display:flex;flex-direction:column}
+  .seg{align-self:flex-start;width:min(330px,calc(100% - 72px))}
+  .legend{order:1;margin:2px 0 10px}#weeks{order:2}#days{order:3}
+  #ed{margin:auto auto 10px;max-height:calc(100dvh - 186px)}
+}
+@media (max-width:599px) and (max-height:760px),(min-width:760px) and (max-width:1000px) and (min-height:501px) and (max-height:760px){
+  .nm,.how{padding-right:56px}
+  .edbar,.edtools{padding-right:62px}
 }
 </style>
 </head>
@@ -276,7 +275,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261222160000';
+  const BUILD = '20261222170000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -606,7 +605,7 @@ function render() {
   const doneN = real.filter((i) => tk(i)).length;
   const nowI = real.find((i) => !tk(i));
     let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '') + '</div><h2>' + esc(r.h) + '</h2><p>' + esc(r.s) + '</p>' +
-    (real.length && !editing ? '<div class="prog"><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div><b>' + doneN + '<span> / ' + real.length + '</span></b></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button></div>';
+    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button></div>';
   if (editing) h += '<div class="edtools"><p>Changes count for every ' + (KN[r0.k] || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo every-day changes</button>' : '') + '</div>';
   if (st.p === 'r' && (r0.k === 'run' || r0.k === 'fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. ' + (r0.k === 'fri' && st.w >= 9 && st.w <= 11 ? 'Heart rate over 170: walk until it is under 150.' : 'Heart rate over 155: slow down 0.3 mph or walk 1 min.') + '</span></div>';
   const firstLift = editing ? -1 : r.steps.findIndex((x) => x.lift); // the 'take turns' tip sits right above the first machine

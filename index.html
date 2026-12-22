@@ -142,6 +142,7 @@ details a{color:var(--acc)}
 .syn button.pri{background:var(--acc);border-color:var(--acc);color:var(--on);font:800 16px var(--disp);letter-spacing:.06em;text-transform:uppercase}
 /* Edit mode (Dec 20): change any day right in the app */
 .edbtn{margin-top:12px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 16px;min-height:44px;font:700 14px var(--sans);position:relative}
+.edbtn+.edbtn{margin-left:8px}
 .edbtn.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .edtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .edtools p{flex:1 1 100%;margin:0;color:var(--mut);font-size:13.5px}
@@ -275,7 +276,7 @@ details a{color:var(--acc)}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261222170000';
+  const BUILD = '20261222190000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -304,9 +305,10 @@ const wset = (n) => S('Warm-up set: ' + n, 'Half your working weight. Gets the j
 const wsetBW=S('Warm-up set: bodyweight squats','No dumbbell. Slow and controlled. Gets hips and knees ready. Does not count as a set.',[['1 x 10','reps'],['body','weight']]);
 const dyn = S('Warm-up: leg swings + arm circles', 'Moving, not holding. Optional, quick.', [['10 each', 'per side'], ['1 min', 'time']]);
 const cool = [T(3, 5.0, 0, 'Walk: cool-down'), T(2, 4.0, 0, 'Slow walk: cool-down')];
-const SAUNA = (w) => S('Sauna (with Mariia)', 'Leave watch and phone in the locker. Lower bench is cooler. Dizzy or too hot? Come out early. Water after.', [[sauna(w) + ' min', 'max']]);
+// key = the old step name, only used to find saved ticks and edits (Dec 22: 'with Mariia / Roman' removed from the names).
+const SAUNA = (w) => ({ key: 'Sauna (with Mariia)', ...S('Sauna', 'Leave watch and phone in the locker. Lower bench is cooler. Dizzy or too hot? Come out early. Water after.', [[sauna(w) + ' min', 'max']]) });
 const STRETCH = S('Stretch', '6 stretches, 30 sec each (list below)', [['5 min', 'time']]);
-const HYDRO = S('Hydromassage (with Mariia)', 'In gym clothes. Fine to keep the watch on.', [['10 min', 'max']]);
+const HYDRO = { key: 'Hydromassage (with Mariia)', ...S('Hydromassage', 'In gym clothes. Fine to keep the watch on.', [['10 min', 'max']]) };
 const finish = (w) => [STRETCH, HYDRO, SAUNA(w)];
 const finishR = (w) => [STRETCH, SAUNA(w)];
 const A=[['Leg Press','Feet shoulder-width, don\'t lock knees','12','90 sec','~150 lb · 68 kg'],['Leg Extension','Slow. Don\'t kick or lock the knees.','12','60 sec','80 lb · 36 kg'],['Seated Leg Curl','Slow on the way back. Stop if the back of the thigh pinches.','10-12','60 sec','~90 lb · 41 kg'],['Chest Press','Handles at mid-chest','10-12','90 sec','~70 lb · 32 kg'],['Lat Pulldown','Pull to upper chest','10-12','90 sec','~90 lb · 41 kg'],['Shoulder Press','Stop if the shoulder pinches','10-12','60 sec','~50 lb · 23 kg'],['Hip Abduction','Legs push out','15','45 sec','100 lb · 45 kg'],['Abdominal Crunch','Machine','12-15','45 sec','~60 lb · 27 kg']];
@@ -366,7 +368,7 @@ function roman(w, d) {
     const main = k === 'run' ? tueMain(w) : friMain(w);
     return { k, h: 'Run', s: 'About ' + (25 + mins(main) + sauna(w)) + ' min including sauna. Easy pace: you can say short sentences. ' + (k === 'fri' && w >= 9 && w <= 11 ? 'Fast minutes: heart rate up to 170.' : 'Heart rate under 155.'), steps: [...warmC, ...main, ...cool, core, ...finishR(w)] };
   }
-  if (k === 'walk') return { k, h: 'Easy walk with Mariia', s: 'Optional. About ' + (walkMin(w) + 15 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), ...finishR(w)] };
+  if (k === 'walk') return { k, h: 'Easy walk', s: 'Optional. About ' + (walkMin(w) + 15 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), ...finishR(w)] };
   return rest(k);
 }
 // Mariia: same days and same exercises as Roman, her own weights, in the same order as lists A and B.
@@ -387,16 +389,16 @@ const lstretch = S('Lunch: stretch', 'The 6 stretches (list below), 30 sec each.
 const LUNCH_EASY = opt([lwalk, S('Lunch: mobility on a mat', "2 rounds: cat-cow 8, hip circles 8 per side, child's pose 30 sec", [['8 min', 'time']]), lstretch]);
 const LUNCH_FRI = opt([lwalk, S('Lunch: glutes and core on a mat', '2 rounds: glute bridge 12, bird dog 8 per side, band side steps 10 per side (light band)', [['10 min', 'time']]), lstretch]);
 function mariia(w, d) {
-  const k = week(w, d), wr = (a) => a.map((x) => ({ ...x, nm: x.nm.replace('with Mariia', 'with Roman') }));
-  if (k === 'A' || k === 'B') return { k, h: (k === 'A' ? 'Weights A' : 'Weights B') + ' with Roman', s: wsum(w).replace('since you were sick', 'of the new plan') + ' Weights with "~" are a guess: too easy, 1 plate up; too hard, 1 down. No lunch gym today.', steps: [...warm, dyn, k === 'A' ? wset('Leg Press') : wsetBW, ...mlift(k === 'A' ? A : B, k === 'A' ? MA : MB, w), ...wr(finish(w))] };
+  const k = week(w, d), wr = (a) => a.map((x) => x.key ? { ...x, key: x.key.replace('with Mariia', 'with Roman') } : x);
+  if (k === 'A' || k === 'B') return { k, h: k === 'A' ? 'Weights A' : 'Weights B', s: wsum(w).replace('since you were sick', 'of the new plan') + ' Weights with "~" are a guess: too easy, 1 plate up; too hard, 1 down. No lunch gym today.', steps: [...warm, dyn, k === 'A' ? wset('Leg Press') : wsetBW, ...mlift(k === 'A' ? A : B, k === 'A' ? MA : MB, w), ...wr(finish(w))] };
   if (k === 'run' || k === 'fri') {
     const m = mins(k === 'run' ? tueMain(w) : friMain(w)), inc = w <= 3 ? 4 : w === 8 ? 3 : w <= 7 ? 5 : 6;
     const main = k === 'fri' && w >= 9 && w <= 11
       ? { ...T(m, 4.8, 8, 'Incline intervals: ' + m / 3 + ' rounds'), how: '1 min at this incline, then 2 min easy at 2%. Same speed all the time. No running.' }
-      : { ...T(m, 4.8, inc, 'Incline walk'), how: 'Next to Roman while he runs. Breathing a bit harder but able to talk. Try not to hold the rails.' };
-    return { k, h: 'Incline walk with Roman', s: 'About ' + (25 + m + sauna(w)) + ' min including sauna. Same time as Roman, no running.', steps: [T(2, 4.5, 0, 'Walk: warm-up'), T(3, 4.8, 2, 'Brisk walk: warm-up'), main, T(5, 4.0, 0, 'Slow walk: cool-down'), mcore, ...wr(finishR(w)), ...(k === 'run' ? LUNCH_EASY : LUNCH_FRI)] };
+      : { ...T(m, 4.8, inc, 'Incline walk'), how: 'Breathing a bit harder but able to talk. Try not to hold the rails.' };
+    return { k, h: 'Incline walk', s: 'About ' + (25 + m + sauna(w)) + ' min including sauna. No running.', steps: [T(2, 4.5, 0, 'Walk: warm-up'), T(3, 4.8, 2, 'Brisk walk: warm-up'), main, T(5, 4.0, 0, 'Slow walk: cool-down'), mcore, ...wr(finishR(w)), ...(k === 'run' ? LUNCH_EASY : LUNCH_FRI)] };
   }
-  if (k === 'walk') return { k, h: 'Easy walk with Roman', s: 'Optional. About ' + (walkMin(w) + 15 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), ...wr(finishR(w)), ...LUNCH_EASY] };
+  if (k === 'walk') return { k, h: 'Easy walk', s: 'Optional. About ' + (walkMin(w) + 15 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), ...wr(finishR(w)), ...LUNCH_EASY] };
   if (k === 'FriRest' && w > 1) return { k, h: 'Rest day', s: 'Friday cardio starts in week 4. Bored at lunch? The easy one below is enough.', steps: LUNCH_FRI };
   return rest(k);
 }
@@ -432,10 +434,11 @@ function mig(e) {
 try { edits = mig(JSON.parse(localStorage.getItem('gym-edits') || '{}')); } catch (e) {}
 let edT = +(localStorage.getItem('gym-edits-t') || 0);
 const saveEd = (fromSync) => { if (!fromSync) edT = Date.now(); try { localStorage.setItem('gym-edits', JSON.stringify(edits)); localStorage.setItem('gym-edits-t', String(edT)); } catch (e) {} if (!fromSync) Sync.later(); };
-function withIds(steps) { const c = {}; return steps.map((x) => { const b = x.sec ? 'sec:' + x.sec : x.nm; c[b] = (c[b] || 0) + 1; return { ...x, id: b + '#' + c[b] }; }); }
+function withIds(steps) { const c = {}; return steps.map((x) => { const b = x.sec ? 'sec:' + x.sec : x.key || x.nm; c[b] = (c[b] || 0) + 1; return { ...x, id: b + '#' + c[b] }; }); }
 // Every-day changes (Dec 22): edits['*'].ed holds only the changed fields, for both people. A change on one workout wins over it.
-const gidOf = (id) => String(id).replace(/ \(with [^)]*\)/, '');
-const canAll = (x) => !x.lift && !x.opt && !x.sec && !String(x.id).startsWith('new') && (ph(x) !== 'm' || /^Core/.test(x.nm));
+const gidOf = (id) => String(id).replace(/ \(with [^)]*\)/, '').replace(/: \d+ rounds/, '');
+const noWho = (x) => x.key ? { ...x, nm: x.nm.replace(/ \(with (Roman|Mariia)\)$/, '') } : x; // an edit from an older app can still hold the old name
+const canAll = (x) => !x.lift && !x.opt && !x.sec && !String(x.id).startsWith('new') && (ph(x) !== 'm' || /^Core/.test(x.id));
 const F_ = ['nm', 'how', 'big', 'min', 'k', 'inc'];
 const same = (f, a, b) => f === 'k' ? mph(a || 0) === mph(b || 0) : JSON.stringify(a ?? '') === JSON.stringify(b ?? '');
 // One-workout edits (Dec 22): only what was changed is saved, so the plan's own sets (2 -> 3 in week 4) and minutes keep moving.
@@ -462,23 +465,45 @@ function withEd(x, d) {
   if (bigd) y.big = (y.big || []).map((r, i) => bigd[i] ? [sets_(i, bigd[i][0]), bigd[i][1]] : r);
   return y;
 }
-function saveAll(x, base, v) { // v = what was typed, base = the plan's own step
-  const gid = gidOf(x.id), g = {}, ch = new Set();
+function saveAll(x, base, v) { // v = what was typed (without the name), base = the plan's own step
+  const gid = gidOf(x.id), all = edOf('*'); all.ed = all.ed || {};
+  const g = (all.ed[gid] || {}).nm ? { nm: all.ed[gid].nm } : {}, ch = new Set();
   for (const f of F_) if (f in v) { if (!same(f, v[f], base[f])) { g[f] = v[f]; ch.add(f); } if (!same(f, v[f], x[f])) ch.add(f); }
-  const all = edOf('*'); all.ed = all.ed || {};
-  if (Object.keys(g).length) all.ed[gid] = g; else delete all.ed[gid];
-  if (!Object.keys(all.ed).length) delete edits['*'];
-  for (const dk in edits) { const ed = dk !== '*' && edits[dk] && edits[dk].ed; if (ed) for (const id in ed) if (gidOf(id) === gid) { ch.forEach((f) => delete ed[id][f]); if (ch.has('big')) delete ed[id].bigd; if (!ed[id].bigd && !F_.some((f) => f in ed[id])) delete ed[id]; } }
+  all.ed[gid] = g; clearEd(gid, ch);
 }
-function applyAll(steps) { // the plan + every-day changes
-  const out = withIds(steps), all = (edits['*'] || {}).ed;
-  return all ? out.map((x) => all[gidOf(x.id)] && !x.opt ? { ...x, ...all[gidOf(x.id)], edited: 1 } : x) : out;
+function clearEd(gid, ch) { // these fields now count everywhere: drop them from the single workouts
+  for (const dk in edits) { const ed = dk !== '*' && edits[dk] && edits[dk].ed; if (ed) for (const id in ed) if (gidOf(id) === gid) { ch.forEach((f) => delete ed[id][f]); if (ch.has('big')) delete ed[id].bigd; } }
+}
+// Names (Dec 22): a new name always counts everywhere, for both people. Steps: edits['*'].ed[step].nm (section line: .sec). Day titles: edits['*'].h[plan title].
+function saveName(x, base, name) {
+  const f = x.sec ? 'sec' : 'nm'; if (name === x[f]) return false;
+  const gid = gidOf(x.id), all = edOf('*'); all.ed = all.ed || {};
+  const g = all.ed[gid] = all.ed[gid] || {};
+  if (name === base[f]) delete g[f]; else g[f] = name;
+  clearEd(gid, new Set([f])); return true;
+}
+const titleOf = (h) => ((edits['*'] || {}).h || {})[h] || h;
+function saveTitle(h0, name) { const all = edOf('*'); all.h = all.h || {}; if (name === h0) delete all.h[h0]; else all.h[h0] = name; }
+function tidy() { // drop empty leftovers, so the undo buttons only show when there is something to undo
+  const none = (o) => o && !Object.keys(o).length;
+  for (const dk in edits) { const e = edits[dk]; if (!e || typeof e !== 'object') continue;
+    for (const id in e.ed || {}) if (none(e.ed[id])) delete e.ed[id];
+    if (none(e.ed)) delete e.ed; if (none(e.h)) delete e.h; if (none(e)) delete edits[dk]; }
+}
+function applyAll(steps) { // the plan + every-day changes + new names
+  const out = withIds(steps), all = (edits['*'] || {}).ed; if (!all) return out;
+  return out.map((x) => {
+    const gid = gidOf(x.id), g = all[gid] || {}, m = gid.match(/^Warm-up set: (.+)$/), of = m && !g.nm && (all[m[1]] || {}).nm; // the warm-up set follows its machine's new name
+    const y = { ...x, ...g }; if (of) y.nm = 'Warm-up set: ' + of;
+    if (Object.keys(g).some((f) => f !== 'nm' && f !== 'sec')) y.edited = 1;
+    return noWho(y);
+  });
 }
 function applyEd(steps, dk) {
   let out = applyAll(steps); const e = edits[dk];
   if (!e) return out;
   const del = e.del || {}, ed = e.ed || {};
-  out = out.filter((x) => !del[x.id]).map((x) => ed[x.id] ? withEd(x, ed[x.id]) : x);
+  out = out.filter((x) => !del[x.id]).map((x) => ed[x.id] ? noWho(withEd(x, ed[x.id])) : x);
   out = [...out.filter((x) => !x.opt), ...(e.add || []).map((x) => ({ ...x, edited: 1 })), ...out.filter((x) => x.opt)]; // optional lunch stays last
   if (e.ord) { const pos = {}; e.ord.forEach((id, i) => { pos[id] = i; }); out = out.map((x, i) => ({ x, i })).sort((a, b) => (pos[a.x.id] ?? 1000 + a.i) - (pos[b.x.id] ?? 1000 + b.i)).map((o) => o.x); }
   return out;
@@ -575,12 +600,12 @@ const Sync = (() => {
   return { pull, later, login, submitLogin, logout, paint, ready, askLogin, get on() { return !!auth; }, get state() { return state; } };
 })();
 let cur = { dk: '', steps: [] };
-const ph = (x) => /warm-up/i.test(x.nm) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(x.nm) ? 'r' : 'm';
+const ph = (x) => { const n = x.id && !String(x.id).startsWith('new') ? x.id : x.nm; return /warm-up/i.test(n) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(n) ? 'r' : 'm'; }; // by the plan's own name, so a renamed step keeps its color
 const PHN = { w: 'Warm-up', m: 'Workout', r: 'Recovery' };
 const yt = (n) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(n + ' machine how to beginner');
 const fmt = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 function stepHTML(x, i, key, nowI) {
-  const bar = editing ? '<div class="edbar"><button data-a="up" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>↑</button><button data-a="dn" aria-label="Move down"' + (i === cur.steps.length - 1 ? ' disabled' : '') + '>↓</button>' + (x.sec ? '' : '<button data-a="ed">✎ Edit</button>') + '<button data-a="del" aria-label="Delete">✕</button></div>' : '';
+  const bar = editing ? '<div class="edbar"><button data-a="up" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>↑</button><button data-a="dn" aria-label="Move down"' + (i === cur.steps.length - 1 ? ' disabled' : '') + '>↓</button>' + '<button data-a="ed" aria-label="Edit">✎' + (x.sec ? '' : ' Edit') + '</button>' + '<button data-a="del" aria-label="Delete">✕</button></div>' : '';
   if (x.sec) return editing ? '<div class="secrow" data-i="' + i + '"><div class="sec">' + esc(x.sec) + '</div>' + bar + '</div>' : '<div class="sec">' + esc(x.sec) + '</div>';
   const done = !editing && ticks[key + x.id] ? ' done' : '';
   const now = !editing && i === nowI ? ' now' : '';
@@ -597,16 +622,16 @@ function render() {
   const isToday = st.w === tw && st.d === td;
   const r0 = (st.p === 'r' ? roman : mariia)(st.w, st.d);
   const dk = st.p + ':' + r0.k;
-  const r = { ...r0, steps: applyEd(r0.steps, dk) }; cur = { dk, steps: r.steps, base: withIds(r0.steps), baseDay: applyAll(r0.steps) };
+  const r = { ...r0, steps: applyEd(r0.steps, dk) }; cur = { dk, h0: r0.h, steps: r.steps, base: withIds(r0.steps), baseDay: applyAll(r0.steps) };
   const key = st.p + st.w + st.d + dkey + ':';
   const all = r.steps.map((x, i) => x.sec ? -1 : i).filter((i) => i >= 0);
   const real = all.filter((i) => !r.steps[i].opt); // optional lunch doesn't count in the progress bar
   const tk = (i) => ticks[key + r.steps[i].id];
   const doneN = real.filter((i) => tk(i)).length;
   const nowI = real.find((i) => !tk(i));
-    let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '') + '</div><h2>' + esc(r.h) + '</h2><p>' + esc(r.s) + '</p>' +
-    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button></div>';
-  if (editing) h += '<div class="edtools"><p>Changes count for every ' + (KN[r0.k] || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo every-day changes</button>' : '') + '</div>';
+    let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '') + '</div><h2>' + esc(titleOf(r.h)) + '</h2><p>' + esc(r.s) + '</p>' +
+    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button>' + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
+  if (editing) h += '<div class="edtools"><p>Changes count for every ' + (titleOf(KN[r0.k] || '') || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks. A new name shows everywhere, for both of you.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo names + every-day</button>' : '') + '</div>';
   if (st.p === 'r' && (r0.k === 'run' || r0.k === 'fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. ' + (r0.k === 'fri' && st.w >= 9 && st.w <= 11 ? 'Heart rate over 170: walk until it is under 150.' : 'Heart rate over 155: slow down 0.3 mph or walk 1 min.') + '</span></div>';
   const firstLift = editing ? -1 : r.steps.findIndex((x) => x.lift); // the 'take turns' tip sits right above the first machine
   h += r.steps.map((x, i) => (i === firstLift ? '<div class="note"><span>⇄</span><span>' + TURNS + '</span></div>' : '') + stepHTML(x, i, key, nowI)).join('');
@@ -645,7 +670,7 @@ $('help').innerHTML = `
 <li><b>This week only (Dec 21-25):</b> weights on Tue + Thu.</li>
 <li><b>Missed a weights day?</b> Do it the next day, but keep at least 1 day between two weights days.</li></ul></div></details>
 <details><summary>Mariia · lunch, if you feel like it</summary><div><ul>
-<li>Evenings with Roman are the whole plan. Lunch is only a bonus, on Tue, Wed or Fri.</li>
+<li>The evenings are the whole plan. Lunch is only a bonus, on Tue, Wed or Fri.</li>
 <li><b>Mon + Thu: no lunch gym,</b> so you are fresh for weights.</li>
 <li>Keep it easy: walk, mat, stretch. No weights, no jumps.</li>
 <li>Still sore from the last weights day? Skip lunch.</li></ul></div></details>
@@ -684,9 +709,10 @@ const tog = (e) => {
   toast(prev ? 'Unticked ' + short : '✓ ' + fmt(t) + ' · ' + short, () => { if (prev) ticks[k] = prev; else delete ticks[k]; save(); render(); });
 };
 $('out').addEventListener('click', (e) => {
+  if (e.target.closest('#hbtn')) { openName('Rename title', titleOf(cur.h0), { title: cur.h0 }); return; }
   if (e.target.closest('#edbtn')) { editing = !editing; if (editing) Sync.pull(); render(); return; }
   const t = e.target.closest('[data-t]');
-  if (t) { const a = t.dataset.t; if (a === 'resetall') { confirm2(t, 'Sure? Undo', () => { const old = edits['*']; delete edits['*']; saveEd(); render(); toast('Every-day changes undone', () => { edits['*'] = old; saveEd(); render(); }); }); return; } if (a === 'add') openEd(null, false); else if (a === 'addt') openEd(null, true); else if (a === 'reset') confirm2(t, 'Sure? Undo all', () => { const dk = cur.dk, old = edits[dk]; delete edits[dk]; saveEd(); render(); toast('Back to the plan', () => { edits[dk] = old; saveEd(); render(); }); }); return; }
+  if (t) { const a = t.dataset.t; if (a === 'resetall') { confirm2(t, 'Sure? Undo', () => { const old = edits['*']; delete edits['*']; saveEd(); render(); toast('Names and every-day changes undone', () => { edits['*'] = old; saveEd(); render(); }); }); return; } if (a === 'add') openEd(null, false); else if (a === 'addt') openEd(null, true); else if (a === 'reset') confirm2(t, 'Sure? Undo all', () => { const dk = cur.dk, old = edits[dk]; delete edits[dk]; saveEd(); render(); toast('Back to the plan', () => { edits[dk] = old; saveEd(); render(); }); }); return; }
   const b = e.target.closest('[data-a]');
   if (b) { const row = b.closest('[data-i]'); edAct(b, b.dataset.a, +row.dataset.i); return; }
   tog(e);
@@ -715,39 +741,49 @@ function edAct(btn, a, i) {
 // ---- the edit sheet
 let edCtx = null;
 const stripKg = (l) => String(l || '').replace(/^[^·]*\bkg(\/arm)?(\s*\([^)]*\))?\s*·\s*/, '');
+const NAME_HINT = '<p class="hint">A new name shows everywhere, for both of you.</p>';
+function openName(head, val, ctx) { // only a name: day title or section line
+  edCtx = ctx; $('edt').textContent = head;
+  $('edbody').innerHTML = '<label>Name<input name="nm" value="' + esc(val) + '" required></label>' + NAME_HINT;
+  $('ed').returnValue = ''; $('ed').showModal();
+}
 function openEd(i, isT) {
+  if (i != null && cur.steps[i].sec) { openName('Rename', cur.steps[i].sec, { i, dk: cur.dk, x: cur.steps[i] }); return; }
   const x = i == null ? (isT ? { t: 1, nm: '', min: 10, k: 5.0, inc: 0 } : { nm: '', how: '', big: [['2 x 12', 'sets x reps'], ['', 'weight'], ['60 sec', 'rest']], lift: 1 }) : cur.steps[i];
   edCtx = { i, isT, dk: cur.dk, x };
   $('edt').textContent = i == null ? (isT ? 'New treadmill step' : 'New exercise') : 'Edit step';
-  let h = '<label>Name<input name="nm" value="' + esc(x.nm) + '" placeholder="e.g. Leg Press" required></label><label>How / notes<textarea name="how" rows="2">' + esc(x.how || '') + '</textarea></label>';
+  let h = '<label>Name<input name="nm" value="' + esc(x.nm) + '" placeholder="e.g. Leg Press" required></label>' + (i != null && !String(x.id).startsWith('new') ? NAME_HINT : '') + '<label>How / notes<textarea name="how" rows="2">' + esc(x.how || '') + '</textarea></label>';
   if (isT) h += '<div class="row3"><label>Minutes<input name="min" type="number" inputmode="decimal" step="any" value="' + x.min + '"></label><label>Speed mph<input name="mph" type="number" inputmode="decimal" step="0.1" value="' + mph(x.k) + '"></label><label>Incline %<input name="inc" type="number" inputmode="decimal" step="0.5" value="' + x.inc + '"></label></div>';
   else {
     const big = (x.big || []).slice(0, 3).map((b) => [b[0], b[1]]); while (big.length < 3) big.push(['', '']);
     h += big.map((b, n) => '<div class="pair"><label>' + (n ? '' : 'Number') + '<input name="v' + n + '" value="' + esc(b[0]) + '" placeholder="' + ['2 x 12', '80 lb', '60 sec'][n] + '"></label><label>' + (n ? '' : 'Label') + '<input name="l' + n + '" value="' + esc(stripKg(b[1])) + '" placeholder="' + ['sets x reps', 'weight', 'rest'][n] + '"></label></div>').join('');
     h += '<p class="hint">Weights: type lb (e.g. 85 lb), kg is added for you. Leave a row empty to hide it.</p>';
   }
-  if (i != null && canAll(x)) h += '<label class="allday"><input type="checkbox" name="all"' + (((edits['*'] || {}).ed || {})[gidOf(x.id)] ? ' checked' : '') + '><span>Every day, both of us</span></label>';
+  if (i != null && canAll(x)) h += '<label class="allday"><input type="checkbox" name="all"' + (Object.keys(((edits['*'] || {}).ed || {})[gidOf(x.id)] || {}).some((f) => f !== 'nm') ? ' checked' : '') + '><span>Every day, both of us</span></label>';
   $('edbody').innerHTML = h; $('ed').returnValue = ''; $('ed').showModal();
 }
 $('edf').addEventListener('submit', (ev) => {
   if (!ev.submitter || ev.submitter.value !== 'ok' || !edCtx) { edCtx = null; return; }
-  const f = $('edf').elements, c = edCtx, before = JSON.stringify(edits[c.dk] || null);
-  const nm = f.nm.value.trim(); if (!nm) { edCtx = null; return; }
+  const f = $('edf').elements, c = edCtx, old = JSON.stringify(edits); edCtx = null;
+  const nm = f.nm.value.trim(); if (!nm) return;
+  const done = (msg) => { tidy(); saveEd(); render(); toast(msg, () => { edits = JSON.parse(old); saveEd(); render(); }); };
+  if (c.title) { saveTitle(c.title, nm); done('Saved'); return; }
+  const plan = c.i != null && !String(c.x.id).startsWith('new') ? cur.base.find((y) => y.id === c.x.id) || c.x : null;
+  if (c.x.sec) { saveName(c.x, plan, nm); done('Saved'); return; }
   let v = { nm, how: f.how.value.trim() };
   if (c.isT) { const n = (k, d) => { const z = parseFloat(f[k].value); return isFinite(z) ? z : d; }; v = { ...v, t: 1, min: n('min', 10), k: +(n('mph', 3) * 1.609).toFixed(2), inc: n('inc', 0) }; }
   else v.big = [0, 1, 2].map((n) => { const val = f['v' + n].value.trim(); let lab = f['l' + n].value.trim(); if (!val) return null; if (/\d\s*lb/i.test(val) && !/kg/i.test(val)) { const u = both(val); if (u[1]) lab = u[1] + (lab ? ' · ' + lab : ''); } return [val, lab]; }).filter(Boolean);
-  if (f.all && f.all.checked) {
-    const old = JSON.stringify(edits); saveAll(c.x, cur.base.find((y) => y.id === c.x.id) || c.x, v);
-    edCtx = null; saveEd(); render(); toast('Saved for every day', () => { edits = JSON.parse(old); saveEd(); render(); }); return;
+  if (!plan) {
+    const e = edOf(c.dk);
+    if (c.i == null) { const nid = 'new' + Date.now() + Math.random().toString(36).slice(2, 6); (e.add = e.add || []).push({ ...v, ...(c.isT ? {} : { lift: 1 }), id: nid }); if (e.ord) { const lunch = e.ord.findIndex((id) => cur.steps.some((y) => y.id === id && y.opt)); e.ord.splice(lunch < 0 ? e.ord.length : lunch, 0, nid); } }
+    else e.add = e.add.map((y) => y.id === c.x.id ? { ...y, ...v } : y);
+    done('Saved'); return;
   }
-  const e = edOf(c.dk);
-  if (c.i == null) { const nid = 'new' + Date.now() + Math.random().toString(36).slice(2, 6); (e.add = e.add || []).push({ ...v, ...(c.isT ? {} : { lift: 1 }), id: nid }); if (e.ord) { const lunch = e.ord.findIndex((id) => cur.steps.some((y) => y.id === id && y.opt)); e.ord.splice(lunch < 0 ? e.ord.length : lunch, 0, nid); } }
-  else if (String(c.x.id).startsWith('new')) e.add = e.add.map((y) => y.id === c.x.id ? { ...y, ...v } : y);
-  else {
-    const d = diffOf(cur.baseDay.find((y) => y.id === c.x.id) || c.x, v); e.ed = e.ed || {};
-    if (Object.keys(d).length) e.ed[c.x.id] = d; else delete e.ed[c.x.id];
-  }
-  edCtx = null; saveEd(); render(); toast('Saved', () => restore(c.dk, before));
+  const every = f.all && f.all.checked;
+  if (saveName(c.x, plan, nm) || every) delete v.nm; // an unchanged name from an older app stays with its workout
+  if (every) { saveAll(c.x, plan, v); done('Saved for every day'); return; }
+  const e = edOf(c.dk); e.ed = e.ed || {}; e.ed[c.x.id] = diffOf(cur.baseDay.find((y) => y.id === c.x.id) || c.x, v);
+  done('Saved');
 });
 // ---- send edits to the other phone with a link
 $('lgf').addEventListener('submit', (e) => { e.preventDefault(); Sync.submitLogin(); });

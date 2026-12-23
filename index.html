@@ -178,15 +178,21 @@ details a{color:var(--acc)}
 #relog .btns{display:flex;gap:8px}
 #relog .btns button{flex:1;min-height:46px;border-radius:99px;border:1px solid var(--line2);background:transparent;font:800 16px var(--disp);letter-spacing:.06em;text-transform:uppercase}
 #relog .btns .pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
-#ed{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 32px);border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);padding:16px;margin:auto;overflow:auto}
+/* Edit sheet (Dec 22): --vt / --kb = what the keyboard hides (set in JS), so the sheet always fits above it. Only the fields scroll. */
+#ed{--t:calc(12px + env(safe-area-inset-top));--b:12px;top:calc(var(--t) + var(--vt,0px));bottom:calc(var(--b) + var(--kb,0px));max-height:calc(100% - var(--t) - var(--b) - var(--vt,0px) - var(--kb,0px));width:min(520px,calc(100% - 24px));border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);padding:0;margin:auto;overflow:hidden}
+#ed[open]{display:flex}
+#edf{flex:1;display:flex;flex-direction:column;min-height:0}
+#ed .edhead{flex:none;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+#edbody{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px 6px}
+html.lock{overflow:hidden}
 #ed::backdrop{background:rgba(0,0,0,.72)}
-#ed h3{margin:0 0 12px;font:800 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
+#ed h3{outline:0;margin:0 0 12px;font:800 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
 #ed label{display:block;font:600 13px var(--sans);color:var(--mut);margin-bottom:10px}
 #ed input,#ed textarea{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--ink);font:500 16px var(--sans);padding:10px;min-height:44px}
 #ed .pair{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
 #ed .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #ed .hint{color:var(--faint);font-size:12.5px;margin:-4px 0 10px}
-#ed .btns{display:flex;gap:8px;margin-top:6px}
+#ed .btns{display:flex;gap:8px}
 #ed .btns button{flex:1;min-height:46px;border-radius:99px;border:1px solid var(--line2);background:transparent;font:800 16px var(--disp);letter-spacing:.06em;text-transform:uppercase}
 #ed .btns .pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -230,8 +236,12 @@ details a{color:var(--acc)}
   .ctl{display:flex;flex-direction:column}
   .seg{align-self:flex-start;width:min(330px,calc(100% - 72px))}
   .legend{order:1;margin:2px 0 10px}#weeks{order:2}#days{order:3}
-  #ed{margin:auto auto 10px;max-height:calc(100dvh - 186px)}
+  /* the sheet's title + buttons sit left of the clock, the fields start below it */
+  #ed{--t:calc(8px + env(safe-area-inset-top));--b:8px;margin:0 auto auto}
+  #ed .edhead{min-height:160px;padding-right:92px;display:flex;flex-direction:column;justify-content:space-between}
 }
+/* Duo open, upright (669 x 951): the sheet stays below the clock */
+@media (min-width:600px) and (max-width:759px){#ed{--t:max(78px,calc(12px + env(safe-area-inset-top)))}}
 @media (max-width:599px) and (max-height:760px),(min-width:760px) and (max-width:1000px) and (min-height:501px) and (max-height:760px){
   .nm,.how{padding-right:56px}
   .edbar,.edtools{padding-right:62px}
@@ -268,15 +278,15 @@ details a{color:var(--acc)}
 <div class="btns"><button type="button" id="lgcancel">Cancel</button><button type="submit" class="pri" id="lgbtn">Log in</button></div></form></dialog>
 <dialog id="relog"><form method="dialog"><h3>⚠ Logged out</h3><p class="rl">This phone was logged out, so plan changes don't sync. Log in again to keep both phones the same.</p>
 <div class="btns"><button value="later" type="submit">Not now</button><button value="in" type="submit" class="pri">Log in</button></div></form></dialog>
-<dialog id="ed"><form method="dialog" id="edf"><h3 id="edt">Edit</h3><div id="edbody"></div>
-<div class="btns"><button value="cancel" type="submit" formnovalidate>Cancel</button><button value="ok" type="submit" class="pri">Save</button></div></form></dialog>
+<dialog id="ed"><form method="dialog" id="edf"><div class="edhead"><h3 id="edt" tabindex="-1" autofocus>Edit</h3>
+<div class="btns"><button type="button" id="edcancel">Cancel</button><button value="ok" type="submit" class="pri">Save</button></div></div><div id="edbody"></div></form></dialog>
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
 
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261222190000';
+  const BUILD = '20261222210000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -745,7 +755,7 @@ const NAME_HINT = '<p class="hint">A new name shows everywhere, for both of you.
 function openName(head, val, ctx) { // only a name: day title or section line
   edCtx = ctx; $('edt').textContent = head;
   $('edbody').innerHTML = '<label>Name<input name="nm" value="' + esc(val) + '" required></label>' + NAME_HINT;
-  $('ed').returnValue = ''; $('ed').showModal();
+  showEd(true);
 }
 function openEd(i, isT) {
   if (i != null && cur.steps[i].sec) { openName('Rename', cur.steps[i].sec, { i, dk: cur.dk, x: cur.steps[i] }); return; }
@@ -760,8 +770,32 @@ function openEd(i, isT) {
     h += '<p class="hint">Weights: type lb (e.g. 85 lb), kg is added for you. Leave a row empty to hide it.</p>';
   }
   if (i != null && canAll(x)) h += '<label class="allday"><input type="checkbox" name="all"' + (Object.keys(((edits['*'] || {}).ed || {})[gidOf(x.id)] || {}).some((f) => f !== 'nm') ? ' checked' : '') + '><span>Every day, both of us</span></label>';
-  $('edbody').innerHTML = h; $('ed').returnValue = ''; $('ed').showModal();
+  $('edbody').innerHTML = h; showEd(i == null);
 }
+// The keyboard only opens by itself when there is a name to type; otherwise all the numbers are visible right away.
+function showEd(typeName) {
+  $('ed').returnValue = ''; document.documentElement.classList.add('lock'); $('ed').showModal(); $('edbody').scrollTop = 0;
+  if (typeName) $('edf').elements.nm.focus({ preventScroll: true });
+  fitEd();
+}
+const typing = () => { const a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && a.type !== 'checkbox')); };
+// Keep the sheet in the part of the screen the keyboard leaves free, with the field being typed in view.
+function fitEd() {
+  const vv = window.visualViewport, st = document.documentElement.style, on = vv && $('ed').open && typing();
+  st.setProperty('--vt', (on ? Math.max(0, vv.offsetTop) : 0) + 'px');
+  st.setProperty('--kb', (on ? Math.max(0, document.documentElement.clientHeight - vv.offsetTop - vv.height) : 0) + 'px');
+  if (!on) return;
+  const box = $('edbody'), a = document.activeElement; if (!box.contains(a)) return;
+  const b = box.getBoundingClientRect(), f = a.getBoundingClientRect();
+  if (f.bottom > b.bottom - 10) box.scrollTop += f.bottom - b.bottom + 10; else if (f.top < b.top + 26) box.scrollTop -= b.top + 26 - f.top;
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', fitEd); visualViewport.addEventListener('scroll', fitEd); }
+$('ed').addEventListener('focusin', fitEd);
+$('ed').addEventListener('focusout', () => setTimeout(fitEd, 80));
+$('ed').addEventListener('close', () => { document.documentElement.classList.toggle('lock', $('ed').open); fitEd(); });
+// A finger on the sheet scrolls its fields, never the page behind it.
+$('ed').addEventListener('touchmove', (e) => { const b = $('edbody'); if (e.target.tagName === 'TEXTAREA' || (b.contains(e.target) && b.scrollHeight > b.clientHeight)) return; if (e.cancelable) e.preventDefault(); }, { passive: false });
+$('edcancel').addEventListener('click', () => { edCtx = null; $('ed').close(); });
 $('edf').addEventListener('submit', (ev) => {
   if (!ev.submitter || ev.submitter.value !== 'ok' || !edCtx) { edCtx = null; return; }
   const f = $('edf').elements, c = edCtx, old = JSON.stringify(edits); edCtx = null;
@@ -820,6 +854,23 @@ function centerOn(stripId) { const b = document.querySelector('#' + stripId + ' 
 const totop = $('totop');
 window.addEventListener('scroll', () => totop.classList.toggle('show', window.scrollY > 500), { passive: true });
 totop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+// iPhone sometimes leaves pinned things shifted (Dec 22: this button hung under the Duo clock). Put it back in its corner
+// after the keyboard closes, a fold / unfold / turn, and coming back to the app. A 1 px nudge makes iPhone place it again.
+(function () {
+  let w = innerWidth, h = innerHeight, t1, t2;
+  const pin = () => {
+    if (document.hidden || document.querySelector('dialog[open]') || typing()) return;
+    const y = window.scrollY; if (y > 1) { window.scrollTo(0, y - 1); window.scrollTo(0, y); }
+    totop.style.display = 'none'; void totop.offsetHeight; totop.style.display = '';
+  };
+  const soon = () => { clearTimeout(t1); clearTimeout(t2); t1 = setTimeout(pin, 120); t2 = setTimeout(pin, 600); };
+  document.addEventListener('focusout', soon);
+  document.querySelectorAll('dialog').forEach((d) => d.addEventListener('close', soon));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); });
+  window.addEventListener('pageshow', soon);
+  window.addEventListener('orientationchange', soon);
+  window.addEventListener('resize', () => { if (innerWidth !== w || Math.abs(innerHeight - h) > 120) soon(); w = innerWidth; h = innerHeight; });
+})();
 
 // ---- new day while the app stayed open: jump to today
 document.addEventListener('visibilitychange', () => {

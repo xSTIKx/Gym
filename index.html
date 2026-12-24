@@ -277,7 +277,7 @@ html.lock{overflow:hidden}
 <label>Gym password<input name="pw" type="password" autocomplete="current-password" required minlength="4"></label>
 <div class="lgerr" id="lgerr"></div>
 <div class="btns"><button type="button" id="lgcancel">Cancel</button><button type="submit" class="pri" id="lgbtn">Log in</button></div></form></dialog>
-<dialog id="relog"><form method="dialog"><h3>⚠ Logged out</h3><p class="rl">This phone was logged out, so plan changes don't sync. Log in again to keep both phones the same.</p>
+<dialog id="relog"><form method="dialog"><h3>⚠ Logged out</h3><p class="rl">This phone was logged out, so ticks and plan changes don't sync. Log in again to keep both phones the same.</p>
 <div class="btns"><button value="later" type="submit">Not now</button><button value="in" type="submit" class="pri">Log in</button></div></form></dialog>
 <dialog id="ed"><form method="dialog" id="edf"><div class="edhead"><h3 id="edt" tabindex="-1" autofocus>Edit</h3>
 <div class="btns"><button type="button" id="edcancel">Cancel</button><button value="ok" type="submit" class="pri">Save</button></div></div><div id="edbody"></div></form></dialog>
@@ -287,7 +287,7 @@ html.lock{overflow:hidden}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261222220000';
+  const BUILD = '20261223210000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -440,8 +440,17 @@ setToday(); st.w = tw; st.d = td;
 let ticks = {};
 try { const s = JSON.parse(localStorage.getItem('gym-who') || '{}'); if (s.p) st.p = s.p; ticks = JSON.parse(localStorage.getItem('gym-ticks') || '{}'); } catch (e) {}
 // ticks: key -> time it was tapped (ms). Kept 120 days.
-const save = () => { try { localStorage.setItem('gym-who', JSON.stringify({ p: st.p })); localStorage.setItem('gym-ticks', JSON.stringify(ticks)); } catch (e) {} };
-(function prune() { const cut = Date.now() - 120 * 864e5; for (const k of Object.keys(ticks)) { const m = k.match(/(\d{4})-(\d+)-(\d+):/); if (m && new Date(+m[1], m[2] - 1, +m[3]) < cut) delete ticks[k]; } save(); })();
+// Dec 23: ticks sync too (other phone + iPhone widget). tk: key -> [tick time or 0 = unticked, when that changed, 1 = not sent yet]. The newest change of a step wins.
+let tk = null; try { tk = JSON.parse(localStorage.getItem('gym-tk') || 'null'); } catch (e) {}
+if (!tk) { tk = {}; for (const k in ticks) tk[k] = [ticks[k], ticks[k] > 1 ? ticks[k] : 1, 1]; }
+const save = () => {
+  let ch = false; const now = Date.now();
+  for (const k in ticks) if (!tk[k] || tk[k][0] !== ticks[k]) { tk[k] = [ticks[k], now, 1]; ch = true; }
+  for (const k in tk) if (tk[k][0] && !ticks[k]) { tk[k] = [0, now, 1]; ch = true; }
+  try { localStorage.setItem('gym-who', JSON.stringify({ p: st.p })); localStorage.setItem('gym-ticks', JSON.stringify(ticks)); localStorage.setItem('gym-tk', JSON.stringify(tk)); } catch (e) {}
+  if (ch) setTimeout(() => Sync.later(1500), 0); // Sync is made further down
+};
+(function prune() { const cut = Date.now() - 120 * 864e5; for (const k of Object.keys(ticks)) { const m = k.match(/(\d{4})-(\d+)-(\d+):/); if (m && new Date(+m[1], m[2] - 1, +m[3]) < cut) { delete ticks[k]; delete tk[k]; } } for (const k of Object.keys(tk)) if (tk[k][1] < cut && !ticks[k]) delete tk[k]; save(); })();
 
 // ---- edits (Dec 20): change any day right in the app. Saved for that person + workout, every week.
 // "Send my plan changes" makes a link; opening it on the other phone loads the same changes.
@@ -567,26 +576,39 @@ const Sync = (() => {
       if (changed && !editing) { render(); toast('Plan updated from the other phone'); }
     }
   }
-  async function push() {
-    if (!auth) return;
-    state = 'busy'; paint();
-    try { const j = await call({ action: 'put', key: auth.key, t: edT, edits }); apply(j.plan); ok(); } catch (e) { fail(e); }
+  // Ticks from the other phone and the iPhone widget.
+  function applyTicks(o, sent) {
+    for (const k in sent) if (tk[k] && tk[k][1] === sent[k][1]) tk[k].length = 2; // arrived
+    let ch = 0;
+    for (const k in o || {}) { const [v, s] = o[k], x = tk[k]; if (x && x[1] >= s) continue; tk[k] = [v, s]; if ((ticks[k] || 0) !== v) { if (v) ticks[k] = v; else delete ticks[k]; ch++; } }
+    save();
+    if (ch && !editing) render();
   }
+  // Everything in one call: plan edits + ticks. The widget shows the plan the app shows, so the app also sends its days (only when they changed).
+  let old = false, again = false;
+  async function all() {
+    const dirty = {}; for (const k in tk) if (tk[k][2]) dirty[k] = [tk[k][0], tk[k][1]];
+    const cards = widgetCards(), j = await call({ action: 'sync', key: auth.key, t: edT, edits, ticks: dirty, hash: cards.hash, build: window.__BUILD });
+    apply(j.plan); if (j.ticksOk) applyTicks(j.ticks, dirty);
+    if (j.needCards) { const c = widgetCards(); if (c.hash) await call({ action: 'cards', key: auth.key, t: edT, hash: c.hash, build: window.__BUILD, cards: c.cards }); }
+  }
+  async function push() { if (busy) { again = true; return busy; } return pull(); }
   async function pull() {
     if (!auth) return;
     if (busy) return busy;
     busy = (async () => {
       state = 'busy'; paint();
       try {
+        if (!old) { try { await all(); ok(); return; } catch (e) { if (!/Unknown action/.test(e.message)) throw e; old = true; } } // script not updated yet: plan edits only
         const j = await call({ action: 'get', key: auth.key }), r = j.plan || { t: 0, edits: {} };
         if (r.t > edT) apply(r);
         else if (edT > r.t) { const k = await call({ action: 'put', key: auth.key, t: edT, edits }); apply(k.plan); }
         ok();
-      } catch (e) { fail(e); } finally { busy = null; }
+      } catch (e) { fail(e); } finally { busy = null; if (again) { again = false; later(300); } }
     })();
     return busy;
   }
-  function later() { if (!auth) return; clearTimeout(timer); timer = setTimeout(push, 700); }
+  function later(ms) { if (!auth) return; clearTimeout(timer); timer = setTimeout(push, ms || 700); }
   function login() { $('lgerr').textContent = ''; $('lgf').reset(); $('login').showModal(); }
   async function submitLogin() {
     const f = $('lgf').elements, btn = $('lgbtn'), err = $('lgerr');
@@ -603,7 +625,7 @@ const Sync = (() => {
     }
     btn.disabled = false; btn.textContent = 'Log in';
   }
-  function logout() { const k = auth && auth.key; saveAuth(null); try { localStorage.removeItem('gym-was-in'); } catch (e) {} if (k) call({ action: 'logout', key: k }).catch(() => {}); status = ''; state = 'off'; paint(); toast('Logged out. Changes stay on this phone only.'); }
+  function logout() { const k = auth && auth.key; saveAuth(null); try { localStorage.removeItem('gym-was-in'); } catch (e) {} if (k) call({ action: 'logout', key: k }).catch(() => {}); status = ''; state = 'off'; paint(); toast('Logged out. Changes and ticks stay on this phone only.'); }
   function askLogin() {
     let was = ''; try { was = localStorage.getItem('gym-was-in'); } catch (e) {}
     if (auth || !was || sessionStorage.getItem('gym-relog-skip') || $('relog').open || $('login').open) return;
@@ -616,13 +638,30 @@ const Sync = (() => {
     const el = document.getElementById('sync'); if (!el) return;
     const sh = document.getElementById('share'); if (sh) sh.hidden = !!auth;
     el.innerHTML = auth
-      ? '<div class="syn on"><b>' + (state === 'err' ? '⚠ Sync problem' : '✓ Sync is on') + '</b><span>' + (status ? '<em>' + esc(status) + '</em>' : 'Both phones share changes.' + (last ? ' Last sync ' + fmt(last) + '.' : '')) + '</span><button data-s="now">Sync now</button><button data-s="out">Log out</button></div>'
-      : '<div class="syn"><b>' + (state === 'out' ? '⚠ Logged out' : 'Share changes between phones') + '</b><span>' + (status ? '<em>' + esc(status) + '</em> ' : '') + 'Log in once with the gym password. Changes then show on both phones.</span><button data-s="in" class="pri">Log in</button></div>';
+      ? '<div class="syn on"><b>' + (state === 'err' ? '⚠ Sync problem' : '✓ Sync is on') + '</b><span>' + (status ? '<em>' + esc(status) + '</em>' : 'Phones and widget share changes and ticks.' + (last ? ' Last sync ' + fmt(last) + '.' : '')) + '</span><button data-s="now">Sync now</button><button data-s="out">Log out</button></div>'
+      : '<div class="syn"><b>' + (state === 'out' ? '⚠ Logged out' : 'Share changes between phones') + '</b><span>' + (status ? '<em>' + esc(status) + '</em> ' : '') + 'Log in once with the gym password. Changes and ticks then show on both phones and in the widget.</span><button data-s="in" class="pri">Log in</button></div>';
   }
   // Phones logged in with the old Home Assistant sync: ask once for the new password.
   const ready = Promise.resolve().then(() => { if (moved && !auth) setTimeout(() => { login(); $('lgerr').textContent = 'Sync moved off Home Assistant: no Tailscale needed now. Log in once.'; }, 500); });
   return { pull, later, login, submitLogin, logout, paint, ready, askLogin, get on() { return !!auth; }, get state() { return state; } };
 })();
+// ---- the days for the iPhone widget "Gym Steps" (Dec 23): exactly what the app shows, with all changes. One text per day, 12 weeks, both people.
+// Step = [id, name, big number, second line, third line]. Section lines and the optional lunch stay out.
+function widgetCards() {
+  const cards = { r: [], m: [] }, plain = (v) => String(v || '');
+  const step = (x) => {
+    if (x.t) return [x.id, x.nm, x.min + ' min', mph(x.k) + ' mph', x.inc ? x.inc + '% incline' : ''];
+    const b = x.big || [];
+    if (x.lift && b.length > 1) return [x.id, x.nm, plain(b[1][0]), plain(b[0][0]), b[2] ? 'rest ' + b[2][0] : ''];
+    return [x.id, x.nm, plain(b[0] && b[0][0]), x.str || !b[1] ? '' : plain(b[1][0]) + (b[1][1] === 'weight' ? ' weight' : ''), ''];
+  };
+  for (const p of ['r', 'm']) for (let w = 1; w <= 12; w++) for (const d of DAYS) {
+    const r0 = (p === 'r' ? roman : mariia)(w, d);
+    cards[p].push(JSON.stringify({ w, d, h: titleOf(r0.h), s: applyEd(r0.steps, p + ':' + r0.k).filter((x) => !x.sec && !x.opt).map(step) }));
+  }
+  let h = 5381; for (const c of [...cards.r, ...cards.m]) for (let i = 0; i < c.length; i++) h = (h * 33 ^ c.charCodeAt(i)) >>> 0;
+  return { cards, hash: h.toString(36) };
+}
 let cur = { dk: '', steps: [] };
 const ph = (x) => { const n = x.id && !String(x.id).startsWith('new') ? x.id : x.nm; return /warm-up/i.test(n) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(n) ? 'r' : 'm'; }; // by the plan's own name, so a renamed step keeps its color
 const PHN = { w: 'Warm-up', m: 'Workout', r: 'Recovery' };

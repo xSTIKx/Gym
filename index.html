@@ -135,6 +135,11 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .wk12 i{height:12px;border-radius:4px;background:transparent}
 .wk12 i.p{background:var(--line)}.wk12 i.l{background:#c8ff2e}.wk12 i.c{background:#5cc8ff}
 .wk12 p{margin:10px 0 0;color:var(--mut);font-size:12.5px}.wk12 p i{display:inline-block;width:12px;vertical-align:-1px;margin:0 3px 0 8px}.wk12 p i:first-child{margin-left:0}
+.shop{margin:0 -4px 10px}
+.shr{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 4px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:600 16px/1.25 var(--sans);color:var(--ink)}
+.shr i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:800 14px/1 var(--sans);color:var(--on)}
+.shr small{color:var(--mut);font:600 14px/1.25 var(--sans);white-space:nowrap;margin-left:4px}
+.shr.in i{border-color:var(--acc)}.shr.on span{opacity:.45;text-decoration:line-through}.shr.on i{background:var(--acc);border-color:var(--acc)}
 .food{grid-template-columns:minmax(0,1fr);cursor:default}
 .food details{grid-column:1/-1;order:4;margin:0;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
 .food summary{padding:0;min-height:44px;font-size:16px}.food details>div{padding:0 0 4px}
@@ -157,6 +162,7 @@ details a{color:var(--acc)}
 .hr{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:10px}
 .hr b{font:800 18px var(--disp);color:var(--acc)}
 .clear{display:block;margin:18px auto 0;background:transparent;border:1px solid var(--line2);color:var(--mut);border-radius:99px;padding:10px 18px;font:600 14px var(--sans);min-height:44px}
+#app .clear{margin:8px 0 0}#app .foot{text-align:left}
 .foot{color:var(--faint);font-size:12.5px;text-align:center;margin-top:14px}
 
 /* back to top, pull to refresh, toast */
@@ -309,10 +315,12 @@ html.lock{overflow:hidden}
   <div class="info">
   <div class="sec">Good to know</div>
   <div id="help"></div>
+  <details id="app"><summary>App</summary><div>
   <button class="clear" id="reset">Clear today's ticks</button>
   <button class="clear" id="share">Send my plan changes to the other phone</button>
+  <button class="clear" id="logout" data-s="out">Log out</button>
+  <div class="foot" id="foot"></div></div></details>
   <div id="sync"></div>
-  <div class="foot" id="foot"></div>
   </div>
 </div>
 <dialog id="login"><form id="lgf" autocomplete="on"><h3>Log in</h3><p class="rl">The gym password, the same on both phones. First time ever: the password you type here becomes the gym password. This phone then stays logged in.</p>
@@ -330,7 +338,7 @@ html.lock{overflow:hidden}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261225022312';
+  const BUILD = '20261225033000';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -956,8 +964,8 @@ const Sync = (() => {
   let old = false, again = false, asked = false;
   async function all() {
     const dirty = {}; for (const k in tk) if (tk[k][2]) dirty[k] = [tk[k][0], tk[k][1]];
-    const cards = widgetCards(), j = await call({ action: 'sync', key: auth.key, t: edT, edits, ticks: dirty, hash: cards.hash, build: window.__BUILD, ...(asked ? {} : { full: 1 }) }); // full = the whole history once per start (Progress)
-    apply(j.plan); const g = saveGym(j.gym); if (j.ticksOk) { asked = true; applyTicks(j.ticks, dirty); } if (g && !editing) render();
+    const list = shopSend(), cards = widgetCards(), j = await call({ action: 'sync', key: auth.key, t: edT, edits, ticks: dirty, hash: cards.hash, build: window.__BUILD, shop: list, ...(asked ? {} : { full: 1 }) }); // full = the whole history once per start (Progress)
+    apply(j.plan); const bought = applyShop(j.shop, list.ed), g = saveGym(j.gym); if (j.ticksOk) { asked = true; applyTicks(j.ticks, dirty); } if ((g || (bought && st.pg === 2)) && !editing) render();
     if (j.needCards) { const c = widgetCards(); if (c.hash && c.hash !== j.cardsHash) await call({ action: 'cards', key: auth.key, t: edT, hash: c.hash, build: window.__BUILD, from: c.from, cards: c.cards }); }
   }
   async function push() { if (busy) { again = true; return busy; } return pull(); }
@@ -1005,8 +1013,10 @@ const Sync = (() => {
       ch.textContent = { ok: '✓ Synced' + (last ? ' ' + fmt(last) : ''), busy: '⇄ Syncing…', err: '⚠ Not synced', out: '⚠ Logged out', off: '○ Sync off · Log in' }[state] || ''; }
     const el = document.getElementById('sync'); if (!el) return;
     const sh = document.getElementById('share'); if (sh) sh.hidden = !!auth;
+    document.getElementById('logout').hidden = !auth;
+    if (auth && state !== 'err') { el.innerHTML = ''; return; } // all fine: the line at the top says it (Roman, Dec 25)
     el.innerHTML = auth
-      ? '<div class="syn on"><b>' + (state === 'err' ? '⚠ Sync problem' : '✓ Sync is on') + '</b><span>' + (status ? '<em>' + esc(status) + '</em>' : 'Phones and widget share changes and ticks.' + (last ? ' Last sync ' + fmt(last) + '.' : '')) + '</span><button data-s="now">Sync now</button><button data-s="out">Log out</button></div>'
+      ? '<div class="syn on"><b>⚠ Sync problem</b><span><em>' + esc(status) + '</em>' + (last ? ' Last sync ' + fmt(last) + '.' : '') + '</span><button data-s="now">Sync now</button></div>'
       : '<div class="syn"><b>' + (state === 'out' ? '⚠ Logged out' : 'Share changes between phones') + '</b><span>' + (status ? '<em>' + esc(status) + '</em> ' : '') + 'Log in once with the gym password. Changes and ticks then show on both phones and in the widget.</span><button data-s="in" class="pri">Log in</button></div>';
   }
   // Phones logged in with the old Home Assistant sync: ask once for the new password.
@@ -1103,20 +1113,52 @@ const grams = (n, q) => FI[n][2] ? q * FI[n][2] : q;
 const energy = (b) => Object.entries(b).reduce((s, [n, q]) => [s[0] + grams(n, q) * FI[n][0] / 100, s[1] + grams(n, q) * FI[n][1] / 100], [0, 0]);
 const PART = { r: 1.15, m: .85 }; // the same pot: Roman a bigger plate, Mariia a smaller one
 const amount = (n, q) => FI[n][2] ? (q === .5 ? 'half an' : Math.ceil(q)) + (FI[n][3] ? ' ' + FI[n][3] + (q > 1 ? 's' : '') + ' of' : '') + ' ' + (FI[n][3] ? n.replace('canned ', '') : q <= 1 ? n.replace(/s$/, '') : n.replace(/([^s])$/, '$1s')) : n === 'oil' ? 'oil, ' + Math.round(q / 15) + ' spoon' + (q > 15 ? 's' : '') : /milk|soy/.test(n) ? q + ' ml ' + n : (q >= 1000 ? q / 1000 + ' kg ' : q + ' g ') + n;
-const foodPick = (k) => k === 'break' ? pick('r', tw, td, 'food break', BREAK.length, Math.round((today - START) / 864e5) % BREAK.length) : pick('r', tw, 'Mon', 'food ' + k, DISH[k][2].length, (tw - 1) % DISH[k][2].length);
+// The same amount for the shopping list, name first: "Milk", "500 ml".
+const qty = (n, q) => FI[n][3] ? Math.ceil(q) + ' ' + FI[n][3] + (Math.ceil(q) > 1 ? 's' : '') : FI[n][2] ? String(Math.ceil(q)) : /milk|soy/.test(n) ? q + ' ml' : q >= 1000 ? q / 1000 + ' kg' : q + ' g';
+const foodPick = (k, w = tw) => k === 'break' ? pick('r', tw, td, 'food break', BREAK.length, Math.round((today - START) / 864e5) % BREAK.length) : pick('r', w, 'Mon', 'food ' + k, DISH[k][2].length, (w - 1) % DISH[k][2].length);
+// ---- Shopping list (Dec 25): one list for both phones and Home Assistant (its Shopping list = Groceries on the iPhone). The Google script joins them; without login the ticks stay on this phone.
+// First tick what is at home, then the button puts only the rest into Groceries. After that a tick here = a tick there.
+// it = the script's list [{i, n, q, d ticked, t when, a in Groceries}], ed = not sent yet {id: [ticked, when, 1 = add to Groceries / 0 = undo]}. id = "week:food", or "u:..." for what is in Groceries but not in these dishes.
+let shop = { w: 0, it: [], ed: {} }; try { shop = Object.assign(shop, JSON.parse(localStorage.getItem('gym-shop') || '{}')); } catch (e) {}
+const saveShop = () => { try { localStorage.setItem('gym-shop', JSON.stringify(shop)); } catch (e) {} };
+function shopNeed(w) {
+  const all = {}; let at = 0;
+  for (const k of ['c', 'b', 'o']) { const sw = foodPick(k, w), b = DISH[k][2][sw.i][2], x = tk[swKey('r', w, 'Mon', 'food ' + k)]; if (x) at = Math.max(at, x[1]); for (const n in b) all[n] = (all[n] || 0) + b[n]; }
+  return { at, l: Object.keys(FI).filter((n) => all[n] && n !== 'oil').map((n) => [n, n[0].toUpperCase() + n.slice(1), qty(n, all[n])]) };
+}
+const shopSend = () => { const want = {}; for (let w = tw; w < tw + 5; w++) want[w] = shopNeed(w); return { want, ed: { ...shop.ed } }; };
+function shopRows() {
+  const by = {}; if (shop.w === tw) for (const x of shop.it) by[x.i] = x;
+  const need = shopNeed(tw).l.map(([k, n, q]) => ({ i: tw + ':' + k, d: 0, t: 0, a: 0, ...(by[tw + ':' + k] || {}), n, q })), has = {}; for (const x of need) has[x.i] = 1;
+  const mon = +new Date(START.getFullYear(), START.getMonth(), START.getDate() + (tw - 1) * 7);
+  const more = shop.it.filter((x) => !has[x.i] && (/^[un]:/.test(x.i) ? !x.d || x.t >= mon : shop.w === tw && x.d));
+  return [...need, ...more].map((x) => { const e = shop.ed[x.i]; return e && e[1] > (x.t || 0) ? { ...x, d: e[0], a: e[2] == null ? x.a : e[2] } : x; });
+}
+function shopTick(i) { const x = shopRows().find((y) => y.i === i); if (!x) return; shopEd(x, x.d ? 0 : 1); saveShop(); render(); Sync.later(900); }
+function shopEd(x, d, a) { const e = shop.ed[x.i]; if (a == null && e) a = e[2]; shop.ed[x.i] = [d, Math.max(Date.now(), (x.t || 0) + 1, e ? e[1] + 1 : 0), ...(a == null ? [] : [a])]; }
+function shopAdd() {
+  const L = shopRows().filter((x) => !x.d && !x.a); if (!L.length) return;
+  for (const x of L) shopEd(x, 0, 1); saveShop(); render(); Sync.later(300);
+  toast('✓ ' + L.length + ' added to Groceries', () => { for (const y of shopRows()) if (L.some((x) => x.i === y.i)) shopEd(y, y.d, 0); saveShop(); render(); Sync.later(300); });
+}
+function applyShop(o, sent) {
+  if (!o || !Array.isArray(o.it)) return false;
+  for (const i in sent) if (shop.ed[i] && shop.ed[i][1] === sent[i][1]) delete shop.ed[i];
+  for (const i in shop.ed) if (!/^[un]:/.test(i) && parseInt(i) !== tw) delete shop.ed[i];
+  const was = JSON.stringify([shop.w, shop.it]); shop.w = o.w; shop.it = o.it; saveShop(); return was !== JSON.stringify([shop.w, shop.it]);
+}
 function foodHTML() {
   const arrow = (k, sw) => '<div class="sws"><button class="swp" data-fd="' + k + '" aria-label="Show another one, ' + (sw.pos + 1) + ' of ' + sw.n + '"><b>↻</b>' + (sw.pos + 1) + ' of ' + sw.n + '</button></div>';
   const num = (a, n) => '<div>' + Math.round(a[0] / 10) * 10 + ' kcal<small>' + n + ' · ' + Math.round(a[1]) + ' g protein</small></div>';
   const card = (k, col, tag, sw, v, nums, more) => '<div class="step food ph-' + col + '"><div><div class="tag"><span>' + tag + '</span><em>' + v[1] + '</em></div><div class="nm">' + v[0] + '</div>' + arrow(k, sw) + '</div><div class="big n' + nums.length + '">' + nums.join('') + '</div><details data-fo="' + k + '"' + (foodOpen[k] ? ' open' : '') + '><summary>Recipe</summary><div>' + more + '</div></details></div>';
   const chosen = ['c', 'b', 'o'].map((k) => { const sw = foodPick(k); return [k, sw, DISH[k][2][sw.i]]; });
-  const all = {}; for (const [, , v] of chosen) for (const n in v[2]) all[n] = (all[n] || 0) + v[2][n];
   const sb = foodPick('break'), b = BREAK[sb.i];
-  foodBuy = Object.keys(FI).filter((n) => all[n] && n !== 'oil').map((n) => amount(n, all[n]));
+  const buy = shopRows(), left = buy.filter((x) => !x.d), togo = left.filter((x) => !x.a); foodBuy = left.map((x) => x.n + (x.q ? ', ' + x.q : ''));
   const list = (o) => '<ul>' + o.map((x) => '<li>' + x + '</li>').join('') + '</ul>', fold = (k, t, h) => '<details data-fo="' + k + '"' + (foodOpen[k] ? ' open' : '') + '><summary>' + t + '</summary><div>' + h + '</div></details>';
   return '<div class="hero"><div class="eyebrow">Roman + Mariia · this week</div><h2>Food</h2><p>Cook once, eat 2 days: lunch and dinner for both. Any order, whatever you feel like.</p><button class="edbtn" data-pg="0">← Back to the workout</button></div><div class="pgrid"><div><div class="sec">3 dishes this week</div>' +
     chosen.map(([k, sw, v]) => { const e = energy(v[2]).map((x) => x / 8); return card(k, DISH[k][1], DISH[k][0], sw, v, [num(e.map((x) => x * PART.r), 'Roman'), num(e.map((x) => x * PART.m), 'Mariia')], '<b>For 8 portions</b>' + list(Object.keys(v[2]).map((n) => amount(n, v[2][n]))) + '<ol>' + v[3].map((x) => '<li>' + x + '</li>').join('') + '</ol><p><b>Day 2:</b> ' + v[4] + '</p>'); }).join('') +
     '</div><div><div class="sec">Breakfast today</div>' + card('break', 'w', 'Fast', sb, b, [num(energy(b[2]), 'one portion')], list(Object.keys(b[2]).map((n) => amount(n, b[2][n]))) + '<p>' + b[3] + '</p>') +
-    '<div class="sec">Shopping + tips</div>' + fold('buy', 'Shopping list', '<p>For the 3 dishes above.</p>' + list(foodBuy) + '<p>Also at home: oil, garlic, salt, pepper, paprika, vinegar, dry herbs.</p><button class="edbtn" data-buy="1">Send the list</button>') +
+    '<div class="sec">Shopping + tips</div>' + fold('buy', 'Shopping list · ' + (left.length ? left.length + ' left' : 'all done'), '<p>' + (togo.length || !Sync.on ? 'For the 3 dishes above. Tick what you already have.' : 'Same list as Groceries on the iPhone. A tick here is a tick there.') + (Sync.on && togo.length && togo.length < left.length ? ' Green ring = in Groceries.' : '') + '</p><div class="shop">' + buy.map((x) => '<button class="shr' + (x.d ? ' on' : x.a ? ' in' : '') + '" role="checkbox" aria-checked="' + !!x.d + '" data-sh="' + esc(x.i) + '"><i>' + (x.d ? '✓' : '') + '</i><span>' + esc(x.n) + (x.q ? ' <small>' + esc(x.q) + '</small>' : '') + '</span></button>').join('') + '</div><p>Also at home: oil, garlic, salt, pepper, paprika, vinegar, dry herbs.</p>' + (Sync.on ? togo.length ? '<button class="edbtn go" data-buy="add">Add ' + togo.length + ' to Groceries</button>' : '' : left.length ? '<button class="edbtn" data-buy="1">Send ' + left.length + ' items</button>' : '')) +
     fold('much', 'How much to eat', list(['<b>Plate:</b> half vegetables, a quarter meat, a quarter rice or potatoes.', '<b>Roman:</b> about 150 g protein a day. The two meals, breakfast and one shake get you there. Still hungry? You train, so add fruit, yogurt or a bigger plate.', '<b>Mariia:</b> the smaller plate, plus a fruit or a yogurt in between. Don\'t go lower than that. Still hungry? More vegetables and meat first.', '<b>Oil is the hidden part:</b> one spoon is about 120 kcal. Pour it with a spoon, not from the bottle.', '<b>Shake:</b> after the gym, or when a meal has little protein. Not on top of a full day.', '<b>Scale:</b> look at the 7-day average. No change for 3 weeks? A little less oil, rice or potatoes.']) + '<p>All numbers are estimates from raw weights. Protein: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018</a>.</p>') +
     fold('cheap', 'Cheap, but good', list(['Buy the family packs of chicken and ground beef. Freeze them flat in bags, one bag for one dish.', 'Cabbage, carrots, onions, potatoes and frozen vegetables cost little and keep long.', 'Beef round and stewing beef instead of steak.', 'Worth the extra: avocado, good cheddar, fresh garlic, sour cream.', 'Buy avocados hard, 3-4 at once. Ripe ones go into the fridge.'])) +
     fold('keep', 'How long it keeps', list(['Into the fridge soon after cooking, in flat boxes.', 'Mariia: 2 days. Roman: up to 4 days (<a href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html">Health Canada</a>). Freeze the rest.', 'Warm it up until it steams.'])) + '</div></div>';
@@ -1169,7 +1211,7 @@ function render() {
       (t1 > t0 ? '<p>' + (v ? 'At the gym ' : '') + fmt(t0) + ' – ' + fmt(t1) + ' · ' + Math.round((t1 - t0) / 6e4) + ' min' + (v && st.p === 'r' && v.kcal ? ' · ' + v.kcal + ' kcal' : '') + '</p>' : '') + '</div>';
   }
   $('out').innerHTML = h; $('out').dataset.key = key;
-  $('foot').textContent = 'Plan updated Dec 25, 2026 (no last week, food page) · app build ' + window.__BUILD;
+  $('foot').textContent = 'App version ' + window.__BUILD;
 }
 
 $('help').innerHTML = `
@@ -1267,7 +1309,9 @@ $('out').addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]'); if (go) { const [w, d] = go.dataset.go.split(','); doToday(+w, d); return; }
   const fd = e.target.closest('[data-fd]');
   if (fd) { const k = fd.dataset.fd, sw = foodPick(k); ticks[swKey('r', sw.w, sw.d, sw.slot)] = sw.next + 1; save(); render(); const nb = document.querySelector('#out [data-fd="' + k + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
-  if (e.target.closest('[data-buy]')) { sendList(); return; }
+  const by = e.target.closest('[data-buy]'); if (by) { if (by.dataset.buy === 'add') shopAdd(); else sendList(); return; }
+  const sh = e.target.closest('[data-sh]');
+  if (sh) { const i = sh.dataset.sh; shopTick(i); const nb = [...document.querySelectorAll('#out [data-sh]')].find((b) => b.dataset.sh === i); if (nb) nb.focus({ preventScroll: true }); return; }
   const wy = e.target.closest('[data-sw]');
   if (wy) { const { slot, next, w, d } = cur.steps[+wy.dataset.sw].sw; ticks[swKey(st.p, w, d, slot)] = next + 1; save(); render(); const nb = document.querySelector('#out [data-sw="' + wy.dataset.sw + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
   const wb = e.target.closest('[data-wt]'); if (wb) { openWt(+wb.dataset.wt); return; }
@@ -1277,7 +1321,8 @@ $('out').addEventListener('click', (e) => {
   if (b) { const row = b.closest('[data-i]'); edAct(b, b.dataset.a, +row.dataset.i); return; }
   tog(e);
 });
-$('out').addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.fo; if (k) foodOpen[k] = e.target.open; }, true);
+$('out').addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.fo; if (k) { if (k === 'buy' && e.target.open && !foodOpen.buy) Sync.pull(); foodOpen[k] = e.target.open; } }, true);
+setInterval(() => { if (st.pg === 2 && foodOpen.buy && !document.hidden && Sync.on) Sync.pull(); }, 30000); // the open list follows the other phone and Home Assistant
 async function sendList() {
   const text = foodBuy.join('\n');
   try { if (navigator.share) { await navigator.share({ title: 'Shopping list', text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
@@ -1395,9 +1440,10 @@ $('edf').addEventListener('submit', (ev) => {
 $('lgf').addEventListener('submit', (e) => { e.preventDefault(); Sync.submitLogin(); });
 $('lgcancel').addEventListener('click', () => $('login').close());
 $('relog').addEventListener('close', () => { if ($('relog').returnValue === 'in') Sync.login(); else sessionStorage.setItem('gym-relog-skip', '1'); });
-$('syncchip').addEventListener('click', () => { if (!Sync.on) { Sync.login(); return; } $('sync').scrollIntoView({ behavior: 'smooth', block: 'center' }); Sync.pull(); });
-$('sync').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const a = b.dataset.s;
-  if (a === 'in') Sync.login(); else if (a === 'out') confirm2(b, 'Sure? Log out', Sync.logout); else { b.textContent = 'Syncing…'; Sync.pull().then(() => { Sync.paint(); toast(document.querySelector('#syncchip.ok') ? '✓ Synced' : '⚠ Not synced. Check the internet.'); }); } });
+$('syncchip').addEventListener('click', () => { if (!Sync.on) { Sync.login(); return; } syncNow(); });
+const syncNow = () => Sync.pull().then(() => { Sync.paint(); toast(document.querySelector('#syncchip.ok') ? '✓ Synced' : '⚠ Not synced. Check the internet.'); });
+for (const box of ['sync', 'app']) $(box).addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const a = b.dataset.s;
+  if (a === 'in') Sync.login(); else if (a === 'out') confirm2(b, 'Sure? Log out', Sync.logout); else { b.textContent = 'Syncing…'; syncNow(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) Sync.pull(); });
 $('share').addEventListener('click', async () => {
   if (!Object.keys(edits).some((k) => k !== '_v')) { toast('No changes to send'); return; }

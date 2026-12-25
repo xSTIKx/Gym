@@ -329,7 +329,7 @@ html.lock{overflow:hidden}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261225010629';
+  const BUILD = '20261225015402';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -794,6 +794,11 @@ function doToday(w, d) { // for both of you: you train together
   st.w = w; st.d = d; save(); render(); window.scrollTo(0, 0);
   toast('Today: ' + titleOf((st.p === 'r' ? roman : mariia)(w, d).h), () => { for (const p of ['r', 'm']) delete ticks[p + w + d + ND + ':today']; Object.assign(ticks, old); save(); render(); });
 }
+function notToday() { // takes "Do it today" back, for both of you
+  const old = {}; for (const k of pins()) { old[k] = ticks[k]; delete ticks[k]; }
+  goHome(); save(); render();
+  toast('Back to the plan', () => { Object.assign(ticks, old); [st.w, st.d] = home(st.p); save(); render(); });
+}
 // The Gym logo: always back to today's workout.
 function goHome() { setToday(); BC = {}; st.pg = 0; editing = false; [st.w, st.d] = home(st.p); render(); window.scrollTo(0, 0); }
 // A weights day of the last 6 days that was not done, when today fits: a day off weights before and after.
@@ -1145,7 +1150,7 @@ function render() {
   const doneN = real.filter((i) => tk(i)).length;
   const nowI = real.find((i) => !tk(i));
     let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + planDate(st.w, st.d).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') + ' · Week ' + st.w + (pin || (isToday && now) ? ' · Today' : now ? '' : ' · Done ' + dayTxt(date)) + '</div><h2>' + esc(titleOf(r.h)) + '</h2><p>' + esc(r.s) + '</p>' +
-    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button>' + (!editing && real.length && !pin && !(isToday && now) && !(now && doneN) ? '<button class="edbtn go" id="gobtn">▶&#xFE0E; ' + (now ? 'Do it today' : 'Do it again today') + '</button>' : '') + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
+    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button>' + (!editing && real.length && !pin && !(isToday && now) && !(now && doneN) ? '<button class="edbtn go" id="gobtn">▶&#xFE0E; ' + (now ? 'Do it today' : 'Do it again today') + '</button>' : '') + (!editing && pin && !doneN ? '<button class="edbtn" id="nobtn">↩&#xFE0E; Not today</button>' : '') + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
   const ms = isToday && !editing ? missed(st.p) : null;
   if (ms) h += '<div class="note"><span>↺</span><span><b>' + esc(titleOf((st.p === 'r' ? roman : mariia)(...ms).h)) + '</b> from ' + ms[1] + ' is not done.<br><button class="edbtn go" data-go="' + ms.join() + '">▶&#xFE0E; Do it today</button></span></div>';
   if (editing) h += '<div class="edtools"><p>Changes count for every ' + (titleOf(KN[r0.k] || '') || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks. A new name shows everywhere, for both of you.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo names + every-day</button>' : '') + '</div>';
@@ -1189,7 +1194,7 @@ $('help').innerHTML = `
 ${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>' : ''}
 <li><b>The plan never ends.</b> Weeks 1-12 build up. After that: 1 easy week, 5 normal weeks, and again. Exercises and weights go on by themselves.</li>
 <li><b>Swipe the dates</b> for another week. Tap the Gym logo to come back to today.</li>
-<li><b>Missed a weights day?</b> Open it and tap "Do it today". Keep at least 1 day between two weights days.</li></ul></div></details>
+<li><b>Missed a weights day?</b> Open it and tap "Do it today". Keep at least 1 day between two weights days. Changed your mind? Tap "Not today".</li></ul></div></details>
 <details><summary>Mariia · lunch, if you feel like it</summary><div><ul>
 <li>The evenings are the whole plan. Lunch is only a bonus, on Tue, Wed or Fri.</li>
 <li><b>Mon + Thu: no lunch gym,</b> so you are fresh for weights.</li>
@@ -1255,6 +1260,7 @@ $('out').addEventListener('click', (e) => {
   if (e.target.closest('#edbtn')) { editing = !editing; if (editing) Sync.pull(); render(); return; }
   if (e.target.closest('[data-pg]')) { st.pg = 0; render(); window.scrollTo(0, 0); return; }
   if (e.target.closest('#gobtn')) { doToday(st.w, st.d); return; }
+  if (e.target.closest('#nobtn')) { notToday(); return; }
   const go = e.target.closest('[data-go]'); if (go) { const [w, d] = go.dataset.go.split(','); doToday(+w, d); return; }
   const fd = e.target.closest('[data-fd]');
   if (fd) { const k = fd.dataset.fd, sw = foodPick(k); ticks[swKey('r', sw.w, sw.d, sw.slot)] = sw.next + 1; save(); render(); const nb = document.querySelector('#out [data-fd="' + k + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }

@@ -162,7 +162,8 @@ details a{color:var(--acc)}
 /* back to top, pull to refresh, toast */
 .totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:12;width:46px;height:46px;border-radius:50%;border:1px solid var(--acc);background:var(--card2);color:var(--acc);font:800 20px/1 var(--sans);box-shadow:0 8px 22px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
 .totop.show{opacity:1;pointer-events:auto}
-.ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:10;transform:translate(-50%,-70px);font:700 13px var(--sans);color:var(--mut);background:var(--card2);border:1px solid var(--line2);border-radius:99px;padding:6px 14px;pointer-events:none;white-space:nowrap}
+.ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:10;transform:translate(-50%,-70px);font:700 13px var(--sans);color:var(--mut);background:var(--card2);border:1px solid var(--line2);border-radius:99px;padding:6px 14px;pointer-events:none;white-space:nowrap;visibility:hidden}
+.ptr.on{visibility:visible}
 .ptr.ready{color:var(--on);background:var(--acc);border-color:var(--acc)}
 .toast{position:fixed;left:16px;right:76px;max-width:480px;justify-content:space-between;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateY(16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;background:#222;border:1px solid var(--line2);color:var(--ink);border-radius:99px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:14px;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.6)}
 .toast.show{opacity:1;transform:none;pointer-events:auto}
@@ -329,7 +330,7 @@ html.lock{overflow:hidden}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261225015402';
+  const BUILD = '20261225022312';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -794,10 +795,11 @@ function doToday(w, d) { // for both of you: you train together
   st.w = w; st.d = d; save(); render(); window.scrollTo(0, 0);
   toast('Today: ' + titleOf((st.p === 'r' ? roman : mariia)(w, d).h), () => { for (const p of ['r', 'm']) delete ticks[p + w + d + ND + ':today']; Object.assign(ticks, old); save(); render(); });
 }
-function notToday() { // takes "Do it today" back, for both of you
-  const old = {}; for (const k of pins()) { old[k] = ticks[k]; delete ticks[k]; }
+function notToday() { // takes "Do it today" back for both, and today's ticks of this day for the person shown
+  const old = {}, mine = st.p + st.w + st.d + dkey + ':';
+  for (const k of [...pins(), ...Object.keys(ticks).filter((k) => k.startsWith(mine))]) { old[k] = ticks[k]; delete ticks[k]; }
   goHome(); save(); render();
-  toast('Back to the plan', () => { Object.assign(ticks, old); [st.w, st.d] = home(st.p); save(); render(); });
+  toast('Back to the plan', () => { Object.assign(ticks, old); BC = {}; [st.w, st.d] = home(st.p); save(); render(); });
 }
 // The Gym logo: always back to today's workout.
 function goHome() { setToday(); BC = {}; st.pg = 0; editing = false; [st.w, st.d] = home(st.p); render(); window.scrollTo(0, 0); }
@@ -1150,7 +1152,7 @@ function render() {
   const doneN = real.filter((i) => tk(i)).length;
   const nowI = real.find((i) => !tk(i));
     let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + planDate(st.w, st.d).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') + ' · Week ' + st.w + (pin || (isToday && now) ? ' · Today' : now ? '' : ' · Done ' + dayTxt(date)) + '</div><h2>' + esc(titleOf(r.h)) + '</h2><p>' + esc(r.s) + '</p>' +
-    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button>' + (!editing && real.length && !pin && !(isToday && now) && !(now && doneN) ? '<button class="edbtn go" id="gobtn">▶&#xFE0E; ' + (now ? 'Do it today' : 'Do it again today') + '</button>' : '') + (!editing && pin && !doneN ? '<button class="edbtn" id="nobtn">↩&#xFE0E; Not today</button>' : '') + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
+    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button>' + (!editing && real.length && !pin && !(isToday && now) && !(now && doneN) ? '<button class="edbtn go" id="gobtn">▶&#xFE0E; ' + (now ? 'Do it today' : 'Do it again today') + '</button>' : '') + (!editing && !isToday && (pin || (now && all.some(tk))) ? '<button class="edbtn" id="nobtn">↩&#xFE0E; Not today</button>' : '') + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
   const ms = isToday && !editing ? missed(st.p) : null;
   if (ms) h += '<div class="note"><span>↺</span><span><b>' + esc(titleOf((st.p === 'r' ? roman : mariia)(...ms).h)) + '</b> from ' + ms[1] + ' is not done.<br><button class="edbtn go" data-go="' + ms.join() + '">▶&#xFE0E; Do it today</button></span></div>';
   if (editing) h += '<div class="edtools"><p>Changes count for every ' + (titleOf(KN[r0.k] || '') || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks. A new name shows everywhere, for both of you.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo names + every-day</button>' : '') + '</div>';
@@ -1260,7 +1262,8 @@ $('out').addEventListener('click', (e) => {
   if (e.target.closest('#edbtn')) { editing = !editing; if (editing) Sync.pull(); render(); return; }
   if (e.target.closest('[data-pg]')) { st.pg = 0; render(); window.scrollTo(0, 0); return; }
   if (e.target.closest('#gobtn')) { doToday(st.w, st.d); return; }
-  if (e.target.closest('#nobtn')) { notToday(); return; }
+  const no = e.target.closest('#nobtn');
+  if (no) { const n = cur.steps.filter((x) => !x.sec && ticks[$('out').dataset.key + x.id]).length; if (n) confirm2(no, 'Sure? Removes ' + n + (n > 1 ? ' ticks' : ' tick'), notToday); else notToday(); return; }
   const go = e.target.closest('[data-go]'); if (go) { const [w, d] = go.dataset.go.split(','); doToday(+w, d); return; }
   const fd = e.target.closest('[data-fd]');
   if (fd) { const k = fd.dataset.fd, sw = foodPick(k); ticks[swKey('r', sw.w, sw.d, sw.slot)] = sw.next + 1; save(); render(); const nb = document.querySelector('#out [data-fd="' + k + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
@@ -1451,14 +1454,15 @@ document.addEventListener('visibilitychange', () => {
 (function () {
   const ind = $('ptr'), PULL = 170;
   let y0 = null, d = 0;
-  const reset = () => { ind.style.transition = 'transform .2s'; ind.style.transform = ''; ind.classList.remove('ready'); setTimeout(() => { ind.style.transition = ''; }, 220); };
+  // Hidden by .on, not only moved up: on the Duo the clock area is so tall that the moved-up message was still on the screen.
+  const reset = () => { ind.style.transform = ''; ind.classList.remove('ready', 'on'); };
   window.addEventListener('touchstart', (e) => { y0 = window.scrollY <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; d = 0; }, { passive: true });
   window.addEventListener('touchmove', (e) => {
     if (y0 == null) return;
     d = e.touches[0].clientY - y0;
-    if (d <= 0 || window.scrollY > 0) { d = 0; ind.style.transform = ''; return; }
+    if (d <= 0 || window.scrollY > 0) { d = 0; reset(); return; }
     ind.style.transform = d < 50 ? '' : 'translate(-50%,' + (-70 + Math.min(d - 50, 160) * 0.55) + 'px)';
-    ind.classList.toggle('ready', d > PULL);
+    ind.classList.toggle('on', d >= 50); ind.classList.toggle('ready', d > PULL);
     ind.textContent = d > PULL ? '↻ Release to refresh' : '↓ Pull more to refresh';
   }, { passive: true });
   window.addEventListener('touchend', () => {
@@ -1467,6 +1471,9 @@ document.addEventListener('visibilitychange', () => {
     else reset();
     y0 = null; d = 0;
   }, { passive: true });
+  const stop = () => { y0 = null; d = 0; reset(); }; // iPhone took the finger over (a call, Control Center, switching apps)
+  window.addEventListener('touchcancel', stop, { passive: true });
+  window.addEventListener('pageshow', stop); document.addEventListener('visibilitychange', stop);
 })();
 
 if (!Sync.on) fillLogs(); // with sync: after the first answer, so both phones know the same weights

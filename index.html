@@ -38,6 +38,7 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 
 .top{display:flex;align-items:center;justify-content:flex-start;gap:16px;margin-bottom:16px} /* date next to the logo: the right corner is under the Duo camera strip (Dec 15) */
 .brand{font:italic 800 34px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:8px}
+.brand button{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit}
 .brand svg{width:22px;height:30px;flex:none}
 .when{font:600 13px var(--sans);color:var(--mut);text-align:left;white-space:nowrap}
 .when b{display:block;color:var(--ink);font:700 15px var(--disp);letter-spacing:.06em;text-transform:uppercase}
@@ -53,8 +54,8 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .strip button.on{border-color:var(--acc);color:var(--ink);background:var(--acc-dim)}
 .strip button.on small{color:var(--acc)}
 .strip button.today::after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.days button{min-width:0;padding:0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.days button{min-width:0;padding:0;transform:translateX(var(--dx,0));touch-action:pan-y}
 
 .hero{margin:18px 0 14px;padding:18px 16px 16px;border-radius:14px;background:linear-gradient(135deg,#171a0d 0%,var(--card) 55%);border:1px solid var(--line);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;right:-40px;top:-30px;width:150px;height:260px;background:var(--acc);opacity:.07;transform:rotate(24deg)}
@@ -100,8 +101,48 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .big small{display:block;font:600 12px/1.25 var(--sans);color:var(--mut);margin-top:4px;white-space:normal}
 .big .k{color:var(--pc)}
 .legend{display:flex;gap:16px;margin:2px 0 4px;font:700 13px var(--sans);color:var(--mut)}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--pc);margin-right:6px}
-.yt{display:inline-flex;align-items:center;min-height:36px;margin-top:4px;color:var(--acc);font:700 14px var(--sans);text-decoration:none}
-.way{display:block;width:fit-content;min-height:44px;margin:2px 0 -6px;padding:0;border:0;background:none;color:var(--pc);font:700 14px var(--sans);text-align:left}
+/* another exercise + video (Dec 25): right under the name, on the left, so the arrow stays put while tapping through */
+.sws{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;margin:0 0 2px}
+.swp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 0;border:0;background:none;color:var(--mut);font:700 14px var(--sans);white-space:nowrap}
+.swp b{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--pc);color:var(--pc);display:grid;place-items:center;font:700 18px/1 var(--sans)}
+.swp:active b{background:var(--pc);color:var(--on)}
+.yt{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font:700 14px var(--sans);text-decoration:none}
+/* the weight can be tapped */
+.big .wt{appearance:none;border:1px solid color-mix(in srgb,var(--pc) 45%,var(--line2));background:var(--card2);border-radius:8px;padding:8px 10px;font:800 clamp(19px,6.4vw,26px)/1 var(--disp);white-space:nowrap;overflow:hidden;text-align:left;color:inherit;min-height:44px;display:flex;flex-direction:column;justify-content:flex-start}
+.big div{border:1px solid transparent}
+.stp{display:grid;grid-template-columns:72px minmax(0,150px) 72px;gap:8px;margin-bottom:6px}
+.stp button{min-height:56px;border:1px solid var(--line2);background:var(--card2);border-radius:10px;font:800 22px var(--disp)}
+#ed .stp input{margin:0;text-align:center;font:800 32px/1 var(--disp);min-height:56px;padding:0 4px;-moz-appearance:textfield}
+.stp input::-webkit-inner-spin-button{appearance:none}
+.wnm{margin:0 0 10px;font:700 17px/1.25 var(--sans)}
+#ed #wkg{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.edbtn.go{border-color:var(--acc);color:var(--acc)}
+.note .edbtn{margin-top:8px}
+/* Progress (Dec 25) */
+.pgb{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:1px solid var(--line2);background:var(--card);border-radius:10px;font:700 14px var(--sans);color:var(--ink);white-space:nowrap}
+.pgb svg{width:19px;height:19px;color:var(--acc)}
+.pgb{width:44px;padding:0;justify-content:center}.top .pgb+.pgb{margin-left:-4px}
+.pgb.on{border-color:var(--acc);color:var(--acc);background:var(--acc-dim)}
+.tiles{display:flex;gap:8px;margin-bottom:4px}
+.tiles div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tiles b{display:block;font:800 30px/1 var(--disp);color:var(--acc)}
+.tiles small,.prow small{display:block;color:var(--mut);font:600 13px/1.35 var(--sans);margin-top:3px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));column-gap:16px;align-items:start}
+.wk12{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;max-width:340px}
+.wk12>div{display:grid;grid-template-columns:26px repeat(7,1fr);gap:5px;align-items:center;margin-bottom:5px}
+.wk12 b{font:800 14px/1 var(--disp);color:var(--mut)}.wk12 .cur b{color:var(--acc)}
+.wk12 span{font:600 11px var(--sans);color:var(--faint);text-align:center}
+.wk12 i{height:12px;border-radius:4px;background:transparent}
+.wk12 i.p{background:var(--line)}.wk12 i.l{background:#c8ff2e}.wk12 i.c{background:#5cc8ff}
+.wk12 p{margin:10px 0 0;color:var(--mut);font-size:12.5px}.wk12 p i{display:inline-block;width:12px;vertical-align:-1px;margin:0 3px 0 8px}.wk12 p i:first-child{margin-left:0}
+.food{grid-template-columns:minmax(0,1fr);cursor:default}
+.food details{grid-column:1/-1;order:4;margin:0;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.food summary{padding:0;min-height:44px;font-size:16px}.food details>div{padding:0 0 4px}
+.pgrid ul,.pgrid ol{margin:6px 0 10px;padding-left:20px}.pgrid details p{margin:8px 0}
+.pm{margin:12px 0 6px;font:800 14px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.prow{display:flex;align-items:center;gap:14px;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.prow>div{flex:0 1 auto}.prow b{font:800 20px/1 var(--disp)}
+.spk{width:96px;height:26px;flex:none}.spk polyline{fill:none;stroke:var(--acc);stroke-width:2}.spk circle{fill:var(--acc)}
 .rest{text-align:center;padding:40px 16px;color:var(--mut);border:1px dashed var(--line2);border-radius:12px}
 .rest b{display:block;font:800 30px/1 var(--disp);color:var(--ink);text-transform:uppercase;margin-bottom:6px}
 
@@ -153,7 +194,6 @@ details a{color:var(--acc)}
 .edbar button:disabled{opacity:.3}
 .step.ed{cursor:default;grid-template-columns:minmax(0,1fr)}
 .step.ed .box{display:none}
-.tag i{font-style:normal;color:var(--acc);letter-spacing:.06em}
 .secrow{display:flex;gap:8px;align-items:center;margin:16px 0 8px}
 .secrow .sec{flex:1;margin:0}
 #ed .allday{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:8px;color:var(--ink);cursor:pointer}
@@ -206,7 +246,7 @@ html.lock{overflow:hidden}
   .ctl{grid-area:ctl}.info{grid-area:info}#out{grid-area:out}
   #out>.hero:first-child,#out>:first-child{margin-top:0}
   .hero h2{font-size:clamp(38px,5vw,52px)}
-  .big div{font-size:26px}
+  .big div,.big .wt{font-size:26px}
   .totop{right:max(16px,calc((100vw - 1100px)/2))}
 }
 
@@ -227,7 +267,8 @@ html.lock{overflow:hidden}
   .sec{margin:16px 0 8px}
   .step{padding:11px;gap:9px;margin-bottom:6px}
   .nm{font-size:16px}
-  .big div{font-size:21px;padding:6px 8px}
+  .big div,.big .wt{font-size:21px;padding:6px 8px}
+  .top{gap:12px}
   .big small{font-size:11px}
   summary{padding:11px 14px;font-size:17px}
 }
@@ -236,7 +277,7 @@ html.lock{overflow:hidden}
 @media (max-width:599px) and (max-height:760px){
   .ctl{display:flex;flex-direction:column}
   .seg{align-self:flex-start;width:min(330px,calc(100% - 72px))}
-  .legend{order:1;margin:2px 0 10px}#weeks{order:2}#days{order:3}
+  .legend{order:1;margin:2px 0 10px}#days{order:3}
   /* the sheet's title + buttons sit left of the clock, the fields start below it */
   #ed{--t:calc(8px + env(safe-area-inset-top));--b:8px;margin:0 auto auto}
   #ed .edhead{min-height:160px;padding-right:92px;display:flex;flex-direction:column;justify-content:space-between}
@@ -244,7 +285,7 @@ html.lock{overflow:hidden}
 /* Duo open, upright (669 x 951): the sheet stays below the clock */
 @media (min-width:600px) and (max-width:759px){#ed{--t:max(78px,calc(12px + env(safe-area-inset-top)))}}
 @media (max-width:599px) and (max-height:760px),(min-width:760px) and (max-width:1000px) and (min-height:501px) and (max-height:760px){
-  .nm,.how{padding-right:56px}
+  .nm,.how,.prow{padding-right:56px}
   .edbar,.edtools{padding-right:62px}
 }
 </style>
@@ -254,12 +295,13 @@ html.lock{overflow:hidden}
 <div class="wrap">
   <div class="ctl">
   <header class="top">
-    <h1 class="brand"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M14 0 2 17h7l-3 13L20 11h-7l4-11z" fill="#c8ff2e"/></svg>Gym</h1>
+    <h1 class="brand"><button type="button" id="home" aria-label="Gym, back to today"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M14 0 2 17h7l-3 13L20 11h-7l4-11z" fill="#c8ff2e"/></svg>Gym</button></h1>
     <div><div class="when" id="when"></div><button class="chip" id="syncchip" type="button" hidden></button></div>
+    <button class="pgb" id="pgb" type="button" aria-label="Progress" title="Progress"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V11M8 17V7M13 17V9M18 17V3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <button class="pgb" id="fdb" type="button" aria-label="Food" title="Food"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v5a2.5 2.5 0 0 0 5 0V2M6.5 2v16M14.5 18v-6.5M14.5 11.5c-2 0-2.6-2-2.6-4.500S13 2 14.500 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </header>
   <div class="seg" id="who"><button data-p="r">Roman</button><button data-p="m">Mariia</button></div>
-  <div class="strip" id="weeks" aria-label="Week"></div>
-  <div class="strip days" id="days" aria-label="Day"></div>
+  <div class="strip days" id="days" aria-label="Day. Swipe for another week"></div>
   <div class="legend"><span class="ph-w">Warm-up</span><span class="ph-m">Workout</span><span class="ph-r">Recovery</span></div>
   </div>
   <div id="out"></div>
@@ -287,7 +329,7 @@ html.lock{overflow:hidden}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261223210000';
+  const BUILD = '20261225010629';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -309,17 +351,16 @@ const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const mph = (k) => (k / 1.609).toFixed(1);
 const T = (min, k, inc, nm) => ({ t: 1, nm, min, k, inc });
 const S = (nm, how, big) => ({ nm, how, big });
-const sets = (w) => (w <= 3 || w === 8) ? 2 : 3;
 const sauna = (w) => 15; // Roman, Dec 22: sauna 15, hydromassage 10, every day
 const warm = [T(2, 4.5, 0, 'Walk: warm-up'), T(3, 5.5, 2, 'Brisk walk: warm-up')];
 const wset = (n) => S('Warm-up set: ' + n, 'Half your working weight. Gets the joints ready. Does not count as a set.', [['1 x 10', 'reps'], ['half', 'weight']]);
 const wsetBW=S('Warm-up set: bodyweight squats','No dumbbell. Slow and controlled. Gets hips and knees ready. Does not count as a set.',[['1 x 10','reps'],['body','weight']]);
-const dyn = S('Warm-up: leg swings + arm circles', 'Moving, not holding. Optional, quick.', [['10 each', 'per side'], ['1 min', 'time']]);
 const cool = [T(3, 5.0, 0, 'Walk: cool-down'), T(2, 4.0, 0, 'Slow walk: cool-down')];
-// key = the old step name, only used to find saved ticks and edits (Dec 22: 'with Mariia / Roman' removed from the names).
-const SAUNA = (w) => ({ key: 'Sauna (with Mariia)', ...S('Sauna', 'Leave watch and phone in the locker. Lower bench is cooler. Dizzy or too hot? Come out early. Water after.', [[sauna(w) + ' min', 'max']]) });
+// Recovery: the first one is the plan's own (key = its old name, so saved ticks and edits still fit), the others are behind the arrow.
+const recov = (p, w, d, slot, L) => { const who = p === 'm' ? 'Roman' : 'Mariia', id = slot + ' (with ' + who + ')', sw = pick(p, w, d, slot, L.length, 0), v = L[sw.i]; return { ...(sw.i ? {} : { key: id }), ...S(v[0], v[1], [[v[2], v[3]]]), pz: 'r', sw, slot: id + '#1' }; };
+const SAUNA = (p, w, d) => recov(p, w, d, 'Sauna', [['Sauna', 'Leave watch and phone in the locker. Lower bench is cooler. Dizzy or too hot? Come out early. Water after.', sauna(w) + ' min', 'max'], ['Steam room', 'Feels hotter than the sauna, so shorter. Leave watch and phone in the locker. Water after.', '10 min', 'max'], ['Cool shower', 'Lukewarm to cool, no shock. When there is no time for the sauna.', '3 min', 'time']]);
 // Stretches (Dec 22, Roman's trial): 2 per workout, for the muscles of that day, about 2 min. None on the Wednesday walk or at lunch.
-// Each one has a few ways to do it: [how, label]. The button on the card shows the next way; every phone remembers its own pick (gym-str).
+// Each one has a few ways to do it: [how, label]. The next week shows the next way by itself; the arrow shows another one.
 const STR = {
   'front thigh': [['Stand, hold a machine, pull one heel to your butt. Knees together.', 'per leg'], ['Lie on your side, pull the top heel to your butt. Easier to balance.', 'per leg'], ['Kneel on one knee on a mat, hold the back foot and pull it up. The strongest one.', 'per leg']],
   'chest': [['Forearm on a post, elbow at shoulder height, turn your body away.', 'per side'], ['Stand, hands together behind your back, lift them a little.', 'hold'], ['Lie on your back on a mat, arms open wide, relax.', 'hold']],
@@ -329,11 +370,11 @@ const STR = {
   'front of the hip': [['Kneel on one knee on a mat, push your hips forward gently.', 'per side'], ['The same, with the arm on that side up, lean a little to the other side.', 'per side'], ['Take a long step standing, back heel up, push your hips forward. No mat.', 'per side']]
 };
 const STR_DAY = { A: ['front thigh', 'chest'], B: ['inner thigh', 'butt'], run: ['calves', 'front of the hip'] };
-let strPick = {}; try { strPick = JSON.parse(localStorage.getItem('gym-str') || '{}') || {}; } catch (e) {}
-const stretches = (p, day) => STR_DAY[day].map((m) => { const L = STR[m], n = (strPick[p + ':' + m] || 0) % L.length; return { ...S('Stretch: ' + m, L[n][0], [['30 sec', L[n][1]]]), str: p + ':' + m, way: n, ways: L.length }; });
-const HYDRO = { key: 'Hydromassage (with Mariia)', ...S('Hydromassage', 'In gym clothes. Fine to keep the watch on.', [['10 min', 'max']]) };
-const finish = (w, p, day) => [...stretches(p, day), HYDRO, SAUNA(w)];
-const finishR = (w, p) => [...stretches(p, 'run'), SAUNA(w)];
+const stretches = (p, w, d, day) => STR_DAY[day].map((m) => { const L = STR[m], sw = pick(p, w, d, 'stretch ' + m, L.length, (w - 1 + (d === 'Fri' ? 1 : 0)) % L.length); return { ...S('Stretch: ' + m, L[sw.i][0], [['30 sec', L[sw.i][1]]]), str: p + ':' + m, way: sw.i }; });
+const HYDRO = (p, w, d) => recov(p, w, d, 'Hydromassage', [['Hydromassage', 'In gym clothes. Fine to keep the watch on.', '10 min', 'max'], ['Foam roller', 'Slowly: calves, thighs, butt, upper back. About 45 sec each. Not on the lower back.', '5 min', 'time'], ['Legs up the wall', 'On a mat, legs up, slow breathing.', '5 min', 'time']]);
+const finish = (w, p, d, day) => [...stretches(p, w, d, day), HYDRO(p, w, d), SAUNA(p, w, d)];
+const finishR = (w, p, d) => [...stretches(p, w, d, 'run'), SAUNA(p, w, d)];
+// The start weights of the plan. The exercises themselves are in POOL and PLACE below.
 const A=[['Leg Press','Feet shoulder-width, don\'t lock knees','12','90 sec','~150 lb · 68 kg'],['Leg Extension','Slow. Don\'t kick or lock the knees.','12','60 sec','80 lb · 36 kg'],['Seated Leg Curl','Slow on the way back. Stop if the back of the thigh pinches.','10-12','60 sec','~90 lb · 41 kg'],['Chest Press','Handles at mid-chest','10-12','90 sec','~70 lb · 32 kg'],['Lat Pulldown','Pull to upper chest','10-12','90 sec','~90 lb · 41 kg'],['Shoulder Press','Stop if the shoulder pinches','10-12','60 sec','~50 lb · 23 kg'],['Hip Abduction','Legs push out','15','45 sec','100 lb · 45 kg'],['Abdominal Crunch','Machine','12-15','45 sec','~60 lb · 27 kg']];
 const B=[['Goblet Squat','One dumbbell held at chest. 2nd floor.','10','90 sec','20 lb · 9 kg'],['Dumbbell Romanian Deadlift','Flat back, push hips back. Lower only to knee height, where you feel a stretch. Stop if you feel a pop or lower back pain. Thigh hurts when you bend? Do Glute Bridge on the mat instead, same sets. 2nd floor.','10','90 sec','2 x 15 lb · 2 x 7 kg'],['Hip Adduction','Legs squeeze in, slow. 2nd floor.','15','45 sec','~65 lb · 29 kg'],['Dead bug','On a mat, per side. 2nd floor.','8','45 sec','body'],['Seated Row (Diverging Low Row)','1st floor. Separate arms: the weight is PER ARM. Squeeze shoulder blades.','10-12','90 sec','45 lb/arm · 20 kg/arm (90 lb total)'],['Pec Fly','Machine. 1st floor. Seat so the handles are at chest height. Back flat on the pad. Small bend in the elbows, the same all set. Slow, squeeze the chest.','12','60 sec','70 lb · 32 kg'],['Biceps Curl','Machine. 1st floor. Machine with separate arms: the weight is PER ARM. No heavier tries. Add weight only when all sets of 12 feel easy.','12','45 sec','15 lb/arm · 7 kg/arm'],['Triceps Pushdown','Cable with rope. 1st floor.','12','45 sec','33 lb · 15 kg']];
 // Gym machines and dumbbells are in pounds: show lb big, kg small. Dumbbells come in 5 lb steps.
@@ -347,52 +388,55 @@ function both(v) {
   const lb = v.replace(R, r5(m[1]) + (m[2] ? '-' + r5(m[2]) : '') + ' lb');
   return [lb.includes('~') ? lb : (/^\d+ x /.test(lb) ? lb.replace(/^(\d+ x )/, '$1~') : '~' + lb), v];
 }
-const lift=(L,w)=>L.map(e=>{const u=both(e[4]);return{...S(e[0],e[1],[[sets(w)+' x '+e[2],'sets x reps'],[u[0],u[1]?u[1]+' · start weight':'start weight'],[e[3],'rest']]),lift:1}});
 // Week 1 has no run (Weights A moved to Tue Dec 22), so the runs start in week 2 at 12 min.
+// No last week (Dec 25, Roman). Weeks 1-12 build up; after that blocks of 6 weeks for ever: 1 easy week, then 5 normal ones. blk 0 = the easy week.
+const blk = (w) => w <= 12 ? -1 : (w - 13) % 6, easyW = (w) => w === 8 || blk(w) === 0, pace = (w) => +Math.min(7.2, 6.5 + .1 * Math.ceil((w - 12) / 6)).toFixed(1);
+const tueRun = (w) => w <= 12 ? TUE[w] : [[21, 24, 27, 30, 30, 30][blk(w)], blk(w) ? pace(w) : 6.2]; // after week 12 never more than 3 min up in a week
+const fast = (w) => ({ 9: 4, 10: 5, 11: 6 }[w] || { 1: 4, 2: 5, 3: 6 }[blk(w)] || 0); // rounds of fast minutes on Friday
 const TUE = [null,[12,6.0],[12,6.0],[14,6.0],[15,6.0],[17,6.2],[20,6.2],[20,6.5],[12,6.0],[22,6.3],[25,6.3],[27,6.5],[30,6.5]];
 function friMain(w) {
-  if (w <= 3) return null;
-  if (w <= 6) return [T(w === 4 ? 10 : 12, w === 6 ? 6.2 : 6.0, 1, 'Easy run'), T(10, 5.0, w === 6 ? 7 : 6, 'Incline walk')];
+  if (w <= 4) return null; // from week 5 (Dec 25): not in the same week as the 3rd set
+  if (w <= 6) return [T(w === 5 ? 10 : 12, w === 6 ? 6.2 : 6.0, 1, 'Easy run'), T(10, 5.0, w === 6 ? 7 : 6, 'Incline walk')];
   if (w === 7) return [T(15, 6.2, 1, 'Easy run')];
-  if (w === 8) return [T(10, 6.0, 1, 'Easy run')];
+  if (easyW(w)) return [T(10, 6.0, 1, 'Easy run')];
   if (w === 12) return [T(15, 6.3, 1, 'Easy run')];
-  const n = { 9: 4, 10: 5, 11: 6 }[w], f = { 9: 7.0, 10: 7.2, 11: 7.5 }[w];
+  if (blk(w) === 4) return [T(15, pace(w), 1, 'Easy run')];
+  if (blk(w) === 5) return [T(12, pace(w), 1, 'Easy run'), T(10, 5.0, 7, 'Incline walk')];
+  const n = fast(w), f = +({ 4: 7.0, 5: 7.2, 6: 7.5 }[n] + (w > 12 ? pace(w) - 6.5 : 0)).toFixed(1);
   return [{ t: 1, nm: 'Intervals: ' + n + ' rounds', min: n * 3, k: f, inc: 1, how: '1 min faster at this speed, then 2 min easy at ' + mph(6.0) + ' mph (6.0 km/h). Repeat ' + n + ' times.' }];
 }
-const core = S('Core on a mat', '2 rounds: plank 30 sec, dead bug 8 per side, side plank 20 sec per side', [['10 min', 'time']]);
-// Plan v3 (Dec 22, 2026): both train together in the evening. Mon Weights A, Tue cardio, Wed optional walk, Thu Weights B, Fri cardio from week 4.
-// Only week 1 is different: Monday was missed, so Weights A is on Tue Dec 22.
+// Plan v3 (Dec 22, 2026): both train together in the evening. Mon Weights A, Tue cardio, Wed optional walk, Thu Weights B, Fri cardio from week 5.
+// Only week 1 is different: Weights A on Tue Dec 22, Weights B on Sat Dec 26 (Christmas Eve was missed).
 // Every day returns k = which workout it is. Edits are saved per person + workout (not weekday), so they follow the workout to its new day.
 const KN = { A: 'Weights A', B: 'Weights B', run: 'Tuesday cardio day', walk: 'Wednesday walk', fri: 'Friday cardio day' };
 const REST = (k, h, s) => ({ k, h, s, steps: [] });
 const TURNS = 'Take turns on each machine: one lifts, the other rests. Move the pin to your own weight every time.';
-const wsum = (w) => 'About ' + (sets(w) === 2 ? 75 : 90) + ' min including hydromassage and sauna. ' + sets(w) + ' sets of each. ' + (w === 1 ? 'First weights since you were sick: finish every set feeling you could do 3 more.' : 'The last 2 reps should be hard but clean.');
-const mcore = S('Core on a mat', '2 rounds: plank 20-30 sec (knees down is fine), dead bug 8 per side, side plank on knees 20 sec per side', [['10 min', 'time']]);
+const wsum = (w) => 'About ' + (setsOf(w, 1) === 2 ? '1 hour' : '1 h 15 min') + ', then stretch, hydromassage and sauna (about 30 min). ' + (setsOf(w, 1) === 2 ? '2 sets of each.' : '3 sets of the big ones, 2 of the small ones.') + ' ' + (w === 1 ? 'First weights since you were sick: finish every set feeling you could do 3 more.' : easyW(w) ? 'Easy week on purpose: stop with about 3 good reps left.' : 'The last 2 reps should be hard but clean.');
 const warmC = warm.map((x) => ({ ...x, inc: x.inc === 2 ? 1 : 0 }));
 const mins = (a) => a.reduce((n, x) => n + x.min, 0);
 // Tuesday: a short run is filled up with an incline walk to 20 min, so both finish together.
-const tueMain = (w) => { const [m, k] = TUE[w]; return [T(m, k, 1, 'Easy run'), ...(m <= 17 ? [T(20 - m, 5.0, 3, 'Incline walk')] : [])]; };
-const walkInc = (w) => w <= 3 ? 4 : w <= 7 ? 5 : w === 8 ? 3 : 6;
-const walkMin = (w) => (w >= 4 && w <= 7) || w >= 9 ? 25 : 20;
+const tueMain = (w) => { const [m, k] = tueRun(w); return [T(m, k, 1, 'Easy run'), ...(m <= 17 ? [T(20 - m, 5.0, 3, 'Incline walk')] : [])]; };
+const walkInc = (w) => w <= 3 ? 4 : w <= 7 ? 5 : easyW(w) ? 3 : 6;
+const walkMin = (w) => w <= 3 || easyW(w) ? 20 : 25;
 function week(w, d) { // which workout is on this day
-  if (w === 1) return { Mon: 'moved', Tue: 'A', Wed: 'walk', Thu: 'B', Fri: 'FriRest' }[d] || d;
-  return { Mon: 'A', Tue: 'run', Wed: 'walk', Thu: 'B', Fri: w <= 3 ? 'FriRest' : 'fri' }[d] || d;
+  if (w === 1) return { Mon: 'moved', Tue: 'A', Wed: 'walk', Thu: 'movedB', Fri: 'FriRest', Sat: 'B' }[d] || d;
+  return { Mon: 'A', Tue: 'run', Wed: 'walk', Thu: 'B', Fri: w <= 4 ? 'FriRest' : 'fri' }[d] || d;
 }
-function rest(k) {
+function rest(k, w) {
   if (k === 'moved') return REST(k, 'Moved to Tuesday', 'No gym this Monday, so Weights A is on Tuesday. From next week it is Monday again.');
-  if (k === 'FriRest') return REST(k, 'Rest day', 'Friday cardio starts in week 4.');
+  if (k === 'movedB') return REST(k, 'Moved to Saturday', 'Weights B is on Saturday, Dec 26.');
+  if (k === 'FriRest') return REST(k, 'Rest day', w === 1 ? 'Merry Christmas. Weights B is tomorrow.' : 'Friday cardio starts in week 5.');
   return REST(k, 'Rest day', 'Weekend off. A walk outside is a bonus.');
 }
 function roman(w, d) {
   const k = week(w, d);
-  if (k === 'A') return { k, h: 'Weights A', s: wsum(w), steps: [...warm, dyn, wset('Leg Press'), ...lift(A, w), ...finish(w, 'r', 'A')] };
-  if (k === 'B') return { k, h: 'Weights B', s: wsum(w), steps: [...warm, dyn, wsetBW, ...lift(B, w), ...finish(w, 'r', 'B')] };
+  if (k === 'A' || k === 'B') { const L = lifts('r', w, d, k); return { k, h: 'Weights ' + k, s: wsum(w), steps: [...warm, dynFor('r', w, d), wsetFor(L[0], k), ...L, ...finish(w, 'r', d, k)] }; }
   if (k === 'run' || k === 'fri') {
     const main = k === 'run' ? tueMain(w) : friMain(w);
-    return { k, h: 'Run', s: 'About ' + (22 + mins(main) + sauna(w)) + ' min including sauna. Easy pace: you can say short sentences. ' + (k === 'fri' && w >= 9 && w <= 11 ? 'Fast minutes: heart rate up to 170.' : 'Heart rate under 155.'), steps: [...warmC, ...main, ...cool, core, ...finishR(w, 'r')] };
+    return { k, h: 'Run', s: 'About ' + (22 + mins(main) + sauna(w)) + ' min including sauna. Easy pace: you can say short sentences. ' + (k === 'fri' && fast(w) ? 'Fast minutes: heart rate up to 170.' : 'Heart rate under 155.'), steps: [...warmC, ...main, ...cool, coreFor('r', w, d), ...finishR(w, 'r', d)] };
   }
-  if (k === 'walk') return { k, h: 'Easy walk', s: 'Optional. About ' + (walkMin(w) + 10 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), SAUNA(w)] };
-  return rest(k);
+  if (k === 'walk') return { k, h: 'Easy walk', s: 'Optional. About ' + (walkMin(w) + 10 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), SAUNA('r', w, d)] };
+  return rest(k, w);
 }
 // Mariia: same days and same exercises as Roman, her own weights, in the same order as lists A and B.
 // Weights checked against her own log from Dec 20 (hip adduction 22-33 lb, pulldown about 44 lb, abduction about 66 lb).
@@ -404,26 +448,216 @@ const MCUE = {
   'Shoulder Press': 'Lightest plate still too heavy? Sit on a bench and press 2 x 5 lb dumbbells.',
   'Biceps Curl': 'Machine. 1st floor. The weight is PER ARM. Too heavy? Curl 2 x 5 lb dumbbells.'
 };
-const mlift = (L, W, w) => L.map((e, i) => { const u = both(W[i]); return { ...S(e[0], MCUE[e[0]] || e[1], [[sets(w) + ' x ' + e[2], 'sets x reps'], [u[0], u[1] ? u[1] + ' · her start weight' : 'her start weight'], [e[3], 'rest']]), lift: 1 }; });
 // Optional lunch, only if she feels like going (Dec 22). Easy on purpose. Never on Mon or Thu: those evenings are weights.
 const opt = (steps) => [{ sec: 'Lunch, only if you feel like it (about 30 min, easy)', sid: 'Lunch, only if you feel like it (about 35 min, easy)' }, ...steps].map((x) => ({ ...x, opt: 1 }));
 const lwalk = { ...T(20, 4.8, 3, 'Lunch: easy walk (or bike)'), how: 'Easy. You can talk the whole time. Speed and incline shown are for the treadmill.' };
-const LUNCH_EASY = opt([lwalk, S('Lunch: mobility on a mat', "2 rounds: cat-cow 8, hip circles 8 per side, child's pose 30 sec", [['8 min', 'time']])]);
-const LUNCH_FRI = opt([lwalk, S('Lunch: glutes and core on a mat', '2 rounds: glute bridge 12, bird dog 8 per side, band side steps 10 per side (light band)', [['10 min', 'time']])]);
+const LUNCH_EASY = (w, d) => opt([lwalk, waysFor('m', w, d, 'lunch mobility', 'Lunch: mobility on a mat', mobL, [['8 min', 'time']])]);
+const LUNCH_FRI = (w, d) => opt([lwalk, waysFor('m', w, d, 'lunch glutes', 'Lunch: glutes and core on a mat', gluL, [['10 min', 'time']])]);
 function mariia(w, d) {
-  const k = week(w, d), wr = (a) => a.map((x) => x.key ? { ...x, key: x.key.replace('with Mariia', 'with Roman') } : x);
-  if (k === 'A' || k === 'B') return { k, h: k === 'A' ? 'Weights A' : 'Weights B', s: wsum(w).replace('since you were sick', 'of the new plan') + ' Weights with "~" are a guess: too easy, 1 plate up; too hard, 1 down. No lunch gym today.', steps: [...warm, dyn, k === 'A' ? wset('Leg Press') : wsetBW, ...mlift(k === 'A' ? A : B, k === 'A' ? MA : MB, w), ...wr(finish(w, 'm', k))] };
+  const k = week(w, d);
+  if (k === 'A' || k === 'B') { const L = lifts('m', w, d, k); return { k, h: 'Weights ' + k, s: wsum(w).replace('since you were sick', 'of the new plan') + ' No lunch gym today.', steps: [...warm, dynFor('m', w, d), wsetFor(L[0], k), ...L, ...finish(w, 'm', d, k)] }; }
   if (k === 'run' || k === 'fri') {
-    const m = mins(k === 'run' ? tueMain(w) : friMain(w)), inc = w <= 3 ? 4 : w === 8 ? 3 : w <= 7 ? 5 : 6;
-    const main = k === 'fri' && w >= 9 && w <= 11
+    const m = mins(k === 'run' ? tueMain(w) : friMain(w)), inc = walkInc(w);
+    const main = k === 'fri' && fast(w)
       ? { ...T(m, 4.8, 8, 'Incline intervals: ' + m / 3 + ' rounds'), how: '1 min at this incline, then 2 min easy at 2%. Same speed all the time. No running.' }
       : { ...T(m, 4.8, inc, 'Incline walk'), how: 'Breathing a bit harder but able to talk. Try not to hold the rails.' };
-    return { k, h: 'Incline walk', s: 'About ' + (22 + m + sauna(w)) + ' min including sauna. No running.', steps: [T(2, 4.5, 0, 'Walk: warm-up'), T(3, 4.8, 2, 'Brisk walk: warm-up'), main, T(5, 4.0, 0, 'Slow walk: cool-down'), mcore, ...wr(finishR(w, 'm')), ...(k === 'run' ? LUNCH_EASY : LUNCH_FRI)] };
+    return { k, h: 'Incline walk', s: 'About ' + (22 + m + sauna(w)) + ' min including sauna. No running.', steps: [T(2, 4.5, 0, 'Walk: warm-up'), T(3, 4.8, 2, 'Brisk walk: warm-up'), main, T(5, 4.0, 0, 'Slow walk: cool-down'), coreFor('m', w, d), ...finishR(w, 'm', d), ...(k === 'run' ? LUNCH_EASY : LUNCH_FRI)(w, d)] };
   }
-  if (k === 'walk') return { k, h: 'Easy walk', s: 'Optional. About ' + (walkMin(w) + 10 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), ...wr([SAUNA(w)]), ...LUNCH_EASY] };
-  if (k === 'FriRest' && w > 1) return { k, h: 'Rest day', s: 'Friday cardio starts in week 4. Bored at lunch? The easy one below is enough.', steps: LUNCH_FRI };
-  return rest(k);
+  if (k === 'walk') return { k, h: 'Easy walk', s: 'Optional. About ' + (walkMin(w) + 10 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), SAUNA('m', w, d), ...LUNCH_EASY(w, d)] };
+  if (k === 'FriRest' && w > 1) return { k, h: 'Rest day', s: 'Friday cardio starts in week 5. Bored at lunch? The easy one below is enough.', steps: LUNCH_FRI(w, d) };
+  return rest(k, w);
 }
+// ---- Exercises (Dec 25, Roman: other exercises every week, and a round arrow that shows another one for the same muscle).
+// One list per muscle. NEVER reorder or remove a line, only add at the end: saved swaps point to the position.
+// [name, how, reps, rest, kind, weight group, share of that group's weight, 'per leg' etc.]
+// kind: m machine, c cable, a machine or cable per arm, d1 one dumbbell, d2 two dumbbells, b own body, h hold for time, bd light band, x see the text.
+// The first exercise of a group (share 1) carries the real start weight; the others start as a careful share of it.
+const POOL = {
+  legs: { nm: 'Legs', big: 1, L: [
+    ['Leg Press', 'Feet shoulder-width, don\'t lock knees', '12', '90 sec', 'm', 'LP', 1],
+    ['Goblet Squat', 'One dumbbell held at chest. 2nd floor.', '10', '90 sec', 'd1', 'GS', 1],
+    ['Hack Squat Machine', 'The sled itself is heavy: first try it with no plates. Heels stay down.', '10', '90 sec', 'm', 'LP', .3],
+    ['One-leg Leg Press', 'Same machine, one foot in the middle. Weaker leg first.', '10', '60 sec', 'm', 'LP', .4, 'per leg'],
+    ['Dumbbell Squat', 'Dumbbells at your sides. Chest up, heels down.', '10', '90 sec', 'd2', 'GS', .75],
+    ['Split Squat', 'One foot forward, one back. Straight down and up, front heel stays down.', '8', '60 sec', 'd2', 'GS', .5, 'per leg'],
+    ['Reverse Lunge', 'Step back, both knees bend, push up from the front heel. Hold a rail if you wobble.', '8', '60 sec', 'd2', 'GS', .5, 'per leg'],
+    ['Step-up', 'Low box or bench. Push with the top leg, don\'t jump off the floor.', '8', '60 sec', 'd2', 'GS', .5, 'per leg'],
+    ['Walking Lunge', 'Long calm steps. Front knee over the foot.', '8', '60 sec', 'd2', 'GS', .5, 'per leg'],
+    ['Smith Machine Squat', 'Feet a little in front of the bar, set the safety stops. The weight is the plates only.', '10', '90 sec', 'm', 'LP', .25],
+    ['Bulgarian Split Squat', 'Back foot on a bench. Hard: no weight at first.', '8', '60 sec', 'b', '', 0, 'per leg'],
+    ['Box Squat', 'One dumbbell at chest. Sit back to a bench, touch it, stand up.', '10', '90 sec', 'd1', 'GS', 1],
+    ['Leg Press, feet high and wide', 'More butt and back of the thigh. Don\'t let your lower back lift off the pad.', '12', '90 sec', 'm', 'LP', .9]] },
+  quad: { nm: 'Front thigh', L: [
+    ['Leg Extension', 'Slow. Don\'t kick or lock the knees.', '12', '60 sec', 'm', 'LE', 1],
+    ['One-leg Leg Extension', 'Same machine, one leg at a time. Slow.', '10', '45 sec', 'm', 'LE', .45, 'per leg'],
+    ['Leg Extension, 2 sec hold', 'Hold 2 seconds at the top, then slowly down.', '10', '60 sec', 'm', 'LE', .8],
+    ['Heels-up Goblet Squat', 'Heels on two small plates, one dumbbell at chest. Knees go forward.', '12', '60 sec', 'd1', 'GS', .75],
+    ['Slow Step-down', 'Stand on a low box, lower the other heel to the floor in 3 seconds. Hold a rail.', '8', '45 sec', 'b', '', 0, 'per leg'],
+    ['Wall Sit', 'Back flat on the wall, knees at about 90 degrees.', '30 sec', '45 sec', 'h', '', 0],
+    ['Leg Press, feet low', 'Feet low and hip-width. Heels stay down. Stop if the knee hurts.', '12', '60 sec', 'm', 'LP', .7]] },
+  ham: { nm: 'Back of the thigh', big: 1, L: [
+    ['Seated Leg Curl', 'Slow on the way back. Stop if the back of the thigh pinches.', '10-12', '60 sec', 'm', 'LC', 1],
+    ['One-leg Leg Curl', 'Same machine, one leg at a time.', '10', '45 sec', 'm', 'LC', .45, 'per leg'],
+    ['Lying Leg Curl', 'Face down, hips stay on the pad.', '10-12', '60 sec', 'm', 'LC', .7],
+    ['Ball Leg Curl', 'On your back, heels on a big ball, hips up, roll the ball in and out.', '10', '60 sec', 'b', '', 0],
+    ['Standing Cable Leg Curl', 'Ankle strap on the low cable. Hold the frame, bend only the knee.', '12', '45 sec', 'c', 'LC', .15, 'per leg'],
+    ['Bridge Walk-out', 'Hips up in a bridge, small steps out with the heels, then back.', '6', '60 sec', 'b', '', 0],
+    ['Seated Leg Curl, 3 sec back', 'Lighter. Take 3 full seconds on the way back.', '10', '60 sec', 'm', 'LC', .8]] },
+  hinge: { nm: 'Butt and hips', big: 1, L: [
+    ['Dumbbell Romanian Deadlift', 'Flat back, push hips back. Lower only to knee height, where you feel a stretch. Stop if you feel a pop or lower back pain. Thigh hurts when you bend? Tap the arrow: Glute Bridge. 2nd floor.', '10', '90 sec', 'd2', 'HG', 1],
+    ['Dumbbell Glute Bridge', 'On a mat, one dumbbell on your hips. Push through the heels, squeeze at the top.', '12', '60 sec', 'd1', 'HG', 1.4],
+    ['Bench Hip Thrust', 'Upper back on a bench, one dumbbell on your hips. Chin down, don\'t arch.', '10', '90 sec', 'd1', 'HG', 1.4],
+    ['Cable Pull-through', 'Rope on the low cable, between your legs. Push hips back, then stand tall.', '12', '60 sec', 'c', 'HG', 2],
+    ['One-leg Glute Bridge', 'On a mat, one foot in the air.', '8', '45 sec', 'b', '', 0, 'per leg'],
+    ['Back Extension', '45 degree bench. Only up to a straight line, not higher.', '10', '60 sec', 'b', '', 0],
+    ['Hip Thrust Machine', 'Belt or pad over the hips. Squeeze 1 second at the top.', '10', '90 sec', 'm', 'HG', 3],
+    ['Cable Kickback', 'Ankle strap on the low cable. Small move back, back stays still.', '12', '45 sec', 'c', 'HG', .7, 'per leg'],
+    ['Glute Kickback Machine', 'Push back with the heel, don\'t arch your back.', '10', '45 sec', 'm', 'HG', 1.4, 'per leg']] },
+  abd: { nm: 'Outer hip', L: [
+    ['Hip Abduction', 'Legs push out', '15', '45 sec', 'm', 'AB', 1],
+    ['Hip Abduction, leaning forward', 'Same machine, lean forward with a flat back. More butt.', '15', '45 sec', 'm', 'AB', .85],
+    ['Band Side Steps', 'Light band above the knees, small squat, stay low.', '10', '45 sec', 'bd', '', 0, 'per side'],
+    ['Side-lying Leg Raise', 'On a mat. Top leg up slowly, toes point forward.', '12', '30 sec', 'b', '', 0, 'per side'],
+    ['Cable Leg Raise to the side', 'Ankle strap on the low cable. Hold the frame, stand tall.', '12', '45 sec', 'c', 'AB', .1, 'per side'],
+    ['Clamshell', 'On your side, knees bent, feet together. Open the top knee.', '15', '30 sec', 'b', '', 0, 'per side'],
+    ['Fire Hydrant', 'On hands and knees, lift one bent knee to the side.', '12', '30 sec', 'b', '', 0, 'per side']] },
+  add: { nm: 'Inner thigh', L: [
+    ['Hip Adduction', 'Legs squeeze in, slow. 2nd floor.', '15', '45 sec', 'm', 'AD', 1],
+    ['Hip Adduction, 2 sec squeeze', 'Same machine. Hold 2 seconds together. 2nd floor.', '12', '45 sec', 'm', 'AD', .85],
+    ['Cable Leg Pull-in', 'Ankle strap on the low cable, pull the leg in across. Light.', '12', '45 sec', 'c', 'AD', .15, 'per side'],
+    ['Bridge with a ball squeeze', 'On a mat, ball or rolled towel between the knees. Squeeze and lift the hips.', '12', '45 sec', 'b', '', 0],
+    ['Wide-stance Squat', 'One dumbbell hangs down, feet wide, toes out, knees follow the toes.', '10', '60 sec', 'd1', 'GS', 1],
+    ['Side Lunge', 'Step wide to the side, bend that knee, the other leg stays straight.', '8', '45 sec', 'b', '', 0, 'per side'],
+    ['Side-lying Inner Thigh Lift', 'On your side, top foot in front, lift the bottom leg.', '12', '30 sec', 'b', '', 0, 'per side']] },
+  chest: { nm: 'Chest press', big: 1, L: [
+    ['Chest Press', 'Handles at mid-chest', '10-12', '90 sec', 'm', 'CP', 1],
+    ['Dumbbell Bench Press', 'Flat bench. Elbows a little below the shoulders, not straight out.', '10', '90 sec', 'd2', 'CP', .3],
+    ['Incline Dumbbell Press', 'Bench at a low angle (about 30 degrees). Lighter than flat.', '10', '90 sec', 'd2', 'CP', .22],
+    ['Push-up, hands on a bench', 'Body in one line. Too easy? Do them on the floor.', '8-10', '60 sec', 'b', '', 0],
+    ['Cable Chest Press', 'Handles at chest height, one foot forward, push to the front.', '10-12', '60 sec', 'a', 'CP', .25],
+    ['Incline Chest Press Machine', 'Pushes up and forward. Shoulders stay down.', '10-12', '90 sec', 'm', 'CP', .75],
+    ['Floor Dumbbell Press', 'On a mat. Elbows touch the floor softly. Easy on the shoulders.', '10', '60 sec', 'd2', 'CP', .3],
+    ['Push-up on knees', 'On a mat. Hips stay in line, chest goes down first.', '8-10', '60 sec', 'b', '', 0]] },
+  fly: { nm: 'Chest fly', big: 1, L: [
+    ['Pec Fly', 'Machine. 1st floor. Seat so the handles are at chest height. Back flat on the pad. Small bend in the elbows, the same all set. Slow, squeeze the chest.', '12', '60 sec', 'm', 'PF', 1],
+    ['Dumbbell Fly', 'Flat bench, light. Small bend in the elbows, stop at chest height.', '12', '60 sec', 'd2', 'PF', .15],
+    ['Cable Fly', 'Handles at chest height, one foot forward, hug a big tree.', '12', '60 sec', 'a', 'PF', .15],
+    ['Low-to-high Cable Fly', 'Cables at the bottom, hands meet at chest height. Light.', '12', '60 sec', 'a', 'PF', .1],
+    ['Incline Dumbbell Fly', 'Bench at a low angle, light, stop at chest height.', '12', '60 sec', 'd2', 'PF', .13],
+    ['One-arm Pec Fly', 'Same machine, one arm at a time, don\'t twist.', '10', '45 sec', 'm', 'PF', .4, 'per arm'],
+    ['Dumbbell Squeeze Press', 'Flat bench, press the two dumbbells together all the way up and down.', '10', '60 sec', 'd2', 'PF', .2]] },
+  lat: { nm: 'Back, pulling down', big: 1, L: [
+    ['Lat Pulldown', 'Pull to upper chest', '10-12', '90 sec', 'm', 'LPD', 1],
+    ['Close-grip Pulldown', 'Same machine, narrow handle. Elbows go down to your sides.', '10-12', '90 sec', 'm', 'LPD', .9],
+    ['Underhand Pulldown', 'Same machine, palms toward you, hands shoulder-width.', '10-12', '90 sec', 'm', 'LPD', .9],
+    ['Assisted Pull-up', 'More weight on this machine = more help. Start with a lot of help.', '6-8', '90 sec', 'x', '', 0],
+    ['Straight-arm Pulldown', 'Cable, arms almost straight, push the bar down to your thighs.', '12', '60 sec', 'c', 'LPD', .3],
+    ['One-arm Pulldown', 'Cable from the top, one handle. Elbow to your hip.', '10', '60 sec', 'c', 'LPD', .4, 'per arm'],
+    ['Dumbbell Pullover', 'On a bench, one dumbbell, slowly back over your head. Stop if the shoulder pinches.', '10', '60 sec', 'd1', 'LPD', .17]] },
+  row: { nm: 'Back, rowing', big: 1, L: [
+    ['Seated Row (Diverging Low Row)', '1st floor. Separate arms: the weight is PER ARM. Squeeze shoulder blades.', '10-12', '90 sec', 'a', 'RW', 1],
+    ['Seated Cable Row', 'Narrow handle to your belly. Sit tall, don\'t swing.', '10-12', '90 sec', 'c', 'RW', 1.4],
+    ['One-arm Dumbbell Row', 'One hand and knee on a bench, flat back, elbow to the hip.', '10', '60 sec', 'd1', 'RW', .5, 'per arm'],
+    ['Chest-on-bench Dumbbell Row', 'Lie face down on an angled bench, pull both dumbbells up. Easy on the lower back.', '10', '90 sec', 'd2', 'RW', .4],
+    ['One-arm Cable Row', 'One handle, stand or sit, don\'t twist.', '10', '60 sec', 'c', 'RW', .6, 'per arm'],
+    ['High Row Machine', 'Pull down and back. The weight is PER ARM.', '10-12', '90 sec', 'a', 'RW', .75],
+    ['Bodyweight Row', 'Under a bar fixed at waist height. Body in one line, chest to the bar.', '8', '60 sec', 'b', '', 0]] },
+  shoulder: { nm: 'Shoulders', L: [
+    ['Shoulder Press', 'Stop if the shoulder pinches', '10-12', '60 sec', 'm', 'SP', 1],
+    ['Seated Dumbbell Press', 'Bench with a back rest. Elbows a little in front of you.', '10', '60 sec', 'd2', 'SP', .27],
+    ['Lateral Raise', 'Arms to the side, only to shoulder height. Light, no swing.', '12', '45 sec', 'd2', 'SP', .14],
+    ['Arnold Press', 'Start with palms toward you, turn them as you press up.', '10', '60 sec', 'd2', 'SP', .26],
+    ['Cable Lateral Raise', 'Low cable, one arm to the side, to shoulder height.', '12', '45 sec', 'c', 'SP', .13, 'per arm'],
+    ['Rear Shoulder Fly', 'Pec fly machine, sit facing the pad, open your arms back.', '12', '45 sec', 'm', 'SP', .6],
+    ['Front Raise', 'Arms to the front, to shoulder height. Light.', '12', '45 sec', 'd2', 'SP', .13],
+    ['One-arm Dumbbell Press', 'Standing, press one arm up, belly tight, don\'t lean.', '10', '45 sec', 'd1', 'SP', .26, 'per arm'],
+    ['Face Pull', 'Rope at face height, pull toward your eyes, elbows high. Good for posture.', '12', '45 sec', 'c', 'SP', .6]] },
+  abs: { nm: 'Abs', L: [
+    ['Abdominal Crunch', 'Machine', '12-15', '45 sec', 'm', 'CR', 1],
+    ['Cable Crunch', 'Kneel, rope behind your head, curl down with the belly, not the arms.', '12', '45 sec', 'c', 'CR', .6],
+    ['Reverse Crunch', 'On a mat, knees to the chest, hips lift a little. Slow.', '10', '45 sec', 'b', '', 0],
+    ['Mat Crunch', 'On a mat, only the shoulder blades lift. Don\'t pull your neck.', '12-15', '45 sec', 'b', '', 0],
+    ['Front Plank', 'On your forearms, body in one line. Knees down is fine.', '30 sec', '45 sec', 'h', '', 0],
+    ['Captain\'s Chair Knee Raise', 'Back on the pad, knees up slowly, no swing.', '8-10', '45 sec', 'b', '', 0],
+    ['Pallof Press', 'Cable at chest height from the side, push the handle to the front, don\'t twist.', '10', '45 sec', 'c', 'CR', .25, 'per side'],
+    ['Ball Crunch', 'Lower back on a big ball, feet wide.', '10-12', '45 sec', 'b', '', 0]] },
+  core: { nm: 'Core', L: [
+    ['Dead bug', 'On a mat, per side. 2nd floor.', '8', '45 sec', 'b', '', 0, 'per side'],
+    ['Bird Dog', 'On hands and knees, opposite arm and leg out, hold 2 seconds.', '8', '45 sec', 'b', '', 0, 'per side'],
+    ['Side Plank', 'On your forearm. Knees down is fine.', '20 sec', '45 sec', 'h', '', 0, 'per side'],
+    ['Heel Taps', 'On your back, knees up, tap one heel at a time. Lower back stays down.', '10', '45 sec', 'b', '', 0, 'per side'],
+    ['Suitcase Carry', 'One dumbbell in one hand, walk about 30 steps, don\'t lean.', '30 steps', '45 sec', 'd1', 'GS', 1, 'per side'],
+    ['Plank Shoulder Taps', 'High plank, feet wide, hips stay still.', '8', '45 sec', 'b', '', 0, 'per side'],
+    ['Hollow Hold', 'On your back, knees bent, shoulders up, lower back pressed down.', '15 sec', '45 sec', 'h', '', 0],
+    ['Slow Mountain Climber', 'High plank, one knee to the chest at a time, slowly.', '10', '45 sec', 'b', '', 0, 'per side']] },
+  biceps: { nm: 'Biceps', L: [
+    ['Biceps Curl', 'Machine. 1st floor. Machine with separate arms: the weight is PER ARM.', '12', '45 sec', 'a', 'BC', 1],
+    ['Incline Bench Curl', 'Dumbbells, sit back on an angled bench, arms hang straight down. Light, no swing.', '10', '60 sec', 'd2', 'BC', .67],
+    ['Cable Curl', 'Straight bar on the low cable, elbows at your sides.', '12', '45 sec', 'c', 'BC', 1.7],
+    ['Hammer Curl', 'Dumbbells, thumbs up, elbows at your sides.', '10', '45 sec', 'd2', 'BC', .8],
+    ['Preacher Curl Machine', 'Upper arms on the pad. Don\'t drop the weight at the bottom.', '10', '45 sec', 'm', 'BC', 1.7],
+    ['Concentration Curl', 'Sit, elbow on the inside of your thigh, one arm.', '10', '30 sec', 'd1', 'BC', .67, 'per arm'],
+    ['Standing Dumbbell Curl', 'Palms up, elbows at your sides, no swing.', '10', '45 sec', 'd2', 'BC', .8],
+    ['Rope Hammer Curl', 'Rope on the low cable, thumbs up.', '12', '45 sec', 'c', 'BC', 1.7],
+    ['One-arm Cable Curl', 'One handle on the low cable.', '10', '30 sec', 'c', 'BC', .7, 'per arm'],
+    ['Zottman Curl', 'Dumbbells, palms up on the way up, palms down on the slow way down.', '10', '45 sec', 'd2', 'BC', .67],
+    ['Chest-on-bench Curl', 'Dumbbells, lie face down on an angled bench, curl without swinging.', '10', '45 sec', 'd2', 'BC', .67]] },
+  triceps: { nm: 'Triceps', L: [
+    ['Triceps Pushdown', 'Cable with rope. 1st floor.', '12', '45 sec', 'c', 'TC', 1],
+    ['Overhead Rope Extension', 'Cable, back to the machine, elbows by your ears.', '12', '45 sec', 'c', 'TC', .75],
+    ['Overhead Dumbbell Extension', 'Sit, one dumbbell in both hands behind your head. Stop if the elbow hurts.', '10', '45 sec', 'd1', 'TC', .47],
+    ['Dumbbell Kickback', 'Lean forward, flat back, straighten the arms back. Light.', '12', '45 sec', 'd2', 'TC', .2],
+    ['Straight-bar Pushdown', 'Cable, elbows stay at your sides.', '12', '45 sec', 'c', 'TC', .95],
+    ['One-arm Pushdown', 'Cable, one handle, one arm.', '10', '30 sec', 'c', 'TC', .35, 'per arm'],
+    ['Lying Dumbbell Extension', 'On a bench, bend only the elbows, dumbbells go beside your head.', '10', '60 sec', 'd2', 'TC', .31],
+    ['Seated Dip Machine', 'Push down, shoulders stay down.', '10-12', '60 sec', 'm', 'TC', 1.1],
+    ['Close-hands Push-up', 'Hands on a bench, close together, elbows by your body.', '8', '45 sec', 'b', '', 0]] }
+};
+// The places in each workout: [saved id, muscle, which one of the list in week 1, 2, 3, 4, then again]. Week 1 = the plan as it was.
+// Only equipment you already use, dumbbells, benches, cables and mats by default; the other machines are behind the arrow.
+const PLACE = {
+  A: [['Leg Press', 'legs', [0, 4, 3, 12]], ['Leg Extension', 'quad', [0, 1, 3, 2]], ['Seated Leg Curl', 'ham', [0, 6, 1]], ['Chest Press', 'chest', [0, 1, 3, 2]], ['Lat Pulldown', 'lat', [0, 1, 5, 2]], ['Shoulder Press', 'shoulder', [0, 2, 1, 8]], ['Hip Abduction', 'abd', [0, 3, 1, 2]], ['Abdominal Crunch', 'abs', [0, 2, 1, 4]]],
+  B: [['Goblet Squat', 'legs', [1, 7, 5, 6]], ['Dumbbell Romanian Deadlift', 'hinge', [0, 1, 3, 2]], ['Hip Adduction', 'add', [0, 4, 1, 6]], ['Dead bug', 'core', [0, 2, 1, 4]], ['Seated Row (Diverging Low Row)', 'row', [0, 1, 3, 2]], ['Pec Fly', 'fly', [0, 2, 6, 1]], ['Biceps Curl', 'biceps', [0, 1, 2, 3]], ['Triceps Pushdown', 'triceps', [0, 2, 4, 1]]]
+};
+const LIB = {}; // name -> everything about it
+for (const m in POOL) POOL[m].L.forEach((e, i) => { LIB[e[0]] = { nm: e[0], how: e[1], reps: e[2], rest: e[3], kind: e[4], g: e[5], r: e[6], per: e[7] || '', m, i, num: /^(m|c|a|d1|d2)$/.test(e[4]) }; });
+const REF = {}; for (const n in LIB) if (LIB[n].r === 1 && !REF[LIB[n].g]) REF[LIB[n].g] = n;
+// Saved picks (arrow), weight changes and "Do it today" travel with the ticks, under a date far away, so no real day looks trained.
+const ND = '2099-12-31';
+const swKey = (p, w, d, slot) => p + w + d + ND + ':swap ' + slot;
+// ord = the order the arrow goes through, the planned one first.
+function pick(p, w, d, slot, n, def, ord) {
+  const v = ticks[swKey(p, w, d, slot)], i = v && v <= n ? v - 1 : def, o = ord || Array.from({ length: n }, (_, x) => (def + x) % n), pos = o.indexOf(i);
+  return { slot, i, n, w, d, pos, next: o[(pos + 1) % n] };
+}
+// The arrow is for a taken machine (Dec 25): first what needs no machine (dumbbells, then own body), then other machines, the same machine last.
+const station = (e) => /^(d1|d2|b|h|bd)$/.test(e.kind) ? 'free' : e.kind === 'c' || /Cable/.test(e.nm) ? 'cable' : /^Same machine/.test(e.how) ? REF[e.g] : e.nm.split(',')[0];
+function arrowOrder(m, def) {
+  const L = POOL[m].L.map((x) => LIB[x[0]]), at = station(L[def]), rank = (e) => /^d/.test(e.kind) ? 1 : station(e) === 'free' ? 2 : station(e) !== at ? 3 : 4;
+  return [def, ...L.map((_, i) => i).filter((i) => i !== def).sort((a, b) => (at === 'free' ? 0 : rank(L[a]) - rank(L[b])) || a - b)];
+}
+const setsOf = (w, big) => (w <= 3 || easyW(w) || !big) ? 2 : 3; // from week 4: 3 sets of the big moves, 2 of the small ones
+function lifts(p, w, d, day) {
+  return PLACE[day].map(([slot, m, rot]) => {
+    const def = rot[(w - 1) % rot.length], sw = pick(p, w, d, slot, POOL[m].L.length, def, arrowOrder(m, def)), e = LIB[POOL[m].L[sw.i][0]];
+    const start = e.num ? startText(p, e) : { b: 'body', bd: 'light band', h: 'body', x: 'your help' }[e.kind];
+    return { ...S(e.nm, (p === 'm' && MCUE[e.nm]) || e.how, [[setsOf(w, POOL[m].big) + ' x ' + e.reps.replace(' steps', ''), (e.kind === 'h' ? 'sets x time' : /steps/.test(e.reps) ? 'sets x steps' : 'sets x reps') + (e.per ? ', ' + e.per : '')], start.push ? start : [start, 'weight'], [e.rest, 'rest']]), lift: 1, sw, slot: slot + '#1' };
+  });
+}
+// The light set before the first exercise follows that exercise.
+function wsetFor(x, day) {
+  const e = LIB[x.nm], y = e.kind === 'm' ? wset(e.nm) : wsetBW;
+  return { ...y, slot: day === 'A' ? 'Warm-up set: Leg Press#1' : 'Warm-up set: bodyweight squats#1' };
+}
+// Other things with more than one way. v = [name, how, number, label, minutes for the widget...]. Same name = only the text changes.
+const dynL = [['Warm-up: leg swings + arm circles', 'Moving, not holding. Optional, quick.'], ['Warm-up: hip circles + shoulder rolls', 'Slow big circles, both directions. Optional, quick.'], ['Warm-up: knee lifts + arm hugs', 'Walk on the spot, knees up, then swing your arms around you. Optional.'], ['Warm-up: easy half squats + arm swings', 'Only half-way down, no weight. Optional, quick.'], ['Warm-up: cat-cow + side steps', 'Cat-cow on a mat, then small steps side to side. Optional.']];
+const dynFor = (p, w, d) => { const sw = pick(p, w, d, 'warm', dynL.length, (w - 1 + (d === 'Thu' || d === 'Sat' ? 2 : 0)) % dynL.length), v = dynL[sw.i]; return { ...S(v[0], v[1], [['10 each', 'per side'], ['1 min', 'time']]), slot: dynL[0][0] + '#1' }; };
+const coreL = { r: ['2 rounds: plank 30 sec, dead bug 8 per side, side plank 20 sec per side', '2 rounds: bird dog 8 per side, glute bridge 12, plank 30 sec', '2 rounds: side plank 20 sec per side, heel taps 10 per side, reverse crunch 10', '2 rounds: plank shoulder taps 8 per side, dead bug 8 per side, slow mountain climber 10 per side', '2 rounds: mat crunch 12, hollow hold 15 sec, bird dog 8 per side'],
+  m: ['2 rounds: plank 20-30 sec (knees down is fine), dead bug 8 per side, side plank on knees 20 sec per side', '2 rounds: bird dog 8 per side, glute bridge 12, plank on knees 20-30 sec', '2 rounds: side plank on knees 15 sec per side, heel taps 8 per side, reverse crunch 8', '2 rounds: dead bug 8 per side, plank on knees 20 sec, slow mountain climber with hands on a bench 8 per side', '2 rounds: mat crunch 10, glute bridge 12, bird dog 8 per side'] };
+const coreFor = (p, w, d) => { const sw = pick(p, w, d, 'core mat', coreL[p].length, (w + (d === 'Fri' ? 1 : -1)) % coreL[p].length); return { ...S('Core on a mat', coreL[p][sw.i], [['10 min', 'time']]) }; };
+const mobL = ["2 rounds: cat-cow 8, hip circles 8 per side, child's pose 30 sec", '2 rounds: open book 6 per side, deep squat hold 20 sec, shoulder circles 10', "2 rounds: thread the needle 6 per side, hip flexor stretch 20 sec per side, child's pose 30 sec"];
+const gluL = ['2 rounds: glute bridge 12, bird dog 8 per side, band side steps 10 per side (light band)', '2 rounds: clamshell 12 per side, heel taps 8 per side, glute bridge 12', '2 rounds: one-leg bridge 6 per side, side-lying leg raise 10 per side, dead bug 8 per side'];
+const waysFor = (p, w, d, slot, nm, L, big) => { const sw = pick(p, w, d, slot, L.length, (w - 1) % L.length); return S(nm, L[sw.i], big); };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---- state
@@ -433,24 +667,150 @@ function setToday() {
   const n = new Date();
   today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
   dkey = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate();
-  tw = Math.min(12, Math.max(1, Math.floor((today - START) / 864e5 / 7) + 1));
+  tw = Math.max(1, Math.floor(Math.round((today - START) / 864e5) / 7) + 1); // round: summer time makes a day 23 hours
   td = DAYS[(today.getDay() + 6) % 7];
 }
-setToday(); st.w = tw; st.d = td;
+setToday();
 let ticks = {};
 try { const s = JSON.parse(localStorage.getItem('gym-who') || '{}'); if (s.p) st.p = s.p; ticks = JSON.parse(localStorage.getItem('gym-ticks') || '{}'); } catch (e) {}
-// ticks: key -> time it was tapped (ms). Kept 120 days.
+// ticks: key -> time it was tapped (ms). How long: tooOld().
 // Dec 23: ticks sync too (other phone + iPhone widget). tk: key -> [tick time or 0 = unticked, when that changed, 1 = not sent yet]. The newest change of a step wins.
 let tk = null; try { tk = JSON.parse(localStorage.getItem('gym-tk') || 'null'); } catch (e) {}
 if (!tk) { tk = {}; for (const k in ticks) tk[k] = [ticks[k], ticks[k] > 1 ? ticks[k] : 1, 1]; }
 const save = () => {
+  BC = {};
   let ch = false; const now = Date.now();
   for (const k in ticks) if (!tk[k] || tk[k][0] !== ticks[k]) { tk[k] = [ticks[k], now, 1]; ch = true; }
   for (const k in tk) if (tk[k][0] && !ticks[k]) { tk[k] = [0, now, 1]; ch = true; }
   try { localStorage.setItem('gym-who', JSON.stringify({ p: st.p })); localStorage.setItem('gym-ticks', JSON.stringify(ticks)); localStorage.setItem('gym-tk', JSON.stringify(tk)); } catch (e) {}
   if (ch) setTimeout(() => Sync.later(1500), 0); // Sync is made further down
 };
-(function prune() { const cut = Date.now() - 120 * 864e5; for (const k of Object.keys(ticks)) { const m = k.match(/(\d{4})-(\d+)-(\d+):/); if (m && new Date(+m[1], m[2] - 1, +m[3]) < cut) { delete ticks[k]; delete tk[k]; } } for (const k of Object.keys(tk)) if (tk[k][1] < cut && !ticks[k]) delete tk[k]; save(); })();
+// ---- weights that follow you (Dec 25). Ticking an exercise also saves the weight that was shown (key "lb <exercise>"): nothing extra to press.
+// A weight changed by hand (key "set <exercise>") is the truth from then on; the other exercises of that muscle follow halfway.
+// Every finished session raises the muscle's level a little, so the shown weight goes up one step (5 lb) every few sessions, after 8 sessions of a muscle more and more slowly. Lowered by hand: 2 sessions no raise.
+// More than 14 days without weights: 10% lighter. Today's ticks never change today's numbers.
+// Kept: 400 days of exercises, weights and cardio; 120 days of warm-ups, stretches and sauna.
+function tooOld(k) { const m = k.match(/^\w+?(\d{4})-(\d+)-(\d+):(.*)/); if (!m) return false; const n = (Date.now() - new Date(+m[1], m[2] - 1, +m[3])) / 864e5; return n > 400 || (n > 120 && /^(Warm-up|Brisk|Stretch|Hydro|Sauna|Lunch|Walk: cool|Slow walk)/.test(m[4])); }
+let BC = {}; // small cache, emptied with every change
+const GROW = { LC: .015, HG: .015, SP: .02, GS: .02 }, STEP = 5;
+const ymd = (s) => { const [y, m, d] = s.split('-'); return y * 1e4 + m * 100 + +d; };
+const dateMs = (s) => { const [y, m, d] = s.split('-'); return new Date(y, m - 1, d, 12).getTime(); };
+const START_KEY = ymd(START.getFullYear() + '-' + (START.getMonth() + 1) + '-' + START.getDate());
+const kgOf = (n) => { const k = n * .4536; return String(k < 10 ? Math.round(k * 2) / 2 : Math.round(k)); };
+const lbText = (e, n) => e.kind === 'd2' ? '2 x ' + n + ' lb' : n + ' lb' + (e.kind === 'a' ? '/arm' : '');
+const kgText = (e, n) => e.kind === 'd2' ? '2 x ' + kgOf(n) + ' kg' : kgOf(n) + ' kg' + (e.kind === 'a' ? '/arm' : '');
+function numOf(e, text) { // "2 x 15 lb", "~70 lb · 32 kg", "45 lb/arm" -> the number; null = own words, shown as typed
+  let v = String(text || '').split(' · ')[0].replace(/~/g, '').trim();
+  if (/kg/i.test(v) && !/lb/i.test(v)) v = both(v)[0].replace(/~/g, '');
+  const m = v.toLowerCase().replace(/\s+/g, '').match(e.kind === 'd2' ? /^(?:2x)?(\d+(?:\.\d+)?)(?:lbs?)?$/ : e.kind === 'a' ? /^(\d+(?:\.\d+)?)(?:lbs?)?(?:\/arm|perarm)?$/ : /^(\d+(?:\.\d+)?)(?:lbs?)?$/);
+  return m && +m[1] > 0 && +m[1] <= 1000 ? +m[1] : null;
+}
+const PLAN_W = { r: {}, m: {} }; A.forEach((e, i) => { PLAN_W.r[e[0]] = e[4]; PLAN_W.m[e[0]] = MA[i]; }); B.forEach((e, i) => { PLAN_W.r[e[0]] = e[4]; PLAN_W.m[e[0]] = MB[i]; });
+function typed(p, name) { // a weight typed into the edit sheet (older app versions kept the start weights there)
+  for (const day of ['A', 'B']) { const o = ((edits[p + ':' + day] || {}).ed || {})[name + '#1'], r = o && (o.bigd ? o.bigd[1] : o.big && o.big[1]); if (r) return r[0]; }
+  return '';
+}
+function startLb(p, name) { const e = LIB[name], t = typed(p, name), n = t && numOf(e, t); return n || numOf(e, PLAN_W[p][name]) || 10; }
+function startText(p, e) { const n = e.r === 1 && REF[e.g] === e.nm ? startLb(p, e.nm) : Math.max(5, Math.floor(startLb(p, REF[e.g]) * e.r / 5 + .01) * 5); return [lbText(e, n), kgText(e, n)]; }
+const LOGK = /^([rm])(\d+)([A-Z][a-z]{2})(\d+-\d+-\d+):(lb|set) (.+)#1$/;
+function brain(p, day, tmax) { // everything known about this person's weights before that day (number like 20261228)
+  const id = p + day + (tmax || ''); if (BC[id]) return BC[id];
+  const ev = [];
+  for (const k in ticks) { if (k[0] !== p) continue; const m = k.match(LOGK); if (!m || !LIB[m[6]] || !(ticks[k] > 0)) continue;
+    if (m[5] === 'set') { const t = (tk[k] || [])[1] || 0; if (!tmax || t <= tmax) ev.push({ t, set: 1, n: m[6], lb: ticks[k] }); }
+    else if (ymd(m[4]) < day && ymd(m[4]) >= START_KEY) { const v = ticks[p + m[2] + m[3] + m[4] + ':' + m[6] + '#1']; ev.push({ t: v > 1 ? v : dateMs(m[4]), d: dateMs(m[4]), n: m[6], lb: ticks[k] }); } }
+  ev.sort((a, b) => a.t - b.t);
+  const lv = {}, ra = {}, own = {}, cnt = {}, hold = {}, last = {}, known = {}; let F = 1, prev = 0;
+  const level = (g) => lv[g] ?? (lv[g] = startLb(p, REF[g])), ratio = (e) => ra[e.nm] ?? e.r;
+  const now = (n) => { const e = LIB[n], R = level(e.g) * F * ratio(e), o = own[n] ?? (REF[e.g] === n ? startLb(p, n) : null); if (o == null) return Math.max(STEP, Math.floor(R / STEP + .01) * STEP); return Math.max(Math.min(o, STEP), o + Math.min(1, Math.floor((R - o) / STEP + .01)) * STEP); };
+  for (const x of ev) {
+    const e = LIB[x.n]; if (!e.num) continue;
+    if (!x.set) { if (prev && x.d - prev > 14 * 864e5) F *= .9; prev = x.d; }
+    const c = now(x.n);
+    if (x.set) { lv[e.g] = level(e.g) * Math.sqrt(x.lb / c); ra[x.n] = x.lb / (lv[e.g] * F); if (x.lb < c) hold[e.g] = 2; else delete hold[e.g]; }
+    else {
+      if (Math.abs(x.lb - c) >= 1) lv[e.g] = x.lb / (F * ratio(e));
+      if (hold[e.g]) hold[e.g]--; else lv[e.g] = level(e.g) * (1 + (GROW[e.g] || .03) * Math.min(1, 8 / (cnt[e.g] = (cnt[e.g] || 0) + 1)));
+      last[x.n] = x.lb;
+    }
+    own[x.n] = x.lb; known[x.n] = 1;
+  }
+  if (prev && Math.min(today.getTime(), dateMs(String(day).replace(/^(\d{4})(\d\d)(\d\d)$/, '$1-$2-$3'))) - prev > 14.6 * 864e5) F *= .9;
+  return (BC[id] = { now, last, known });
+}
+// The real numbers on the cards: what was lifted that day, or what to take now.
+function smart(steps, p, dk, key, day) {
+  return steps.map((x) => {
+    const e = x.lift && LIB[String(x.id).replace(/#1$/, '')]; if (!e || !e.num || !x.big || !x.big[1]) return x;
+    const t = typed(p, e.nm); if (t && numOf(e, t) == null) return x; // his own words
+    const lg = ticks[key + 'lb ' + x.id], b = brain(p, day), n = lg || b.now(e.nm), l = b.last[e.nm];
+    const est = (!lg || day === ymd(dkey)) && !b.known[e.nm] && !(t && !/~/.test(t)), note = lg ? '' : l == null ? (b.known[e.nm] || (t && !/~/.test(t)) ? '' : 'first time') : n > l ? 'up from ' + l : n < l ? 'last ' + l : 'same as last';
+    const big = x.big.slice(); big[1] = [(est ? '~' : '') + lbText(e, n), kgText(e, n) + (note ? ' · ' + note : '')];
+    return { ...x, big, lb: n, step: e.kind };
+  });
+}
+// Ticks from the widget or an older app version have no weight yet: add the one that was on the card then. A removed tick removes its weight.
+function fillLogs() {
+  let ch = 0;
+  for (const k of Object.keys(ticks)) {
+    const m = k.match(/^([rm])(\d+)([A-Z][a-z]{2})(\d+-\d+-\d+):(lb )?(.+)#1$/); if (!m || !LIB[m[6]] || !LIB[m[6]].num || ymd(m[4]) < START_KEY || m[4] === ND) continue;
+    if (m[5]) { if (!ticks[k.replace(':lb ', ':')]) { delete ticks[k]; ch++; } continue; }
+    const lk = m[1] + m[2] + m[3] + m[4] + ':lb ' + m[6] + '#1'; if (ticks[lk]) continue;
+    const t = typed(m[1], m[6]); if (t && numOf(LIB[m[6]], t) == null) continue;
+    ticks[lk] = brain(m[1], ymd(m[4]), ticks[k] > 1 ? ticks[k] : dateMs(m[4])).now(m[6]); ch++;
+  }
+  if (ch) save();
+}
+function setWeight(p, name, lb) { // by hand: counts from now, also for an exercise that is already ticked today
+  const k = p + '1Mon' + ND + ':set ' + name + '#1', old = [ticks[k], {}];
+  ticks[k] = lb; tk[k] = [lb, Date.now(), 1];
+  for (const q of Object.keys(ticks)) if (q[0] === p && q.endsWith(dkey + ':lb ' + name + '#1')) { old[1][q] = ticks[q]; ticks[q] = lb; }
+  save(); Sync.later(1500);
+  return () => { if (old[0]) { ticks[k] = old[0]; tk[k] = [old[0], Date.now(), 1]; } else delete ticks[k]; Object.assign(ticks, old[1]); save(); render(); };
+}
+// ---- which date a day of the plan belongs to: today, or the day it was really done
+function doneIdx() { // 'r1Tue' -> { '2026-12-22': number of ticks }
+  if (BC.idx) return BC.idx; const o = {};
+  for (const k in ticks) { const m = k.match(/^([rm]\d+[A-Z][a-z]{2})(\d+-\d+-\d+):(?!lb |set |swap |today$)/); if (!m || !ticks[k] || m[2] === ND || ymd(m[2]) < START_KEY) continue; (o[m[1]] = o[m[1]] || {})[m[2]] = (o[m[1]][m[2]] || 0) + 1; }
+  return (BC.idx = o);
+}
+const pinned = (p, w, d) => ticks[p + w + d + ND + ':today'] === ymd(dkey);
+function dateFor(p, w, d) {
+  const o = doneIdx()[p + w + d] || {}; if (pinned(p, w, d) || o[dkey]) return dkey;
+  const l = Object.keys(o).sort((a, b) => ymd(b) - ymd(a))[0]; return l && (o[l] > 1 || !(w === tw && d === td)) ? l : dkey;
+}
+const wasDone = (p, w, d) => { const o = doneIdx()[p + w + d] || {}, need = /^[AB]$/.test(week(w, d)) ? 4 : 2; return Object.keys(o).filter((x) => o[x] >= need).sort((a, b) => ymd(b) - ymd(a))[0] || ''; };
+const planDate = (w, d) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + DAYS.indexOf(d));
+// The app opens on what you do today: a day picked with "Do it today", or one with ticks from today.
+const pins = (p) => Object.keys(ticks).filter((k) => (!p || k[0] === p) && k.endsWith(ND + ':today'));
+function home(p) {
+  const wd = (k) => { const m = k.match(/^[rm](\d+)([A-Z][a-z]{2})/); return [+m[1], m[2]]; }, first = (l) => l.map(wd).sort((a, b) => a[0] - b[0] || DAYS.indexOf(a[1]) - DAYS.indexOf(b[1]))[0], o = doneIdx();
+  return first(pins(p).filter((k) => ticks[k] === ymd(dkey))) || first(Object.keys(o).filter((k) => k[0] === p && o[k][dkey])) || [tw, td];
+}
+function doToday(w, d) { // for both of you: you train together
+  const old = {}, v = ymd(dkey);
+  for (const k of pins()) { old[k] = ticks[k]; delete ticks[k]; }
+  for (const p of ['r', 'm']) ticks[p + w + d + ND + ':today'] = v;
+  st.w = w; st.d = d; save(); render(); window.scrollTo(0, 0);
+  toast('Today: ' + titleOf((st.p === 'r' ? roman : mariia)(w, d).h), () => { for (const p of ['r', 'm']) delete ticks[p + w + d + ND + ':today']; Object.assign(ticks, old); save(); render(); });
+}
+// The Gym logo: always back to today's workout.
+function goHome() { setToday(); BC = {}; st.pg = 0; editing = false; [st.w, st.d] = home(st.p); render(); window.scrollTo(0, 0); }
+// A weights day of the last 6 days that was not done, when today fits: a day off weights before and after.
+function missed(p) {
+  const own = week(tw, td); if (/^[AB]$/.test(own) || home(p).join() !== tw + ',' + td) return null;
+  const near = (n) => { const t = new Date(today); t.setDate(t.getDate() + n); const i = Math.round((t - START) / 864e5); return i < 0 ? null : [Math.floor(i / 7) + 1, DAYS[i % 7]]; };
+  const next = near(1); if (next && /^[AB]$/.test(week(...next))) return null;
+  for (const o of Object.values(['r', 'm'].flatMap((q) => q === p ? Object.keys(doneIdx()).filter((k) => k[0] === p && /^[AB]$/.test(week(+k.slice(1, -3), k.slice(-3)))) : []))) { const y = new Date(today); y.setDate(y.getDate() - 1); if ((doneIdx()[o][y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate()] || 0) > 3) return null; }
+  for (let n = 1; n <= 6; n++) { const x = near(-n); if (x && /^[AB]$/.test(week(...x))) return wasDone(p, ...x) ? null : x; }
+  return null;
+}
+// One day exactly as the card shows it (the app and the widget use the same).
+function dayOf(p, w, d) {
+  const r0 = (p === 'r' ? roman : mariia)(w, d), dk = p + ':' + r0.k, date = dateFor(p, w, d), key = p + w + d + date + ':';
+  return { r0, dk, date, key, steps: smart(applyEd(r0.steps, dk).map(strLab), p, dk, key, ymd(date)) };
+}
+(function prune() { const cut = Date.now() - 120 * 864e5; for (const k of Object.keys(ticks)) if (tooOld(k)) { delete ticks[k]; delete tk[k]; } for (const k of Object.keys(tk)) if (tk[k][1] < cut && !ticks[k]) delete tk[k]; save(); })();
 
 // ---- edits (Dec 20): change any day right in the app. Saved for that person + workout, every week.
 // "Send my plan changes" makes a link; opening it on the other phone loads the same changes.
@@ -464,7 +824,7 @@ function mig(e) {
 }
 try { edits = mig(JSON.parse(localStorage.getItem('gym-edits') || '{}')); } catch (e) {}
 let edT = +(localStorage.getItem('gym-edits-t') || 0);
-const saveEd = (fromSync) => { if (!fromSync) edT = Date.now(); try { localStorage.setItem('gym-edits', JSON.stringify(edits)); localStorage.setItem('gym-edits-t', String(edT)); } catch (e) {} if (!fromSync) Sync.later(); };
+const saveEd = (fromSync) => { BC = {}; if (!fromSync) edT = Date.now(); try { localStorage.setItem('gym-edits', JSON.stringify(edits)); localStorage.setItem('gym-edits-t', String(edT)); } catch (e) {} if (!fromSync) Sync.later(); };
 function withIds(steps) { const c = {}; return steps.map((x) => { const b = x.sec ? 'sec:' + (x.sid || x.sec) : /* sid = the first text, so a saved rename still matches */ x.key || x.nm; c[b] = (c[b] || 0) + 1; return { ...x, id: b + '#' + c[b] }; }); }
 // Every-day changes (Dec 22): edits['*'].ed holds only the changed fields, for both people. A change on one workout wins over it.
 const gidOf = (id) => String(id).replace(/ \(with [^)]*\)/, '').replace(/: \d+ rounds/, '');
@@ -534,9 +894,9 @@ function applyEd(steps, dk) {
   let out = applyAll(steps); const e = edits[dk];
   if (!e) return out;
   const del = e.del || {}, ed = e.ed || {};
-  out = out.filter((x) => !del[x.id]).map((x) => ed[x.id] ? noWho(withEd(x, ed[x.id])) : x);
+  out = out.filter((x) => !del[x.slot || x.id]).map((x) => ed[x.id] ? noWho(withEd(x, ed[x.id])) : x);
   out = [...out.filter((x) => !x.opt), ...(e.add || []).map((x) => ({ ...x, edited: 1 })), ...out.filter((x) => x.opt)]; // optional lunch stays last
-  if (e.ord) { const pos = {}, sid = out.filter((x) => x.str).map((x) => x.id); e.ord.flatMap((id) => id === 'Stretch#1' ? sid : [id]).forEach((id, i) => { pos[id] = i; }); out = out.map((x, i) => ({ x, i })).sort((a, b) => (pos[a.x.id] ?? 1000 + a.i) - (pos[b.x.id] ?? 1000 + b.i)).map((o) => o.x); }
+  if (e.ord) { const pos = {}, sid = out.filter((x) => x.str).map((x) => x.id); e.ord.flatMap((id) => id === 'Stretch#1' ? sid : [id]).forEach((id, i) => { pos[id] = i; }); const at = (o) => pos[o.x.slot || o.x.id] ?? 1000 + o.i; out = out.map((x, i) => ({ x, i })).sort((a, b) => at(a) - at(b)).map((o) => o.x); }
   return out;
 }
 // A stretch with changed seconds: 'hold / per side' still follows the way that is shown.
@@ -580,17 +940,18 @@ const Sync = (() => {
   function applyTicks(o, sent) {
     for (const k in sent) if (tk[k] && tk[k][1] === sent[k][1]) tk[k].length = 2; // arrived
     let ch = 0;
-    for (const k in o || {}) { const [v, s] = o[k], x = tk[k]; if (x && x[1] >= s) continue; tk[k] = [v, s]; if ((ticks[k] || 0) !== v) { if (v) ticks[k] = v; else delete ticks[k]; ch++; } }
+    for (const k in o || {}) { const [v, s] = o[k], x = tk[k]; if ((x && x[1] >= s) || tooOld(k)) continue; tk[k] = [v, s]; if ((ticks[k] || 0) !== v) { if (v) ticks[k] = v; else delete ticks[k]; ch++; } }
     save();
+    fillLogs();
     if (ch && !editing) render();
   }
   // Everything in one call: plan edits + ticks. The widget shows the plan the app shows, so the app also sends its days (only when they changed).
-  let old = false, again = false;
+  let old = false, again = false, asked = false;
   async function all() {
     const dirty = {}; for (const k in tk) if (tk[k][2]) dirty[k] = [tk[k][0], tk[k][1]];
-    const cards = widgetCards(), j = await call({ action: 'sync', key: auth.key, t: edT, edits, ticks: dirty, hash: cards.hash, build: window.__BUILD });
-    apply(j.plan); if (j.ticksOk) applyTicks(j.ticks, dirty);
-    if (j.needCards) { const c = widgetCards(); if (c.hash) await call({ action: 'cards', key: auth.key, t: edT, hash: c.hash, build: window.__BUILD, cards: c.cards }); }
+    const cards = widgetCards(), j = await call({ action: 'sync', key: auth.key, t: edT, edits, ticks: dirty, hash: cards.hash, build: window.__BUILD, ...(asked ? {} : { full: 1 }) }); // full = the whole history once per start (Progress)
+    apply(j.plan); const g = saveGym(j.gym); if (j.ticksOk) { asked = true; applyTicks(j.ticks, dirty); } if (g && !editing) render();
+    if (j.needCards) { const c = widgetCards(); if (c.hash && c.hash !== j.cardsHash) await call({ action: 'cards', key: auth.key, t: edT, hash: c.hash, build: window.__BUILD, from: c.from, cards: c.cards }); }
   }
   async function push() { if (busy) { again = true; return busy; } return pull(); }
   async function pull() {
@@ -645,7 +1006,7 @@ const Sync = (() => {
   const ready = Promise.resolve().then(() => { if (moved && !auth) setTimeout(() => { login(); $('lgerr').textContent = 'Sync moved off Home Assistant: no Tailscale needed now. Log in once.'; }, 500); });
   return { pull, later, login, submitLogin, logout, paint, ready, askLogin, get on() { return !!auth; }, get state() { return state; } };
 })();
-// ---- the days for the iPhone widget "Gym Steps" (Dec 23): exactly what the app shows, with all changes. One text per day, 12 weeks, both people.
+// ---- the days for the iPhone widget "Gym Steps" (Dec 23): exactly what the app shows, with all changes. One text per day, both people: 12 weeks, starting last week. from = number of the first day since Dec 21, 2026.
 // Step = [id, name, big number, second line, third line]. Section lines and the optional lunch stay out.
 function widgetCards() {
   const cards = { r: [], m: [] }, plain = (v) => String(v || '');
@@ -655,58 +1016,153 @@ function widgetCards() {
     if (x.lift && b.length > 1) return [x.id, x.nm, plain(b[1][0]), plain(b[0][0]), b[2] ? 'rest ' + b[2][0] : ''];
     return [x.id, x.nm, plain(b[0] && b[0][0]), x.str || !b[1] ? '' : plain(b[1][0]) + (b[1][1] === 'weight' ? ' weight' : ''), ''];
   };
-  for (const p of ['r', 'm']) for (let w = 1; w <= 12; w++) for (const d of DAYS) {
-    const r0 = (p === 'r' ? roman : mariia)(w, d);
-    cards[p].push(JSON.stringify({ w, d, h: titleOf(r0.h), s: applyEd(r0.steps, p + ':' + r0.k).filter((x) => !x.sec && !x.opt).map(step) }));
+  const w0 = Math.max(1, tw - 1);
+  for (const p of ['r', 'm']) for (let w = w0; w < w0 + 12; w++) for (const d of DAYS) {
+    const { r0, steps } = dayOf(p, w, d);
+    cards[p].push(JSON.stringify({ w, d, h: titleOf(r0.h), s: steps.filter((x) => !x.sec && !x.opt).map(step) }));
   }
   let h = 5381; for (const c of [...cards.r, ...cards.m]) for (let i = 0; i < c.length; i++) h = (h * 33 ^ c.charCodeAt(i)) >>> 0;
-  return { cards, hash: h.toString(36) };
+  return { cards, hash: h.toString(36), from: (w0 - 1) * 7 };
 }
+// ---- Progress (Dec 25): its own page behind the button at the top, nothing extra on the workout page
+let gym = { visits: [], weight: [] }; try { gym = JSON.parse(localStorage.getItem('gym-data') || 'null') || gym; } catch (e) {}
+const saveGym = (g) => { if (!g || !Array.isArray(g.visits)) return false; const s = JSON.stringify(g), ch = s !== JSON.stringify(gym); if (ch) { gym = g; try { localStorage.setItem('gym-data', s); } catch (e) {} } return ch; };
+const pad = (s) => s.split('-').map((x) => x.padStart(2, '0')).join('-');
+const visitOn = (date) => gym.visits.find((v) => v.d === pad(date));
+const dayTxt = (s) => new Date(dateMs(s)).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
+function spark(v) { // small line, last point filled
+  if (v.length < 2) return ''; const W = 96, H = 26, lo = Math.min(...v), hi = Math.max(...v), y = (n) => hi === lo ? H / 2 : H - 4 - (n - lo) / (hi - lo) * (H - 8), x = (i) => 3 + i * (W - 6) / (v.length - 1);
+  return '<svg class="spk" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><polyline points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '"/><circle cx="' + x(v.length - 1).toFixed(1) + '" cy="' + y(v[v.length - 1]).toFixed(1) + '" r="3"/></svg>';
+}
+function progressHTML(p) {
+  const by = {}, dates = {}; // exercise -> [[date, lb]]
+  for (const k in ticks) { const m = k[0] === p && ticks[k] > 0 && k.match(LOGK); if (!m || m[5] !== 'lb' || !LIB[m[6]]) continue; (by[m[6]] = by[m[6]] || []).push([m[4], ticks[k]]); dates[m[4]] = 1; }
+  let wt = 0, ca = 0; const grid = [];
+  const g0 = Math.max(1, tw - 8); // the last weeks and the next 3
+  for (let w = 1; w < g0 + 12; w++) { const row = DAYS.map((d) => { const k = week(w, d), on = !!wasDone(p, w, d), plan = /^(A|B|run|walk|fri)$/.test(k); if (on) /^[AB]$/.test(k) ? wt++ : ca++; return '<i class="' + (on ? 'on ' + (/^[AB]$/.test(k) ? 'l' : 'c') : plan ? 'p' : '') + '"></i>'; }).join(''); if (w >= g0) grid.push('<div' + (w === tw ? ' class="cur"' : '') + '><b>' + w + '</b>' + row + '</div>'); }
+  const vs = gym.visits.filter((v) => v.e > v.s), avg = vs.length ? Math.round(vs.reduce((n, v) => n + (v.e - v.s) / 60, 0) / vs.length) : 0;
+  let h = '<div class="hero"><div class="eyebrow">' + (p === 'r' ? 'Roman' : 'Mariia') + ' · Week ' + tw + '</div><h2>Progress</h2><button class="edbtn" data-pg="0">← Back to the workout</button></div><div class="tiles"><div><b>' + wt + '</b><small>weights days</small></div><div><b>' + ca + '</b><small>cardio days</small></div>' + (avg ? '<div><b>' + avg + '</b><small>min per visit</small></div>' : '') + '</div><div class="pgrid"><div><div class="sec">Weeks</div><div class="wk12"><div class="hd"><b></b>' + DAYS.map((d) => '<span>' + d[0] + '</span>').join('') + '</div>' + grid.join('') + '<p><i class="on l"></i> weights <i class="on c"></i> cardio <i class="p"></i> planned</p></div>';
+  if (p === 'r' && gym.weight.length) {
+    const g = gym.weight.map((x) => [x[0], x[1]]).sort((a, b) => a[0] < b[0] ? -1 : 1), end = dateMs(g[g.length - 1][0]), wk = (e) => { const l = g.filter((x) => dateMs(x[0]) <= e && dateMs(x[0]) > e - 7 * 864e5); return l.length ? l.reduce((n, x) => n + x[1], 0) / l.length : null; }, a = wk(end), b = wk(end - 7 * 864e5);
+    h += '<div class="sec">Body weight</div><div class="prow"><div><b>' + a.toFixed(1) + ' kg</b><small>7-day average' + (b ? ' · ' + (a - b > 0 ? '+' : '') + (a - b).toFixed(1) + ' kg in a week' : '') + '</small></div>' + spark(g.slice(-30).map((x) => x[1])) + '</div>';
+  }
+  if (vs.length) h += '<div class="sec">Gym visits</div>' + vs.slice(-6).reverse().map((v) => '<div class="prow"><div><b>' + Math.round((v.e - v.s) / 60) + ' min</b><small>' + dayTxt(v.d) + ' · ' + fmt(v.s * 1000) + ' – ' + fmt(v.e * 1000) + (p === 'r' && v.kcal ? ' · ' + v.kcal + ' kcal' : '') + (p === 'r' && v.hr && v.hr[2] ? ' · heart ' + (v.hr[1] ? v.hr[1] + ', max ' : 'max ') + v.hr[2] : '') + '</small></div></div>').join('');
+  h += '</div><div><div class="sec">Weights</div>';
+  const g = Object.entries(POOL).map(([m, o]) => [o.nm, o.L.map((e) => e[0]).filter((n) => by[n])]).filter((x) => x[1].length);
+  if (!g.length) h += '<div class="rest"><b>Nothing yet</b>Tick your exercises. The weights show up here by themselves.</div>';
+  for (const [nm, L] of g) h += '<div class="pm">' + nm + '</div>' + L.map((n) => { const l = by[n].sort((a, b) => ymd(a[0]) - ymd(b[0])).map((x) => x[1]), e = LIB[n], z = l[l.length - 1]; return '<div class="prow"><div><b>' + lbText(e, z) + '</b><small>' + esc(n) + (l.length > 1 ? ' · ' + (z > l[0] ? '+' + (z - l[0]) + ' lb' : z < l[0] ? (z - l[0]) + ' lb' : 'same') + ' in ' + l.length + ' times' : '') + '</small></div>' + spark(l) + '</div>'; }).join('');
+  return h + '</div></div>';
+}
+// ---- Food (Dec 25): its own page behind the fork, nothing on the workout page. Cook once, eat 2 days: 8 portions = lunch + dinner for both.
+// Their taste (Roman, Dec 25): no pork, mushrooms, olives, eggplant, zucchini; beans rarely, so none here. Mariia more beef, Roman more chicken. Breakfast 1-3 minutes.
+// Food item -> [kcal, protein per 100 g raw, grams of one piece, name of one piece]. Usual food-table values, so the numbers are "about".
+const FI = { 'chicken breast': [120, 22.5], 'boneless chicken thighs': [121, 19.7], 'lean ground beef': [176, 20], 'beef round steak': [140, 22], 'stewing beef': [150, 21], 'white fish, frozen': [82, 18], 'salmon or trout': [208, 20], 'light tuna': [116, 25.5, 120, 'can'],
+  eggs: [143, 12.6, 50], rice: [365, 7.1], pasta: [371, 13], potatoes: [77, 2], tortillas: [300, 8, 49], bread: [265, 9, 40, 'slice'], oats: [389, 16.9],
+  onions: [40, 1.1, 150], carrots: [41, .9], cabbage: [25, 1.3], 'bell peppers': [26, 1, 150], tomatoes: [18, .9], cucumber: [15, .7], 'frozen spinach': [29, 3.6], 'frozen broccoli': [34, 2.8], 'frozen peas and carrots': [55, 3.3], 'canned tomatoes': [24, 1.2, 800, 'big can'], 'tomato paste': [82, 4.3], lemon: [29, 1, 60], avocado: [160, 2, 150], banana: [89, 1.1, 118], 'frozen berries': [50, .8],
+  milk: [50, 3.4], 'plain yogurt': [73, 6], 'Greek yogurt': [73, 10], 'cottage cheese': [81, 10.4], 'sour cream': [160, 3], cheddar: [403, 23], butter: [717, .9], oil: [884, 0], 'soy sauce': [53, 8], honey: [304, .3], 'protein powder': [400, 80, 30, 'scoop'] };
+// [name, time, what for 8 portions (g or pieces), steps, second day]. NEVER reorder, only add at the end: saved picks point to the position.
+const DISH = {
+  c: ['Chicken', 'w', [
+    ['Crispy chicken + fried potatoes', '45 min', { 'chicken breast': 1400, potatoes: 1600, cabbage: 600, carrots: 300, oil: 60, 'plain yogurt': 200 }, ['Cut the chicken into thick strips. Salt, paprika, garlic, 1 spoon of oil.', 'Oven 425 °F (220 °C), about 18 min, to 74 °C inside.', 'Boil all the potatoes until just soft. Fry only what you eat now, crisp in a hot pan.', 'Salad: thin cabbage + carrot, salt, a little oil and vinegar. Sauce: yogurt + garlic.'], 'Slice the chicken cold over the salad, fry the other half of the potatoes.'],
+    ['Chicken rice in one pot', '45 min', { 'chicken breast': 1300, rice: 560, carrots: 500, onions: 2, oil: 45 }, ['Brown the onion, carrot sticks and chicken cubes in oil. Salt, pepper, paprika, cumin.', 'Put the washed rice on top, hot water 2 cm over it. Do not stir.', 'Low heat, lid on, 20 min. Then 10 min off the heat. Garlic at the end.'], 'Add a cut cucumber or tomato, warm it up with a spoon of water.'],
+    ['Creamy garlic chicken pasta', '30 min', { 'chicken breast': 1300, pasta: 560, milk: 500, 'sour cream': 200, 'frozen spinach': 400, onions: 1, oil: 15 }, ['Fry the chicken cubes, put them aside.', 'Same pan: onion, garlic, spinach, then milk and sour cream. 5 min, low heat.', 'Chicken and cooked pasta in. Loosen it with a little pasta water.'], 'Warm it up with a splash of milk.'],
+    ['Chicken stir-fry + rice', '30 min', { 'chicken breast': 1300, 'frozen broccoli': 700, 'bell peppers': 2, carrots: 300, rice: 560, 'soy sauce': 80, honey: 30, oil: 45 }, ['Cook the rice.', 'Hottest pan: chicken strips in 2 rounds, then take them out.', 'Vegetables 5 min. Soy sauce, honey, garlic, chicken back in, 2 min.'], 'Fry the rice too, with an egg.'],
+    ['Chicken wraps with avocado', '25 min', { 'chicken breast': 1200, tortillas: 12, avocado: 3, cheddar: 200, tomatoes: 400, cabbage: 300, 'plain yogurt': 200 }, ['Fry the chicken strips with paprika, garlic and chili.', 'Fill: chicken, cabbage, tomato, avocado, a little cheddar, yogurt with garlic.', 'Roll, then 1 min in a dry pan. Fill only what you eat now.'], 'Cut the avocado fresh. The rest is ready in the fridge.'],
+    ['Chicken thighs and potatoes on one tray', '55 min, 10 of work', { 'boneless chicken thighs': 1400, potatoes: 1400, carrots: 500, onions: 2, oil: 30 }, ['Everything in pieces on 2 trays. Oil, salt, paprika, garlic.', 'Oven 425 °F (220 °C), about 40 min, turn once. Thighs to 74 °C inside.'], 'Make it crisp again in a pan or air fryer.'],
+    ['Chicken soup with noodles and egg', '45 min', { 'chicken breast': 1100, potatoes: 700, carrots: 300, onions: 1, pasta: 200, eggs: 8 }, ['Cook the chicken in 3 litres of salted water, 20 min. Take it out, pull it apart.', 'Potatoes, carrot and onion in, 15 min. Noodles for the last 7.', 'Chicken back in. Dill or parsley, one boiled egg per plate.'], 'Tastes better on day 2.']]],
+  b: ['Beef', 'm', [
+    ['Beef patties + mashed potatoes', '45 min', { 'lean ground beef': 1300, eggs: 2, onions: 1, bread: 3, potatoes: 1600, milk: 250, butter: 30, cabbage: 600 }, ['Beef, egg, grated onion, bread soaked in milk, salt, pepper. Shape 16 patties.', 'Fry 4 min per side in a little oil, to 71 °C inside.', 'Mash the potatoes with milk and butter. Cabbage salad next to it.'], 'Patty on bread with cucumber, or with fresh fried potatoes.'],
+    ['Bolognese', '40 min', { 'lean ground beef': 1200, 'canned tomatoes': 1, onions: 2, carrots: 300, pasta: 600, oil: 15 }, ['Fry the beef until really brown. Onion, carrot and garlic in.', 'Tomatoes, salt, oregano. 20 min on low heat.', 'Cook only the pasta you eat now.'], 'Same sauce over potatoes, a little cheese on top.'],
+    ['Beef stew with potatoes', '2 h, 15 of work', { 'stewing beef': 1300, potatoes: 1400, carrots: 500, onions: 2, 'tomato paste': 100, oil: 30 }, ['Brown the beef in 2 rounds. Onion and tomato paste in, 2 min.', 'Water to cover, bay leaf, salt. 1 h 15 min on low heat, lid on.', 'Carrots and potatoes in, 30 min more.'], 'Even better the next day.'],
+    ['Lazy cabbage rolls', '45 min', { 'lean ground beef': 1200, rice: 400, cabbage: 1000, onions: 1, 'canned tomatoes': 1, 'sour cream': 150 }, ['Brown the beef with onion. Cut the cabbage small, in, 10 min.', 'Washed rice, tomatoes, 600 ml water, salt, pepper. Lid on, low heat, 25 min.', 'A spoon of sour cream on top.'], 'Warm it up in the pan until the edges are crisp.'],
+    ['Beef strips with peppers + rice', '30 min', { 'beef round steak': 1300, 'bell peppers': 4, onions: 2, rice: 560, 'soy sauce': 80, oil: 45 }, ['Freeze the beef 20 min, then slice it very thin across the grain. The cheap cut gets tender that way.', 'Very hot pan, small rounds, 1-2 min each. Take it out.', 'Onion and peppers 4 min, soy sauce, garlic, beef back in. Rice next to it.'], 'In a tortilla, or over fried potatoes.'],
+    ['Burger bowl with potato wedges', '45 min', { 'lean ground beef': 1200, potatoes: 1400, tomatoes: 400, cabbage: 500, cheddar: 120, 'plain yogurt': 200, oil: 30 }, ['Potato wedges with oil, salt, paprika. Oven 425 °F (220 °C), 35 min.', 'Fry the beef brown with onion powder, salt and pepper.', 'Bowl: cabbage or lettuce, tomato, pickles, beef, cheddar, wedges. Sauce: yogurt, mustard, a little ketchup.'], 'The same in a tortilla.']]],
+  o: ['Eggs, fish, mix', 'r', [
+    ['Egg fried rice with chicken', '30 min', { eggs: 10, rice: 560, 'chicken breast': 800, 'frozen peas and carrots': 700, 'soy sauce': 80, oil: 45 }, ['Cook the rice and let it cool. Yesterday\'s rice is the best.', 'Fry small chicken cubes, take them out. Scramble the eggs, take them out.', 'Rice in a very hot pan, vegetables, soy sauce, everything back in.'], 'Fry it again, add a fresh egg on top.'],
+    ['Oven fish + potatoes', '40 min', { 'white fish, frozen': 1500, potatoes: 1500, cabbage: 500, carrots: 200, lemon: 1, oil: 60, 'plain yogurt': 200 }, ['Potato slices with oil and salt, oven 425 °F (220 °C), 20 min.', 'Dry fish on top, oil, paprika, lemon. 15 min more, to 70 °C inside.', 'Cabbage salad. Sauce: yogurt, dill, garlic.'], 'Fish in a tortilla with cabbage and sauce.'],
+    ['Potato omelette', '40 min', { eggs: 18, potatoes: 1200, onions: 2, oil: 45, 'cottage cheese': 600, tomatoes: 400, cucumber: 300 }, ['Fry thin potato slices and onion on low heat until soft, 15 min.', 'Mix with the beaten eggs and salt. Back in the pan, lid on, 10 min, then turn it with a plate.', 'With cottage cheese, tomato and cucumber.'], 'Cold in bread, or warm.'],
+    ['Tuna pasta bake', '40 min', { 'light tuna': 6, pasta: 500, 'canned tomatoes': 1, cheddar: 200, onions: 1, 'frozen spinach': 300 }, ['Cook the pasta 2 min short.', 'Fry the onion, add tomatoes, spinach, tuna, oregano.', 'Mix, cheddar on top, oven 400 °F (200 °C), 15 min.'], 'Oven or pan, then the edges get crisp.'],
+    ['Salmon bowl with avocado', '25 min, costs more', { 'salmon or trout': 1100, rice: 560, avocado: 3, cucumber: 400, carrots: 200, 'soy sauce': 80 }, ['Cook the rice. Salt the fish, pan or oven, to 70 °C inside.', 'Bowl: rice, fish, cucumber, carrot, avocado, soy sauce, lemon.'], 'Cold fish is good too. Cut the avocado fresh.']]]
+};
+const BREAK = [
+  ['Yogurt bowl', '1 min', { 'Greek yogurt': 200, oats: 40, banana: 1 }, 'Yogurt, dry oats, sliced banana. Done.'],
+  ['Eggs from the microwave on toast', '3 min', { eggs: 3, bread: 1 }, 'Beat the eggs in a big mug with a pinch of salt. 1 min, stir, then 20-30 sec more until set. Toast at the same time.'],
+  ['Protein shake with banana', '2 min', { 'protein powder': 1, milk: 300, banana: 1 }, 'Shake or blend. You can drink it on the way.'],
+  ['Cottage cheese + avocado toast', '2 min', { 'cottage cheese': 200, bread: 1, avocado: .5 }, 'Toast, avocado, cottage cheese, salt and pepper.'],
+  ['Oats from the fridge', '0 min, made the evening before', { oats: 50, milk: 200, 'Greek yogurt': 100, 'frozen berries': 80 }, 'In the evening: mix all in a jar, into the fridge. In the morning: open and eat. Make 2 days at once.'],
+  ['Boiled eggs + avocado toast', '2 min, eggs from the fridge', { eggs: 2, bread: 1, avocado: .5 }, 'Boil 8 eggs at once (10 min) while something else cooks: both of you, 2 days.']
+];
+const grams = (n, q) => FI[n][2] ? q * FI[n][2] : q;
+const energy = (b) => Object.entries(b).reduce((s, [n, q]) => [s[0] + grams(n, q) * FI[n][0] / 100, s[1] + grams(n, q) * FI[n][1] / 100], [0, 0]);
+const PART = { r: 1.15, m: .85 }; // the same pot: Roman a bigger plate, Mariia a smaller one
+const amount = (n, q) => FI[n][2] ? (q === .5 ? 'half an' : Math.ceil(q)) + (FI[n][3] ? ' ' + FI[n][3] + (q > 1 ? 's' : '') + ' of' : '') + ' ' + (FI[n][3] ? n.replace('canned ', '') : q <= 1 ? n.replace(/s$/, '') : n.replace(/([^s])$/, '$1s')) : n === 'oil' ? 'oil, ' + Math.round(q / 15) + ' spoon' + (q > 15 ? 's' : '') : /milk|soy/.test(n) ? q + ' ml ' + n : (q >= 1000 ? q / 1000 + ' kg ' : q + ' g ') + n;
+const foodPick = (k) => k === 'break' ? pick('r', tw, td, 'food break', BREAK.length, Math.round((today - START) / 864e5) % BREAK.length) : pick('r', tw, 'Mon', 'food ' + k, DISH[k][2].length, (tw - 1) % DISH[k][2].length);
+function foodHTML() {
+  const arrow = (k, sw) => '<div class="sws"><button class="swp" data-fd="' + k + '" aria-label="Show another one, ' + (sw.pos + 1) + ' of ' + sw.n + '"><b>↻</b>' + (sw.pos + 1) + ' of ' + sw.n + '</button></div>';
+  const num = (a, n) => '<div>' + Math.round(a[0] / 10) * 10 + ' kcal<small>' + n + ' · ' + Math.round(a[1]) + ' g protein</small></div>';
+  const card = (k, col, tag, sw, v, nums, more) => '<div class="step food ph-' + col + '"><div><div class="tag"><span>' + tag + '</span><em>' + v[1] + '</em></div><div class="nm">' + v[0] + '</div>' + arrow(k, sw) + '</div><div class="big n' + nums.length + '">' + nums.join('') + '</div><details data-fo="' + k + '"' + (foodOpen[k] ? ' open' : '') + '><summary>Recipe</summary><div>' + more + '</div></details></div>';
+  const chosen = ['c', 'b', 'o'].map((k) => { const sw = foodPick(k); return [k, sw, DISH[k][2][sw.i]]; });
+  const all = {}; for (const [, , v] of chosen) for (const n in v[2]) all[n] = (all[n] || 0) + v[2][n];
+  const sb = foodPick('break'), b = BREAK[sb.i];
+  foodBuy = Object.keys(FI).filter((n) => all[n] && n !== 'oil').map((n) => amount(n, all[n]));
+  const list = (o) => '<ul>' + o.map((x) => '<li>' + x + '</li>').join('') + '</ul>', fold = (k, t, h) => '<details data-fo="' + k + '"' + (foodOpen[k] ? ' open' : '') + '><summary>' + t + '</summary><div>' + h + '</div></details>';
+  return '<div class="hero"><div class="eyebrow">Roman + Mariia · this week</div><h2>Food</h2><p>Cook once, eat 2 days: lunch and dinner for both. Any order, whatever you feel like.</p><button class="edbtn" data-pg="0">← Back to the workout</button></div><div class="pgrid"><div><div class="sec">3 dishes this week</div>' +
+    chosen.map(([k, sw, v]) => { const e = energy(v[2]).map((x) => x / 8); return card(k, DISH[k][1], DISH[k][0], sw, v, [num(e.map((x) => x * PART.r), 'Roman'), num(e.map((x) => x * PART.m), 'Mariia')], '<b>For 8 portions</b>' + list(Object.keys(v[2]).map((n) => amount(n, v[2][n]))) + '<ol>' + v[3].map((x) => '<li>' + x + '</li>').join('') + '</ol><p><b>Day 2:</b> ' + v[4] + '</p>'); }).join('') +
+    '</div><div><div class="sec">Breakfast today</div>' + card('break', 'w', 'Fast', sb, b, [num(energy(b[2]), 'one portion')], list(Object.keys(b[2]).map((n) => amount(n, b[2][n]))) + '<p>' + b[3] + '</p>') +
+    '<div class="sec">Shopping + tips</div>' + fold('buy', 'Shopping list', '<p>For the 3 dishes above.</p>' + list(foodBuy) + '<p>Also at home: oil, garlic, salt, pepper, paprika, vinegar, dry herbs.</p><button class="edbtn" data-buy="1">Send the list</button>') +
+    fold('much', 'How much to eat', list(['<b>Plate:</b> half vegetables, a quarter meat, a quarter rice or potatoes.', '<b>Roman:</b> about 150 g protein a day. The two meals, breakfast and one shake get you there. Still hungry? You train, so add fruit, yogurt or a bigger plate.', '<b>Mariia:</b> the smaller plate, plus a fruit or a yogurt in between. Don\'t go lower than that. Still hungry? More vegetables and meat first.', '<b>Oil is the hidden part:</b> one spoon is about 120 kcal. Pour it with a spoon, not from the bottle.', '<b>Shake:</b> after the gym, or when a meal has little protein. Not on top of a full day.', '<b>Scale:</b> look at the 7-day average. No change for 3 weeks? A little less oil, rice or potatoes.']) + '<p>All numbers are estimates from raw weights. Protein: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018</a>.</p>') +
+    fold('cheap', 'Cheap, but good', list(['Buy the family packs of chicken and ground beef. Freeze them flat in bags, one bag for one dish.', 'Cabbage, carrots, onions, potatoes and frozen vegetables cost little and keep long.', 'Beef round and stewing beef instead of steak.', 'Worth the extra: avocado, good cheddar, fresh garlic, sour cream.', 'Buy avocados hard, 3-4 at once. Ripe ones go into the fridge.'])) +
+    fold('keep', 'How long it keeps', list(['Into the fridge soon after cooking, in flat boxes.', 'Mariia: 2 days. Roman: up to 4 days (<a href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html">Health Canada</a>). Freeze the rest.', 'Warm it up until it steams.'])) + '</div></div>';
+}
+let foodOpen = {}, foodBuy = [];
 let cur = { dk: '', steps: [] };
-const ph = (x) => { const n = x.id && !String(x.id).startsWith('new') ? x.id : x.nm; return /warm-up/i.test(n) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(n) ? 'r' : 'm'; }; // by the plan's own name, so a renamed step keeps its color
+const ph = (x) => { if (x.pz) return x.pz; const n = x.id && !String(x.id).startsWith('new') ? x.id : x.nm; return /warm-up/i.test(n) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(n) ? 'r' : 'm'; }; // by the plan's own name, so a renamed step keeps its color
 const PHN = { w: 'Warm-up', m: 'Workout', r: 'Recovery' };
-const yt = (n) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(n + ' machine how to beginner');
+const yt = (x) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(x.nm + (/^[ma]$/.test((LIB[x.nm] || { kind: 'm' }).kind) && !/machine/i.test(x.nm) ? ' machine' : '') + ' how to beginner');
 const fmt = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 function stepHTML(x, i, key, nowI) {
   const bar = editing ? '<div class="edbar"><button data-a="up" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>↑</button><button data-a="dn" aria-label="Move down"' + (i === cur.steps.length - 1 ? ' disabled' : '') + '>↓</button>' + '<button data-a="ed" aria-label="Edit">✎' + (x.sec ? '' : ' Edit') + '</button>' + '<button data-a="del" aria-label="Delete">✕</button></div>' : '';
   if (x.sec) return editing ? '<div class="secrow" data-i="' + i + '"><div class="sec">' + esc(x.sec) + '</div>' + bar + '</div>' : '<div class="sec">' + esc(x.sec) + '</div>';
   const done = !editing && ticks[key + x.id] ? ' done' : '';
   const now = !editing && i === nowI ? ' now' : '';
-  const head = '<div class="step ph-' + ph(x) + done + now + (editing ? ' ed' : '') + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div>' + '<div class="tag">' + (now ? '<b>Next up</b>' : '') + '<span>' + PHN[ph(x)] + (x.t ? ' · Treadmill' : '') + '</span>' + (x.edited ? '<i>· changed</i>' : '') + (!editing && ticks[key + x.id] > 1 ? '<em>✓ ' + fmt(ticks[key + x.id]) + '</em>' : '') + '</div>' + '<div class="nm">' + esc(x.nm) + '</div>' + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + (x.lift ? '<a class="yt" href="' + yt(x.nm) + '" target="_blank" rel="noopener">▶&#xFE0E; Watch how on YouTube</a>' : '') + (x.str && !editing && STR[x.str.slice(2)][x.way][0] === x.how ? '<button class="way" data-way="' + i + '">↻ Another way · ' + (x.way + 1) + ' of ' + x.ways + '</button>' : '') + '</div>';
+  const head = '<div class="step ph-' + ph(x) + done + now + (editing ? ' ed' : '') + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!done + '"><div class="box">' + (done ? '✓' : '') + '</div><div>' + '<div class="tag">' + (now ? '<b>Next up</b>' : '') + '<span>' + PHN[ph(x)] + (x.t ? ' · Treadmill' : '') + '</span>' + (!editing && ticks[key + x.id] > 1 ? '<em>✓ ' + fmt(ticks[key + x.id]) + '</em>' : '') + '</div>' + '<div class="nm">' + esc(x.nm) + '</div>' + ((x.sw && !done && !editing) || x.lift ? '<div class="sws">' + (x.sw && !done && !editing ? '<button class="swp" data-sw="' + i + '" aria-label="Taken? Show another one, ' + (x.sw.pos + 1) + ' of ' + x.sw.n + '"><b>↻</b>' + (x.sw.pos + 1) + ' of ' + x.sw.n + '</button>' : '') + (x.lift ? '<a class="yt" href="' + yt(x) + '" target="_blank" rel="noopener">▶&#xFE0E; Video</a>' : '') + '</div>' : '') + (x.how ? '<div class="how">' + esc(x.how) + '</div>' : '') + '</div>';
   if (x.t) return head + '<div class="big"><div>' + x.min + '<small>min</small></div><div class="k">' + mph(x.k) + '<small>mph<br>' + x.k.toFixed(1) + ' km/h</small></div><div>' + x.inc + '%<small>incline</small></div></div>' + bar + '</div>';
-  return head + '<div class="big n' + x.big.length + '">' + x.big.map((b) => '<div>' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</div>').join('') + '</div>' + bar + '</div>';
+  return head + '<div class="big n' + x.big.length + '">' + x.big.map((b, n) => { const t = n === 1 && x.lb && !editing ? 'button' : 'div'; return '<' + t + (t === 'button' ? ' type="button" class="wt" data-wt="' + i + '" aria-label="Change the weight, ' + esc(b[0]) + '"' : '') + '>' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</' + t + '>'; }).join('') + '</div>' + bar + '</div>';
 }
 const dateOf = (w, i) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + i).getDate();
 function render() {
-  $('when').innerHTML = '<b>' + today.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }) + '</b>' + 'Week ' + tw + ' of 12';
+  $('when').innerHTML = '<b>' + today.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }) + '</b>' + 'Week ' + tw;
   document.querySelectorAll('#who button').forEach((b) => b.classList.toggle('on', b.dataset.p === st.p));
-  $('weeks').innerHTML = Array.from({ length: 12 }, (_, i) => '<button data-w="' + (i + 1) + '" class="' + (st.w === i + 1 ? 'on ' : '') + (tw === i + 1 ? 'today' : '') + '">' + (i + 1) + '<small>wk</small></button>').join('');
   $('days').innerHTML = DAYS.map((d, i) => '<button data-d="' + d + '" class="' + (st.d === d ? 'on ' : '') + (td === d && tw === st.w ? 'today' : '') + '">' + dateOf(st.w, i) + '<small>' + d + '</small></button>').join('');
+  $('pgb').classList.toggle('on', st.pg === 1); $('fdb').classList.toggle('on', st.pg === 2);
+  if (st.pg) { $('out').innerHTML = st.pg === 2 ? foodHTML() : progressHTML(st.p); $('out').dataset.key = ''; return; }
   const isToday = st.w === tw && st.d === td;
-  const r0 = (st.p === 'r' ? roman : mariia)(st.w, st.d);
-  const dk = st.p + ':' + r0.k;
-  const r = { ...r0, steps: applyEd(r0.steps, dk).map(strLab) }; cur = { dk, h0: r0.h, steps: r.steps, base: withIds(r0.steps), baseDay: applyAll(r0.steps) };
-  const key = st.p + st.w + st.d + dkey + ':';
+  const { r0, dk, date, key, steps } = dayOf(st.p, st.w, st.d), now = date === dkey, pin = pinned(st.p, st.w, st.d);
+  const r = { ...r0, steps }; cur = { dk, date, h0: r0.h, steps: r.steps, base: withIds(r0.steps), baseDay: applyAll(r0.steps) };
   const all = r.steps.map((x, i) => x.sec ? -1 : i).filter((i) => i >= 0);
   const real = all.filter((i) => !r.steps[i].opt); // optional lunch doesn't count in the progress bar
   const tk = (i) => ticks[key + r.steps[i].id];
   const doneN = real.filter((i) => tk(i)).length;
   const nowI = real.find((i) => !tk(i));
-    let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + st.d + ' · Week ' + st.w + (isToday ? ' · Today' : '') + '</div><h2>' + esc(titleOf(r.h)) + '</h2><p>' + esc(r.s) + '</p>' +
-    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button>' + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
+    let h = '<div class="hero"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + planDate(st.w, st.d).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') + ' · Week ' + st.w + (pin || (isToday && now) ? ' · Today' : now ? '' : ' · Done ' + dayTxt(date)) + '</div><h2>' + esc(titleOf(r.h)) + '</h2><p>' + esc(r.s) + '</p>' +
+    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + '<button class="edbtn' + (editing ? ' on' : '') + '" id="edbtn">' + (editing ? '✓ Done editing' : '✎ Edit this day') + '</button>' + (!editing && real.length && !pin && !(isToday && now) && !(now && doneN) ? '<button class="edbtn go" id="gobtn">▶&#xFE0E; ' + (now ? 'Do it today' : 'Do it again today') + '</button>' : '') + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
+  const ms = isToday && !editing ? missed(st.p) : null;
+  if (ms) h += '<div class="note"><span>↺</span><span><b>' + esc(titleOf((st.p === 'r' ? roman : mariia)(...ms).h)) + '</b> from ' + ms[1] + ' is not done.<br><button class="edbtn go" data-go="' + ms.join() + '">▶&#xFE0E; Do it today</button></span></div>';
   if (editing) h += '<div class="edtools"><p>Changes count for every ' + (titleOf(KN[r0.k] || '') || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks. A new name shows everywhere, for both of you.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo names + every-day</button>' : '') + '</div>';
-  if (st.p === 'r' && (r0.k === 'run' || r0.k === 'fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. ' + (r0.k === 'fri' && st.w >= 9 && st.w <= 11 ? 'Heart rate over 170: walk until it is under 150.' : 'Heart rate over 155: slow down 0.3 mph or walk 1 min.') + '</span></div>';
+  if (st.p === 'r' && (r0.k === 'run' || r0.k === 'fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. ' + (r0.k === 'fri' && fast(st.w) ? 'Heart rate over 170: walk until it is under 150.' : 'Heart rate over 155: slow down 0.3 mph or walk 1 min.') + '</span></div>';
   const firstLift = editing ? -1 : r.steps.findIndex((x) => x.lift); // the 'take turns' tip sits right above the first machine
   h += r.steps.map((x, i) => (i === firstLift ? '<div class="note"><span>⇄</span><span>' + TURNS + '</span></div>' : '') + stepHTML(x, i, key, nowI)).join('');
   if (!real.length && !editing) h += '<div class="rest"><b>Recover</b>Nothing planned today.</div>';
   const logged = editing ? [] : all.filter((i) => tk(i) > 1).map((i) => ({ i, t: tk(i) })).sort((a, b) => a.t - b.t);
   if (logged.length) {
-    const t0 = logged[0].t, t1 = logged[logged.length - 1].t;
-    h += '<div class="sec">Today\'s log</div><div class="log">' + logged.map((o) => '<div><b>' + fmt(o.t) + '</b><span>' + esc(r.steps[o.i].nm) + '</span></div>').join('') +
-      (logged.length > 1 ? '<p>' + fmt(t0) + ' – ' + fmt(t1) + ' · ' + Math.round((t1 - t0) / 6e4) + ' min between first and last tick</p>' : '') + '</div>';
+    // The time: from the gym visit Home Assistant saw, else from the ticks. A tick long after the others (forgotten, pressed at home) doesn't count.
+    let end = 0; while (end + 1 < logged.length && logged[end + 1].t - logged[end].t < 40 * 6e4) end++;
+    const v = visitOn(date), t0 = v ? v.s * 1000 : logged[0].t, t1 = v ? v.e * 1000 : logged[end].t;
+    h += '<div class="sec">Log · ' + dayTxt(date) + '</div><div class="log">' + logged.map((o) => '<div><b>' + fmt(o.t) + '</b><span>' + esc(r.steps[o.i].nm) + (r.steps[o.i].lb ? ' · ' + esc(r.steps[o.i].big[1][0]) : '') + '</span></div>').join('') +
+      (t1 > t0 ? '<p>' + (v ? 'At the gym ' : '') + fmt(t0) + ' – ' + fmt(t1) + ' · ' + Math.round((t1 - t0) / 6e4) + ' min' + (v && st.p === 'r' && v.kcal ? ' · ' + v.kcal + ' kcal' : '') + '</p>' : '') + '</div>';
   }
   $('out').innerHTML = h; $('out').dataset.key = key;
-  $('foot').textContent = 'Plan updated Dec 22, 2026 (together: weights Mon + Thu; this week Tue + Thu) · app build ' + window.__BUILD;
+  $('foot').textContent = 'Plan updated Dec 25, 2026 (no last week, food page) · app build ' + window.__BUILD;
 }
 
 $('help').innerHTML = `
@@ -714,28 +1170,34 @@ $('help').innerHTML = `
 <li><b>Weights A:</b> front thigh, chest.</li>
 <li><b>Weights B:</b> inner thigh, butt.</li>
 <li><b>Cardio:</b> calves, front of the hip.</li>
-<li><b>Bored?</b> Tap "Another way" on the card.</li></ul></div></details>
+<li>Every week shows another way to do them.</li></ul></div></details>
 <details><summary>Heart rate · Roman</summary><div><div class="hr">
-<span>Warm-up walk</span><b>105-120</b><span>Easy run</span><b>120-155</b><span>Fast minutes (weeks 9-11)</span><b>150-170</b><span>Cool-down</span><b>below 120</b><span>Wednesday walk</span><b>105-130</b></div>
+<span>Warm-up walk</span><b>105-120</b><span>Easy run</span><b>120-155</b><span>Fast minutes (some Fridays from week 9)</span><b>150-170</b><span>Cool-down</span><b>below 120</b><span>Wednesday walk</span><b>105-130</b></div>
 <p>Over 170: slow down or walk 1 min until under 150. Chest pain, fainting, or a racing heart that won't slow with rest: call 911. Dizziness or skipping heartbeat: see a doctor (Health Links nurse line 204-788-8200).</p></div></details>
-<details><summary>Picking weights</summary><div><ul>
-<li><b>Start weights are approximate</b> ("~"): machines differ by brand. First set feels very easy? 1-2 plates heavier. Can't finish the reps? 1-2 lighter. Write down what worked.</li>
-<li><b>Going up:</b> when every set hits the top reps, one plate heavier next time.</li>
-<li><b>Sets:</b> 2 in weeks 1-3 and 8, 3 in the other weeks.</li>
-<li><b>Machine taken?</b> Do the next one and come back.</li></ul></div></details>
+<details><summary>Exercises + weights</summary><div><ul>
+<li><b>Every week other exercises,</b> for the same muscles. They come back every 3-4 weeks, so you can still see that you get stronger.</li>
+<li><b>Machine taken? Tap the round arrow ↻.</b> Same muscle, its own weight, only for you and only that day. First come exercises with dumbbells or on a mat, so you don't wait.</li>
+<li><b>Weights work by themselves.</b> Your tick saves the weight on the card. After a few good sessions it goes up one step (5 lb), later more slowly.</li>
+<li><b>Too heavy or too easy?</b> Tap the weight and change it. The next weights follow it, also for the other exercises of that muscle. Lowered it? No raise for 2 sessions.</li>
+<li><b>"~" = a careful guess</b> for an exercise you have not done yet. Your machine has no such plate? Take the lighter one.</li>
+<li><b>Sets:</b> 2 of everything. From week 4 the big moves get 3 (not in an easy week).</li></ul></div></details>
 <details><summary>How the week works · both</summary><div><ul>
 <li><b>Mon + Thu: weights together.</b> Same exercises, same order, your own weights. Two full rest days from weights between Mon and Thu, three before Mon.</li>
 <li><b>Tue: cardio together.</b> Roman runs, Mariia walks on an incline next to him. Then the same core.</li>
 <li><b>Wed: optional easy walk.</b> Tired? Skip this one first.</li>
-<li><b>Fri: rest until week 4,</b> then cardio together.</li>
-<li><b>This week only (Dec 21-25):</b> weights on Tue + Thu.</li>
-<li><b>Missed a weights day?</b> Do it the next day, but keep at least 1 day between two weights days.</li></ul></div></details>
+<li><b>Fri: rest until week 5,</b> then cardio together.</li>
+${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>' : ''}
+<li><b>The plan never ends.</b> Weeks 1-12 build up. After that: 1 easy week, 5 normal weeks, and again. Exercises and weights go on by themselves.</li>
+<li><b>Swipe the dates</b> for another week. Tap the Gym logo to come back to today.</li>
+<li><b>Missed a weights day?</b> Open it and tap "Do it today". Keep at least 1 day between two weights days.</li></ul></div></details>
 <details><summary>Mariia · lunch, if you feel like it</summary><div><ul>
 <li>The evenings are the whole plan. Lunch is only a bonus, on Tue, Wed or Fri.</li>
 <li><b>Mon + Thu: no lunch gym,</b> so you are fresh for weights.</li>
 <li>Keep it easy: walk and mat. No weights, no jumps.</li>
 <li>Still sore from the last weights day? Skip lunch.</li></ul></div></details>
 <details><summary>Why it's built this way</summary><div><ul>
+<li>Planned change of exercises, not random: some variety helps muscle and strength, too much random change can slow it (<a href="https://pubmed.ncbi.nlm.nih.gov/35438660/">Kassiano 2022</a>).</li>
+<li>Easy weeks: lighter weeks are usually planned every 4 to 8 weeks (<a href="https://shura.shu.ac.uk/35313/3/Bell-APracticalApproach(AM).pdf">Bell, practical guide</a>).</li>
 <li>Whole body twice a week: training each muscle twice a week grows it more than once (<a href="https://pubmed.ncbi.nlm.nih.gov/27102172/">Schoenfeld 2016</a>); ACSM says all major muscles at least 2 days a week (<a href="https://acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf">ACSM 2026</a>).</li>
 <li>Runs on their own days: fresh legs for both. If you ever do both in one visit, weights first (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5752732/">Eddens 2017</a>).</li>
 <li>Warm-up: walking is the best warm-up; short stretches under 60 sec per muscle barely affect strength, longer ones cut it by 4-7% (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680">Chaabene 2019</a>), so the stretches stay at the end.</li>
@@ -753,33 +1215,65 @@ function toast(msg, undo) {
 
 // ---- events
 $('who').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.p = b.dataset.p; save(); render(); } });
-$('weeks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.w = +b.dataset.w; render(); } });
-$('days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.d = b.dataset.d; render(); } });
+for (const [b, n] of [['pgb', 1], ['fdb', 2]]) $(b).addEventListener('click', () => { st.pg = st.pg === n ? 0 : n; editing = false; render(); window.scrollTo(0, 0); });
+$('home').addEventListener('click', goHome);
+// Swipe the dates = another week, as often as you like. Mac: drag, two fingers on the trackpad, or the arrow keys.
+function goWeek(n) {
+  const w = st.w + n, el = $('days'); if (w < 1 || w > 520) return;
+  st.w = w; st.pg = 0; editing = false; render();
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (const b of el.children) b.animate([{ transform: 'translateX(' + n * 70 + 'px)', opacity: .1 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'ease-out' });
+}
+let swiped = 0;
+(function () {
+  const el = $('days'); let x0 = null, y0 = 0, dx = 0, id = null, wx = 0, wt = 0;
+  const end = (ok) => { if (x0 == null) return; const n = ok && Math.abs(dx) > 36 ? (dx < 0 ? 1 : -1) : 0; if (Math.abs(dx) > 8) swiped = Date.now(); x0 = null; dx = 0; el.style.setProperty('--dx', '0px'); if (n) goWeek(n); };
+  el.addEventListener('pointerdown', (e) => { if (e.button || !e.isPrimary) return; x0 = e.clientX; y0 = e.clientY; dx = 0; id = e.pointerId; });
+  window.addEventListener('pointermove', (e) => { if (x0 == null || e.pointerId !== id) return; const x = e.clientX - x0; if (Math.abs(x) > 8 && (dx || Math.abs(x) > Math.abs(e.clientY - y0))) { dx = x; el.style.setProperty('--dx', (st.w === 1 && x > 0 ? x / 4 : x) + 'px'); } });
+  window.addEventListener('pointerup', (e) => { if (e.pointerId === id) end(true); });
+  window.addEventListener('pointercancel', (e) => { if (e.pointerId === id) end(false); });
+  el.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const t = Date.now(); if (t - wt < 450) return; wx += e.deltaX; if (Math.abs(wx) > 50) { goWeek(wx > 0 ? 1 : -1); wx = 0; wt = t; } }, { passive: false });
+  el.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!n) return; e.preventDefault(); goWeek(n); const b = el.querySelector('.on'); if (b) b.focus({ preventScroll: true }); });
+})();
+$('days').addEventListener('click', (e) => { if (Date.now() - swiped < 350) return; const b = e.target.closest('button'); if (b) { st.d = b.dataset.d; st.pg = 0; render(); } });
 let lastTap = { k: '', t: 0 };
 const tog = (e) => {
   const s = e.target.closest('.step'); if (!s || e.target.closest('a')) return;
-  if (editing) return;
-  const k = $('out').dataset.key + cur.steps[+s.dataset.i].id;
+  if (editing || st.pg) return;
+  const x = cur.steps[+s.dataset.i], k = $('out').dataset.key + x.id, lk = $('out').dataset.key + 'lb ' + x.id;
   const t = Date.now();
   if (lastTap.k === k && t - lastTap.t < 700) return; // double tap = ignore the second one
   lastTap = { k, t };
   const prev = ticks[k], nm = s.querySelector('.nm').textContent;
-  if (prev) delete ticks[k]; else ticks[k] = t;
+  const was = ticks[lk], v = cur.date === dkey ? t : 1; // a tick added to an older day has no time
+  if (prev) { delete ticks[k]; delete ticks[lk]; } else { ticks[k] = v; if (x.lb) ticks[lk] = x.lb; }
   save(); render();
   const short = nm.length > 22 ? nm.slice(0, 21) + '…' : nm;
-  toast(prev ? 'Unticked ' + short : '✓ ' + fmt(t) + ' · ' + short, () => { if (prev) ticks[k] = prev; else delete ticks[k]; save(); render(); });
+  toast(prev ? 'Unticked ' + short : '✓ ' + (v > 1 ? fmt(t) + ' · ' : '') + short, () => { if (prev) { ticks[k] = prev; if (was) ticks[lk] = was; } else { delete ticks[k]; delete ticks[lk]; } save(); render(); });
 };
 $('out').addEventListener('click', (e) => {
   if (e.target.closest('#hbtn')) { openName('Rename title', titleOf(cur.h0), { title: cur.h0 }); return; }
   if (e.target.closest('#edbtn')) { editing = !editing; if (editing) Sync.pull(); render(); return; }
-  const wy = e.target.closest('[data-way]');
-  if (wy) { const x = cur.steps[+wy.dataset.way]; strPick[x.str] = (x.way + 1) % x.ways; try { localStorage.setItem('gym-str', JSON.stringify(strPick)); } catch (e) {} render(); const nb = document.querySelector('#out [data-way="' + wy.dataset.way + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
+  if (e.target.closest('[data-pg]')) { st.pg = 0; render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('#gobtn')) { doToday(st.w, st.d); return; }
+  const go = e.target.closest('[data-go]'); if (go) { const [w, d] = go.dataset.go.split(','); doToday(+w, d); return; }
+  const fd = e.target.closest('[data-fd]');
+  if (fd) { const k = fd.dataset.fd, sw = foodPick(k); ticks[swKey('r', sw.w, sw.d, sw.slot)] = sw.next + 1; save(); render(); const nb = document.querySelector('#out [data-fd="' + k + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
+  if (e.target.closest('[data-buy]')) { sendList(); return; }
+  const wy = e.target.closest('[data-sw]');
+  if (wy) { const { slot, next, w, d } = cur.steps[+wy.dataset.sw].sw; ticks[swKey(st.p, w, d, slot)] = next + 1; save(); render(); const nb = document.querySelector('#out [data-sw="' + wy.dataset.sw + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
+  const wb = e.target.closest('[data-wt]'); if (wb) { openWt(+wb.dataset.wt); return; }
   const t = e.target.closest('[data-t]');
   if (t) { const a = t.dataset.t; if (a === 'resetall') { confirm2(t, 'Sure? Undo', () => { const old = edits['*']; delete edits['*']; saveEd(); render(); toast('Names and every-day changes undone', () => { edits['*'] = old; saveEd(); render(); }); }); return; } if (a === 'add') openEd(null, false); else if (a === 'addt') openEd(null, true); else if (a === 'reset') confirm2(t, 'Sure? Undo all', () => { const dk = cur.dk, old = edits[dk]; delete edits[dk]; saveEd(); render(); toast('Back to the plan', () => { edits[dk] = old; saveEd(); render(); }); }); return; }
   const b = e.target.closest('[data-a]');
   if (b) { const row = b.closest('[data-i]'); edAct(b, b.dataset.a, +row.dataset.i); return; }
   tog(e);
 });
+$('out').addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.fo; if (k) foodOpen[k] = e.target.open; }, true);
+async function sendList() {
+  const text = foodBuy.join('\n');
+  try { if (navigator.share) { await navigator.share({ title: 'Shopping list', text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('List copied'); } catch (e) { prompt('Copy the list:', text); }
+}
 // Delete needs two taps (first tap turns the button red), then Undo in the toast.
 function confirm2(btn, txt, fn) {
   if (btn.dataset.armed) { fn(); return; }
@@ -789,7 +1283,7 @@ function confirm2(btn, txt, fn) {
 const snap = () => JSON.stringify(edits[cur.dk] || null);
 const restore = (dk, j) => { const v = JSON.parse(j); if (v) edits[dk] = v; else delete edits[dk]; saveEd(); render(); };
 function edAct(btn, a, i) {
-  const dk = cur.dk, ids = cur.steps.map((x) => x.id), x = cur.steps[i];
+  const dk = cur.dk, ids = cur.steps.map((x) => x.slot || x.id), x = cur.steps[i];
   if (a === 'up' || a === 'dn') {
     const j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= ids.length) return;
     [ids[i], ids[j]] = [ids[j], ids[i]]; edOf(dk).ord = ids; saveEd(); render();
@@ -797,7 +1291,7 @@ function edAct(btn, a, i) {
   } else if (a === 'ed') openEd(i, !!x.t);
   else if (a === 'del') confirm2(btn, 'Delete?', () => {
     const before = snap(), e = edOf(dk);
-    if (String(x.id).startsWith('new')) e.add = (e.add || []).filter((y) => y.id !== x.id); else (e.del = e.del || {})[x.id] = 1;
+    if (String(x.id).startsWith('new')) e.add = (e.add || []).filter((y) => y.id !== x.id); else (e.del = e.del || {})[x.slot || x.id] = 1;
     saveEd(); render(); toast('Deleted ' + (x.nm || x.sec), () => restore(dk, before));
   });
 }
@@ -825,6 +1319,15 @@ function openEd(i, isT) {
   if (i != null && canAll(x)) h += '<label class="allday"><input type="checkbox" name="all"' + (Object.keys(((edits['*'] || {}).ed || {})[gidOf(x.id)] || {}).some((f) => f !== 'nm') ? ' checked' : '') + '><span>Every day, both of us</span></label>';
   $('edbody').innerHTML = h; showEd(i == null);
 }
+// Tap on the weight: only this one number.
+function openWt(i) {
+  const x = cur.steps[i], e = LIB[x.id.replace(/#1$/, '')]; edCtx = { wt: e.nm, x };
+  $('edt').textContent = e.kind === 'd2' ? 'Weight of one dumbbell' : e.kind === 'a' ? 'Weight per arm' : 'Weight';
+  $('edbody').innerHTML = '<p class="wnm">' + esc(x.nm) + '</p><div class="stp"><button type="button" data-st="-5" aria-label="5 lb less">− 5</button><input name="lb" type="number" inputmode="decimal" step="any" min="1" max="1000" value="' + x.lb + '" aria-label="Weight in lb" required><button type="button" data-st="5" aria-label="5 lb more">+ 5</button></div><p class="hint" id="wkg">' + kgText(e, x.lb) + '</p>';
+  showEd(false);
+}
+$('edbody').addEventListener('click', (ev) => { const b = ev.target.closest('[data-st]'); if (!b) return; const f = $('edf').elements.lb; f.value = Math.max(+b.dataset.st > 0 ? 5 : Math.min(5, +f.value || 5), Math.min(1000, (+f.value || 0) + +b.dataset.st)); $('wkg').textContent = kgText(LIB[edCtx.wt], +f.value); });
+$('edbody').addEventListener('input', (ev) => { if (ev.target.name === 'lb' && edCtx && edCtx.wt) $('wkg').textContent = +ev.target.value ? kgText(LIB[edCtx.wt], +ev.target.value) : ''; });
 // The keyboard only opens by itself when there is a name to type; otherwise all the numbers are visible right away.
 function showEd(typeName) {
   $('ed').returnValue = ''; document.documentElement.classList.add('lock'); $('ed').showModal(); $('edbody').scrollTop = 0;
@@ -852,6 +1355,7 @@ $('edcancel').addEventListener('click', () => { edCtx = null; $('ed').close(); }
 $('edf').addEventListener('submit', (ev) => {
   if (!ev.submitter || ev.submitter.value !== 'ok' || !edCtx) { edCtx = null; return; }
   const f = $('edf').elements, c = edCtx, old = JSON.stringify(edits); edCtx = null;
+  if (c.wt) { const n = parseFloat(f.lb.value); if (n > 0 && n <= 1000 && n !== c.x.lb) { const undo = setWeight(st.p, c.wt, n); render(); toast('Weight saved: ' + lbText(LIB[c.wt], n), undo); } return; }
   const nm = f.nm.value.trim(); if (!nm) return;
   const done = (msg) => { tidy(); saveEd(); render(); toast(msg, () => { edits = JSON.parse(old); saveEd(); render(); }); };
   if (c.title) { saveTitle(c.title, nm); done('Saved'); return; }
@@ -862,14 +1366,20 @@ $('edf').addEventListener('submit', (ev) => {
   else v.big = [0, 1, 2].map((n) => { const val = f['v' + n].value.trim(); let lab = f['l' + n].value.trim(); if (!val) return null; if (/\d\s*lb/i.test(val) && !/kg/i.test(val)) { const u = both(val); if (u[1]) lab = u[1] + (lab ? ' · ' + lab : ''); } return [val, lab]; }).filter(Boolean);
   if (!plan) {
     const e = edOf(c.dk);
-    if (c.i == null) { const nid = 'new' + Date.now() + Math.random().toString(36).slice(2, 6); (e.add = e.add || []).push({ ...v, ...(c.isT ? {} : { lift: 1 }), id: nid }); if (e.ord) { const lunch = e.ord.findIndex((id) => cur.steps.some((y) => y.id === id && y.opt)); e.ord.splice(lunch < 0 ? e.ord.length : lunch, 0, nid); } }
+    if (c.i == null) { const nid = 'new' + Date.now() + Math.random().toString(36).slice(2, 6); (e.add = e.add || []).push({ ...v, ...(c.isT ? {} : { lift: 1 }), id: nid }); if (e.ord) { const lunch = e.ord.findIndex((id) => cur.steps.some((y) => (y.slot || y.id) === id && y.opt)); e.ord.splice(lunch < 0 ? e.ord.length : lunch, 0, nid); } }
     else e.add = e.add.map((y) => y.id === c.x.id ? { ...y, ...v } : y);
     done('Saved'); return;
   }
   const every = f.all && f.all.checked;
   if (saveName(c.x, plan, nm) || every) delete v.nm; // an unchanged name from an older app stays with its workout
   if (every) { saveAll(c.x, plan, v); done('Saved for every day'); return; }
-  const e = edOf(c.dk); e.ed = e.ed || {}; e.ed[c.x.id] = diffOf(cur.baseDay.find((y) => y.id === c.x.id) || c.x, v);
+  // A number typed as the weight goes to the weight log, like a tap on the weight. The start weight from before stays.
+  const L = c.x.lb && LIB[c.x.id.replace(/#1$/, '')], row = L && v.big && v.big[1], n = row && numOf(L, row[0]);
+  const e = edOf(c.dk), before = (e.ed || {})[c.x.id], base = cur.baseDay.find((y) => y.id === c.x.id) || c.x; e.ed = e.ed || {};
+  if (n) { v.big[1] = base.big[1]; if (n !== c.x.lb) setWeight(st.p, L.nm, n); }
+  e.ed[c.x.id] = diffOf(base, v);
+  const sw = n && before && (before.bigd ? before.bigd[1] : before.big && before.big[1]);
+  if (sw) { if (e.ed[c.x.id].big) e.ed[c.x.id].big[1] = sw; else (e.ed[c.x.id].bigd = e.ed[c.x.id].bigd || {})[1] = sw; }
   done('Saved');
 });
 // ---- send edits to the other phone with a link
@@ -901,7 +1411,6 @@ $('reset').addEventListener('click', () => {
   save(); render();
   toast(n ? 'Cleared ' + n + ' ticks' : 'Nothing to clear', n ? () => { ticks = old; save(); render(); } : null);
 });
-function centerOn(stripId) { const b = document.querySelector('#' + stripId + ' .on'); if (b) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 
 // ---- back to top (tapping the very top of the iPhone screen also works, because the whole page scrolls)
 const totop = $('totop');
@@ -929,7 +1438,7 @@ totop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   const old = dkey; setToday();
-  if (dkey !== old) { st.w = tw; st.d = td; render(); centerOn('weeks'); }
+  if (dkey !== old) { BC = {}; st.pg = 0; [st.w, st.d] = home(st.p); render(); }
 });
 
 // ---- pull down at the top of the page to refresh (a long, deliberate pull; a small one does nothing)
@@ -954,8 +1463,9 @@ document.addEventListener('visibilitychange', () => {
   }, { passive: true });
 })();
 
+if (!Sync.on) fillLogs(); // with sync: after the first answer, so both phones know the same weights
+[st.w, st.d] = home(st.p);
 render();
-centerOn('weeks');
 Sync.paint();
 Sync.ready.then(() => { Sync.paint(); if (!Sync.on) Sync.askLogin(); return Sync.pull(); });
 }

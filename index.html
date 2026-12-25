@@ -233,6 +233,7 @@ details a{color:var(--acc)}
 #ed .edhead{flex:none;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
 #edbody{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px 6px}
 html.lock{overflow:hidden}
+html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behind the login windows stays still too (Dec 25) */
 #ed::backdrop{background:rgba(0,0,0,.72)}
 #ed h3{outline:0;margin:0 0 12px;font:800 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
 #ed label{display:block;font:600 13px var(--sans);color:var(--mut);margin-bottom:10px}
@@ -377,7 +378,7 @@ html.lock{overflow:hidden}
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261225111724';
+  const BUILD = '20261225130416';
   window.__BUILD = BUILD;
   async function check() {
     try {

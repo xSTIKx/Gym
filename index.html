@@ -46,6 +46,10 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-bottom:12px}
 .seg button{border:0;background:transparent;padding:10px;border-radius:7px;font:800 18px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);min-height:44px}
 .seg button.on{background:var(--acc);color:var(--on)}
+/* Names bar (Dec 26): away when scrolling down, back after a small scroll up (.off / .pin: see "names bar" in the script). Floats, no solid strip. */
+#who{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:5;transition:transform .26s cubic-bezier(.3,.7,.3,1),box-shadow .2s}
+#who.pin{border-color:var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.6)}
+#who.off{transform:translateY(calc(-100% - 40px - env(safe-area-inset-top)));box-shadow:none}
 
 .strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin-bottom:8px;scroll-snap-type:x proximity}
 .strip::-webkit-scrollbar{display:none}
@@ -249,9 +253,10 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 /* All screens (Dec 15): Pro, Pro Max, iPhone Duo closed (~380 wide) + open (~890 x 626), Mac.
    Wide: controls + "Good to know" on the left, today's workout on the right. */
 @media (min-width:760px){
-  .wrap{max-width:1100px;display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:26px;
-    grid-template-areas:"ctl out" "info out";align-items:start}
-  .ctl{grid-area:ctl}.info{grid-area:info}#out{grid-area:out}
+  .wrap{max-width:1100px;display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:26px;
+    grid-template-areas:"top out" "ctl out" "info out";align-items:start}
+  .top{grid-area:top}#who{grid-column:1;grid-row:2/-1} /* down to the end of the page, so it can come back anywhere; .ctl leaves its place free */
+  .ctl{grid-area:ctl;padding-top:66px}.info{grid-area:info}#out{grid-area:out}
   #out>.hero:first-child,#out>:first-child{margin-top:0}
   .hero h2{font-size:clamp(38px,5vw,52px)}
   .big div,.big .wt{font-size:26px}
@@ -284,7 +289,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
    Closed = 466 x 678 page, clock over the last ~76 px on the right, 167 px down. Open sideways = 951 x 669, same corner. */
 @media (max-width:599px) and (max-height:760px){
   .ctl{display:flex;flex-direction:column}
-  .seg{align-self:flex-start;width:min(330px,calc(100% - 72px))}
+  .seg{width:min(330px,calc(100% - 72px))}
   .legend{order:1;margin:2px 0 10px}#days{order:3}
   /* the sheet's title + buttons sit left of the clock, the fields start below it */
   #ed{--t:calc(8px + env(safe-area-inset-top));--b:8px;margin:0 auto auto}
@@ -340,7 +345,6 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <body>
 <div class="ptr" id="ptr">↓ Pull more to refresh</div>
 <div class="wrap">
-  <div class="ctl">
   <header class="top">
     <h1 class="brand"><button type="button" id="home" aria-label="Gym, back to today"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M14 0 2 17h7l-3 13L20 11h-7l4-11z" fill="#c8ff2e"/></svg>Gym</button></h1>
     <div><div class="when" id="when"></div><button class="chip" id="syncchip" type="button" hidden></button></div>
@@ -348,6 +352,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
     <button class="pgb" id="fdb" type="button" aria-label="Food" title="Food"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v5a2.5 2.5 0 0 0 5 0V2M6.5 2v16M14.5 18v-6.5M14.5 11.5c-2 0-2.6-2-2.6-4.500S13 2 14.500 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </header>
   <div class="seg" id="who"><button data-p="r">Roman</button><button data-p="m">Mariia</button></div>
+  <div class="ctl">
   <div class="strip days" id="days" aria-label="Day. Swipe for another week"></div>
   <div class="legend"><span class="ph-w">Warm-up</span><span class="ph-m">Workout</span><span class="ph-r">Recovery</span></div>
   </div>
@@ -378,7 +383,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261225130416';
+  const BUILD = '20261226165915';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -1506,6 +1511,26 @@ $('reset').addEventListener('click', () => {
   save(); render();
   toast(n ? 'Cleared ' + n + ' ticks' : 'Nothing to clear', n ? () => { ticks = old; save(); render(); } : null);
 });
+
+// ---- names bar: hides while scrolling down, back after a small scroll up (same as the bar in Budget)
+(function () {
+  const bar = $('who'), head = document.querySelector('.top'), STEP = 8;
+  let last = window.scrollY, queued = false;
+  const upd = () => {
+    queued = false;
+    const y = Math.min(Math.max(window.scrollY, 0), Math.max(0, document.documentElement.scrollHeight - innerHeight)); // the bounce at both ends is not a direction
+    const pinned = head.getBoundingClientRect().bottom + parseFloat(getComputedStyle(head).marginBottom) < parseFloat(getComputedStyle(bar).top);
+    bar.classList.toggle('pin', pinned);
+    if (!pinned) { bar.classList.remove('off'); last = y; return; } // in its own place at the top of the page
+    const off = bar.classList.contains('off');
+    if (off ? y > last : y < last) last = y;
+    else if (Math.abs(y - last) >= STEP) { bar.classList.toggle('off', !off); last = y; }
+  };
+  const soon = () => { if (!queued) { queued = true; requestAnimationFrame(upd); } };
+  window.addEventListener('scroll', soon, { passive: true });
+  window.addEventListener('resize', soon);
+  bar.addEventListener('focusin', () => { if (bar.classList.contains('off')) { bar.classList.remove('off'); last = window.scrollY; } });
+})();
 
 // ---- back to top (tapping the very top of the iPhone screen also works, because the whole page scrolls)
 const totop = $('totop');

@@ -397,7 +397,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261227020806';
+  const BUILD = '20261227023431';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -980,7 +980,7 @@ const edOf = (dk) => { edits._v = 2; return (edits[dk] = edits[dk] || {}); };
 // The changes live in one item "plan-edits" of the HA list todo.gym_plan: {"t": time of change, "edits": {...}}. Newest wins.
 // Sync server = Google Apps Script "Gym sync" (Workout to HA/gym-sync). Without login the app works as before, on this phone only.
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbyCJY7YiM25hsPaWRBid1w5-93Y5j84dNHZqcoORFNiFMWGcmBqXuFXd3efaksThyU3/exec';
-const AI_URL = ''; // the food AI script in Gym's own Google account, '' = not there yet
+const AI_URL = 'https://script.google.com/macros/s/AKfycbxc3UovzPFDC7nUxCZSerfJD6pfQxim0UtS_xU_LLKeOnjLRYZYYhBHB5vmirREV3tX/exec'; // the food AI script "Gym food AI" in Gym's own Google account, '' = photo and sentence hidden
 const CLIENT = location.origin + location.pathname.replace(/index\.html$/, '');
 const Sync = (() => {
   // Sync through a small Google script (Dec 20): plain internet, no Tailscale or iPhone setting needed.

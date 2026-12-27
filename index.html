@@ -144,7 +144,21 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .shr i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font:800 14px/1 var(--sans);color:var(--on)}
 .shr small{color:var(--mut);font:600 14px/1.25 var(--sans);white-space:nowrap;margin-left:4px}
 .shr.in i{border-color:var(--acc)}.shr.on span{opacity:.45;text-decoration:line-through}.shr.on i{background:var(--acc);border-color:var(--acc)}
-.food{grid-template-columns:minmax(0,1fr);cursor:default}
+.food{cursor:default}.food .big{grid-template-columns:repeat(2,minmax(0,140px))}
+.food .box{padding:0;background:none;align-self:start;margin-top:2px;position:relative;color:var(--on)}.food button.box::after{content:"";position:absolute;inset:-8px}.food button.box{--hx:-8px}
+.food.done .box{background:var(--pc)}
+.food div.box{border-style:dashed;opacity:.5}
+.mt{margin-top:10px;max-width:420px}.hero .tip{margin-top:10px;color:var(--ink)}.hero .kc{color:var(--acc)}.hero .pc{color:#5cc8ff}
+.xr{flex-wrap:wrap;gap:8px 12px}.xr .edbtn{margin:0}
+.wrs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 12px 4px}.wrs p{margin:8px 0;color:var(--mut);font-size:13.5px}
+.wrw{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;align-items:baseline;width:100%;min-height:44px;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:600 15px/1.25 var(--sans)}.wrw:last-of-type{border-bottom:0}
+.wrw b{font:800 16px/1 var(--disp);text-transform:uppercase;color:var(--mut)}.wrw.on b{color:var(--acc)}.wrw small{color:var(--mut);font:600 12.5px/1.3 var(--sans)}.wrw .mt{margin:6px 0 3px;height:5px}
+#ed.nosave .pri{display:none}#ed.nosave .btns button{flex:0 1 160px}
+.arw{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}.arw button{background:none;border:0;min-height:48px;text-align:left}
+.arw .hid{flex:none;width:52px;min-height:44px;padding:0;color:var(--mut);font:700 13px var(--sans);text-align:center;border:1px solid var(--line2);border-radius:8px}
+.arw .pk{flex:1;padding:8px 0}.arw b{display:block;font:700 15.5px/1.25 var(--sans)}.arw small,.xg small{color:var(--mut);font:600 12.5px/1.3 var(--sans)}.arw.on b{color:var(--acc)}.arw.no .pk{opacity:.4}
+.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:12px}.xg button{min-height:48px;padding:7px 10px;text-align:left;background:var(--card2);border:1px solid var(--line2);border-radius:8px}.xg b{display:block;font:700 14px/1.2 var(--sans)}
+#ed select{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line2);border-radius:8px;color:var(--ink);font:500 16px var(--sans);padding:10px;min-height:44px}
 .food details{grid-column:1/-1;order:4;margin:0;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
 .food summary{padding:0;min-height:44px;font-size:16px}.food details>div{padding:0 0 4px}
 .pgrid ul,.pgrid ol{margin:6px 0 10px;padding-left:20px}.pgrid details p{margin:8px 0}
@@ -383,7 +397,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261226165915';
+  const BUILD = '20261227004020';
   window.__BUILD = BUILD;
   async function check() {
     try {
@@ -1115,62 +1129,242 @@ function progressHTML(p) {
   for (const [nm, L] of g) h += '<div class="pm">' + nm + '</div>' + L.map((n) => { const l = by[n].sort((a, b) => ymd(a[0]) - ymd(b[0])).map((x) => x[1]), e = LIB[n], z = l[l.length - 1]; return '<div class="prow"><div><b>' + lbText(e, z) + '</b><small>' + esc(n) + (l.length > 1 ? ' · ' + (z > l[0] ? '+' + (z - l[0]) + ' lb' : z < l[0] ? (z - l[0]) + ' lb' : 'same') + ' in ' + l.length + ' times' : '') + '</small></div>' + spark(l) + '</div>'; }).join('');
   return h + '</div></div>';
 }
-// ---- Food (Dec 25): its own page behind the fork, nothing on the workout page. Cook once, eat 2 days: 8 portions = lunch + dinner for both.
+// ---- Food (Dec 27, new): a full day for each person (breakfast, lunch, dinner, snack) that adds up to a daily target, a tick = eaten, extras, a check every 2 weeks from the body weight.
+// Cook Mon, Wed, Fri, Sun: 4 plates = dinner today + tomorrow for both. Sunday's second half is Monday's lunch (from week 3, the new plan starts in week 2). Other lunches are fresh, 5-12 minutes. So nothing comes more than twice.
 // Their taste (Roman, Dec 25): no pork, mushrooms, olives, eggplant, zucchini; beans rarely, so none here. Mariia more beef, Roman more chicken. Breakfast 1-3 minutes.
-// Food item -> [kcal, protein per 100 g raw, grams of one piece, name of one piece]. Usual food-table values, so the numbers are "about".
-const FI = { 'chicken breast': [120, 22.5], 'boneless chicken thighs': [121, 19.7], 'lean ground beef': [176, 20], 'beef round steak': [140, 22], 'stewing beef': [150, 21], 'white fish, frozen': [82, 18], 'salmon or trout': [208, 20], 'light tuna': [116, 25.5, 120, 'can'],
-  eggs: [143, 12.6, 50], rice: [365, 7.1], pasta: [371, 13], potatoes: [77, 2], tortillas: [300, 8, 49], bread: [265, 9, 40, 'slice'], oats: [389, 16.9],
-  onions: [40, 1.1, 150], carrots: [41, .9], cabbage: [25, 1.3], 'bell peppers': [26, 1, 150], tomatoes: [18, .9], cucumber: [15, .7], 'frozen spinach': [29, 3.6], 'frozen broccoli': [34, 2.8], 'frozen peas and carrots': [55, 3.3], 'canned tomatoes': [24, 1.2, 800, 'big can'], 'tomato paste': [82, 4.3], lemon: [29, 1, 60], avocado: [160, 2, 150], banana: [89, 1.1, 118], 'frozen berries': [50, .8],
-  milk: [50, 3.4], 'plain yogurt': [73, 6], 'Greek yogurt': [73, 10], 'cottage cheese': [81, 10.4], 'sour cream': [160, 3], cheddar: [403, 23], butter: [717, .9], oil: [884, 0], 'soy sauce': [53, 8], honey: [304, .3], 'protein powder': [400, 80, 30, 'scoop'] };
-// [name, time, what for 8 portions (g or pieces), steps, second day]. NEVER reorder, only add at the end: saved picks point to the position.
+// Food item -> [kcal, protein per 100 g raw, grams of one piece, name of one piece]. Usual food-table values, so the numbers are "about". The groups are the parts of the shop.
+const FG = {
+  'Meat + fish': { 'chicken breast': [120, 22.5], 'boneless chicken thighs': [121, 19.7], 'lean ground beef': [176, 20], 'beef round steak': [140, 22], 'sirloin steak': [155, 22], 'stewing beef': [150, 21], 'lean ground turkey': [150, 19], 'turkey slices': [105, 17], 'white fish, frozen': [82, 18], 'salmon or trout': [208, 20], 'shrimp, frozen': [85, 19] },
+  'Vegetables + fruit': { potatoes: [77, 2], 'sweet potatoes': [86, 1.6], onions: [40, 1.1, 150], carrots: [41, .9], cabbage: [25, 1.3], beets: [43, 1.6], 'bell peppers': [26, 1, 150], tomatoes: [18, .9], cucumber: [15, .7], lettuce: [15, 1.4], lemon: [29, 1, 60], avocado: [160, 2, 150], banana: [89, 1.1, 118], apples: [52, .3, 180], oranges: [47, .9, 140] },
+  'Eggs + dairy': { eggs: [143, 12.6, 50], milk: [50, 3.4], 'plain yogurt': [73, 6], 'Greek yogurt': [73, 10], 'cottage cheese': [81, 10.4], 'sour cream': [160, 3], cheddar: [403, 23], mozzarella: [280, 22], feta: [264, 14], parmesan: [420, 36], butter: [717, .9] },
+  Frozen: { 'frozen spinach': [29, 3.6], 'frozen broccoli': [34, 2.8], 'frozen peas and carrots': [55, 3.3], 'frozen corn': [88, 3], 'frozen berries': [50, .8] },
+  'Dry + cans': { rice: [365, 7.1], pasta: [371, 13], couscous: [376, 12.8], buckwheat: [343, 13.3], oats: [389, 16.9], flour: [364, 10], bread: [265, 9, 40, 'slice'], tortillas: [300, 8, 49], pita: [275, 9, 60], 'burger buns': [270, 9, 55], 'light tuna': [116, 25.5, 120, 'can'], 'canned salmon': [140, 21, 150, 'can'], 'canned tomatoes': [24, 1.2, 800, 'big can'], 'light coconut milk': [70, .7, 400, 'can'], 'tomato paste': [82, 4.3], salsa: [29, 1.2], pickles: [12, .5], 'soy sauce': [53, 8], honey: [304, .3], 'peanut butter': [588, 25], nuts: [610, 20], 'dark chocolate': [580, 8], 'popcorn kernels': [375, 11], 'protein powder': [400, 80, 30, 'scoop'], oil: [884, 0] } };
+const FI = Object.assign({}, ...Object.values(FG));
+// [name, time, what for 4 plates (g or pieces), steps, second time]. NEVER reorder, only add at the end: saved picks point to the position. The order they come in = ROT.
 const DISH = {
   c: ['Chicken', 'w', [
-    ['Crispy chicken + fried potatoes', '45 min', { 'chicken breast': 1400, potatoes: 1600, cabbage: 600, carrots: 300, oil: 60, 'plain yogurt': 200 }, ['Cut the chicken into thick strips. Salt, paprika, garlic, 1 spoon of oil.', 'Oven 425 °F (220 °C), about 18 min, to 74 °C inside.', 'Boil all the potatoes until just soft. Fry only what you eat now, crisp in a hot pan.', 'Salad: thin cabbage + carrot, salt, a little oil and vinegar. Sauce: yogurt + garlic.'], 'Slice the chicken cold over the salad, fry the other half of the potatoes.'],
-    ['Chicken rice in one pot', '45 min', { 'chicken breast': 1300, rice: 560, carrots: 500, onions: 2, oil: 45 }, ['Brown the onion, carrot sticks and chicken cubes in oil. Salt, pepper, paprika, cumin.', 'Put the washed rice on top, hot water 2 cm over it. Do not stir.', 'Low heat, lid on, 20 min. Then 10 min off the heat. Garlic at the end.'], 'Add a cut cucumber or tomato, warm it up with a spoon of water.'],
-    ['Creamy garlic chicken pasta', '30 min', { 'chicken breast': 1300, pasta: 560, milk: 500, 'sour cream': 200, 'frozen spinach': 400, onions: 1, oil: 15 }, ['Fry the chicken cubes, put them aside.', 'Same pan: onion, garlic, spinach, then milk and sour cream. 5 min, low heat.', 'Chicken and cooked pasta in. Loosen it with a little pasta water.'], 'Warm it up with a splash of milk.'],
-    ['Chicken stir-fry + rice', '30 min', { 'chicken breast': 1300, 'frozen broccoli': 700, 'bell peppers': 2, carrots: 300, rice: 560, 'soy sauce': 80, honey: 30, oil: 45 }, ['Cook the rice.', 'Hottest pan: chicken strips in 2 rounds, then take them out.', 'Vegetables 5 min. Soy sauce, honey, garlic, chicken back in, 2 min.'], 'Fry the rice too, with an egg.'],
-    ['Chicken wraps with avocado', '25 min', { 'chicken breast': 1200, tortillas: 12, avocado: 3, cheddar: 200, tomatoes: 400, cabbage: 300, 'plain yogurt': 200 }, ['Fry the chicken strips with paprika, garlic and chili.', 'Fill: chicken, cabbage, tomato, avocado, a little cheddar, yogurt with garlic.', 'Roll, then 1 min in a dry pan. Fill only what you eat now.'], 'Cut the avocado fresh. The rest is ready in the fridge.'],
-    ['Chicken thighs and potatoes on one tray', '55 min, 10 of work', { 'boneless chicken thighs': 1400, potatoes: 1400, carrots: 500, onions: 2, oil: 30 }, ['Everything in pieces on 2 trays. Oil, salt, paprika, garlic.', 'Oven 425 °F (220 °C), about 40 min, turn once. Thighs to 74 °C inside.'], 'Make it crisp again in a pan or air fryer.'],
-    ['Chicken soup with noodles and egg', '45 min', { 'chicken breast': 1100, potatoes: 700, carrots: 300, onions: 1, pasta: 200, eggs: 8 }, ['Cook the chicken in 3 litres of salted water, 20 min. Take it out, pull it apart.', 'Potatoes, carrot and onion in, 15 min. Noodles for the last 7.', 'Chicken back in. Dill or parsley, one boiled egg per plate.'], 'Tastes better on day 2.']]],
+    ['Crispy chicken + fried potatoes', '45 min', { 'chicken breast': 700, potatoes: 800, cabbage: 300, carrots: 150, oil: 30, 'plain yogurt': 100 }, ['Cut the chicken into thick strips. Salt, paprika, garlic, half a spoon of oil.', 'Oven 425 °F (220 °C), about 18 min, to 74 °C inside.', 'Boil all the potatoes until just soft. Fry only what you eat now, crisp in a hot pan.', 'Salad: thin cabbage + carrot, salt, a little oil and vinegar. Sauce: yogurt + garlic.'], 'Slice the chicken cold over the salad, fry the other half of the potatoes.'],
+    ['Chicken rice in one pot', '45 min', { 'chicken breast': 650, rice: 280, carrots: 250, onions: 1, oil: 22 }, ['Brown the onion, carrot sticks and chicken cubes in oil. Salt, pepper, paprika, cumin.', 'Put the washed rice on top, hot water 2 cm over it. Do not stir.', 'Low heat, lid on, 20 min. Then 10 min off the heat. Garlic at the end.'], 'Add a cut cucumber or tomato, warm it up with a spoon of water.'],
+    ['Creamy garlic chicken pasta', '30 min', { 'chicken breast': 650, pasta: 280, milk: 250, 'sour cream': 100, 'frozen spinach': 200, onions: .5, oil: 8 }, ['Fry the chicken cubes to 74 °C inside, put them aside.', 'Same pan: onion, garlic, spinach, then milk and sour cream. 5 min, low heat.', 'Chicken and cooked pasta in. Loosen it with a little pasta water.'], 'Warm it up with a splash of milk.'],
+    ['Chicken stir-fry + rice', '30 min', { 'chicken breast': 650, 'frozen broccoli': 350, 'bell peppers': 1, carrots: 150, rice: 280, 'soy sauce': 40, honey: 15, oil: 22 }, ['Cook the rice.', 'Hottest pan: chicken strips in 2 rounds until done, then take them out.', 'Vegetables 5 min. Soy sauce, honey, garlic, chicken back in, 2 min.'], 'Fry the rice too, with an egg.'],
+    ['Chicken wraps with avocado', '25 min', { 'chicken breast': 600, tortillas: 6, avocado: 1.5, cheddar: 100, tomatoes: 200, cabbage: 150, 'plain yogurt': 100 }, ['Fry the chicken strips with paprika, garlic and chili until done.', 'Fill: chicken, cabbage, tomato, avocado, a little cheddar, yogurt with garlic.', 'Roll, then 1 min in a dry pan. Fill only what you eat now.'], 'Cut the avocado fresh. The rest is ready in the fridge.'],
+    ['Chicken thighs and potatoes on one tray', '55 min, 10 of work', { 'boneless chicken thighs': 700, potatoes: 700, carrots: 250, onions: 1, oil: 15 }, ['Everything in pieces on one big tray. Oil, salt, paprika, garlic.', 'Oven 425 °F (220 °C), about 40 min, turn once. Thighs to 74 °C inside.'], 'Make it crisp again in a pan or air fryer.'],
+    ['Chicken soup with noodles and egg', '45 min', { 'chicken breast': 550, potatoes: 350, carrots: 150, onions: .5, pasta: 100, eggs: 4 }, ['Cook the chicken in 1.5 litres of salted water, 20 min. Take it out, pull it apart.', 'Potatoes, carrot and onion in, 15 min. Noodles for the last 7.', 'Chicken back in. Dill or parsley, one boiled egg per plate.'], 'Tastes better on day 2.'],
+    ['Butter chicken + rice, the light one', '35 min', { 'chicken breast': 650, 'canned tomatoes': .5, 'tomato paste': 60, 'plain yogurt': 200, butter: 30, onions: 1, rice: 260 }, ['Fry the onion in butter. Garlic, ginger, curry powder, tomato paste, 1 min.', 'Tomatoes in, 10 min. Chicken cubes in, 12 min on low heat, to 74 °C inside.', 'Off the heat: stir in the yogurt. Salt and a pinch of sugar. Rice next to it.'], 'In a pita or tortilla with cucumber.'],
+    ['Greek chicken bowl', '30 min', { 'chicken breast': 650, rice: 220, cucumber: 300, tomatoes: 300, feta: 100, 'plain yogurt': 200, lemon: 1, oil: 15 }, ['Chicken in strips with lemon, oregano, garlic, oil. Fry 8-10 min, to 74 °C inside.', 'Sauce: yogurt, half of the cucumber grated, garlic, salt.', 'Bowl: rice, chicken, cucumber, tomato, feta, sauce.'], 'The same in a pita, no need to warm it up.'],
+    ['Chicken parmesan + pasta', '40 min', { 'chicken breast': 600, eggs: 1, bread: 2, 'canned tomatoes': .5, mozzarella: 100, pasta: 220, oil: 22 }, ['Cut the breasts flat. Egg, then crumbs of dry bread. Fry 3 min per side.', 'Tomatoes with garlic, oregano and salt, 10 min.', 'Chicken on a tray, sauce and mozzarella on top. Oven 425 °F (220 °C), 10 min, to 74 °C inside. Pasta next to it.'], 'Slice it over a salad, or in a bun.'],
+    ['Coconut chicken curry + rice', '35 min', { 'boneless chicken thighs': 650, 'light coconut milk': 1, 'bell peppers': 2, carrots: 200, rice: 260, oil: 8 }, ['Fry the chicken pieces 5 min. Garlic, ginger, curry powder, 1 min.', 'Coconut milk and carrots in, 12 min. Peppers for the last 5. Thighs to 74 °C inside.', 'Salt, a little lemon or lime. Rice next to it.'], 'Thin it with water: a curry soup.'],
+    ['Shawarma plate', '35 min', { 'boneless chicken thighs': 700, pita: 4, cabbage: 300, tomatoes: 200, cucumber: 200, 'plain yogurt': 200, lemon: .5, oil: 15 }, ['Chicken strips with cumin, paprika, garlic, cinnamon, lemon, oil.', 'Tray, oven 450 °F (230 °C), 20 min, brown at the edges, 74 °C inside.', 'Cabbage salad, tomato, cucumber, warm pita, yogurt with garlic.'], 'Rolled in a pita, from a hot pan.'],
+    ['Burrito bowl with chicken', '30 min', { 'chicken breast': 600, rice: 220, 'frozen corn': 250, 'bell peppers': 1, salsa: 200, avocado: 1, cheddar: 60, oil: 8 }, ['Cook the rice. Fry the chicken cubes with chili, cumin, paprika until done.', 'Corn and pepper in the same pan, 4 min, brown.', 'Bowl: rice, chicken, corn, salsa, avocado, cheddar.'], 'Roll it in a tortilla and toast it in the pan.'],
+    ['Lemon chicken + couscous', '25 min', { 'chicken breast': 650, couscous: 240, lemon: 1, 'frozen broccoli': 500, feta: 60, oil: 22 }, ['Couscous: same amount of boiling water, lid on, 5 min.', 'Fry thin chicken pieces with garlic, lemon juice and a little zest, to 74 °C inside.', 'Broccoli 4 min in the microwave. Mix, feta on top.'], 'Cold as a salad, with tomato.'],
+    ['Honey garlic chicken tray', '45 min, 10 of work', { 'boneless chicken thighs': 700, 'sweet potatoes': 900, 'frozen broccoli': 500, honey: 30, 'soy sauce': 40, oil: 15 }, ['Sweet potato cubes with oil, oven 425 °F (220 °C), 15 min.', 'Thighs in soy sauce, honey, garlic. On the same tray, 20 min.', 'Broccoli on the tray for the last 10. Thighs to 74 °C inside.'], 'Over rice or in a wrap.'],
+    ['Chicken chow mein', '25 min', { 'chicken breast': 600, pasta: 260, cabbage: 400, carrots: 200, 'soy sauce': 60, honey: 15, oil: 30 }, ['Cook spaghetti, rinse it cold.', 'Hot pan: thin chicken strips until done, take them out. Cabbage and carrot 4 min.', 'Noodles in, let them get brown. Soy sauce, honey, garlic, chicken.'], 'Fry it again until it is crisp.'],
+    ['Chicken quesadillas + salad', '25 min', { 'chicken breast': 550, tortillas: 8, cheddar: 120, 'bell peppers': 1, salsa: 200, lettuce: 200 }, ['Fry small chicken cubes with pepper, paprika and cumin until done.', 'Half a tortilla: chicken, cheddar. Fold. Dry pan, 2 min per side.', 'Salad and salsa next to it. Toast only what you eat now.'], 'The filling over the salad with salsa.']]],
   b: ['Beef', 'm', [
-    ['Beef patties + mashed potatoes', '45 min', { 'lean ground beef': 1300, eggs: 2, onions: 1, bread: 3, potatoes: 1600, milk: 250, butter: 30, cabbage: 600 }, ['Beef, egg, grated onion, bread soaked in milk, salt, pepper. Shape 16 patties.', 'Fry 4 min per side in a little oil, to 71 °C inside.', 'Mash the potatoes with milk and butter. Cabbage salad next to it.'], 'Patty on bread with cucumber, or with fresh fried potatoes.'],
-    ['Bolognese', '40 min', { 'lean ground beef': 1200, 'canned tomatoes': 1, onions: 2, carrots: 300, pasta: 600, oil: 15 }, ['Fry the beef until really brown. Onion, carrot and garlic in.', 'Tomatoes, salt, oregano. 20 min on low heat.', 'Cook only the pasta you eat now.'], 'Same sauce over potatoes, a little cheese on top.'],
-    ['Beef stew with potatoes', '2 h, 15 of work', { 'stewing beef': 1300, potatoes: 1400, carrots: 500, onions: 2, 'tomato paste': 100, oil: 30 }, ['Brown the beef in 2 rounds. Onion and tomato paste in, 2 min.', 'Water to cover, bay leaf, salt. 1 h 15 min on low heat, lid on.', 'Carrots and potatoes in, 30 min more.'], 'Even better the next day.'],
-    ['Lazy cabbage rolls', '45 min', { 'lean ground beef': 1200, rice: 400, cabbage: 1000, onions: 1, 'canned tomatoes': 1, 'sour cream': 150 }, ['Brown the beef with onion. Cut the cabbage small, in, 10 min.', 'Washed rice, tomatoes, 600 ml water, salt, pepper. Lid on, low heat, 25 min.', 'A spoon of sour cream on top.'], 'Warm it up in the pan until the edges are crisp.'],
-    ['Beef strips with peppers + rice', '30 min', { 'beef round steak': 1300, 'bell peppers': 4, onions: 2, rice: 560, 'soy sauce': 80, oil: 45 }, ['Freeze the beef 20 min, then slice it very thin across the grain. The cheap cut gets tender that way.', 'Very hot pan, small rounds, 1-2 min each. Take it out.', 'Onion and peppers 4 min, soy sauce, garlic, beef back in. Rice next to it.'], 'In a tortilla, or over fried potatoes.'],
-    ['Burger bowl with potato wedges', '45 min', { 'lean ground beef': 1200, potatoes: 1400, tomatoes: 400, cabbage: 500, cheddar: 120, 'plain yogurt': 200, oil: 30 }, ['Potato wedges with oil, salt, paprika. Oven 425 °F (220 °C), 35 min.', 'Fry the beef brown with onion powder, salt and pepper.', 'Bowl: cabbage or lettuce, tomato, pickles, beef, cheddar, wedges. Sauce: yogurt, mustard, a little ketchup.'], 'The same in a tortilla.']]],
-  o: ['Eggs, fish, mix', 'r', [
-    ['Egg fried rice with chicken', '30 min', { eggs: 10, rice: 560, 'chicken breast': 800, 'frozen peas and carrots': 700, 'soy sauce': 80, oil: 45 }, ['Cook the rice and let it cool. Yesterday\'s rice is the best.', 'Fry small chicken cubes, take them out. Scramble the eggs, take them out.', 'Rice in a very hot pan, vegetables, soy sauce, everything back in.'], 'Fry it again, add a fresh egg on top.'],
-    ['Oven fish + potatoes', '40 min', { 'white fish, frozen': 1500, potatoes: 1500, cabbage: 500, carrots: 200, lemon: 1, oil: 60, 'plain yogurt': 200 }, ['Potato slices with oil and salt, oven 425 °F (220 °C), 20 min.', 'Dry fish on top, oil, paprika, lemon. 15 min more, to 70 °C inside.', 'Cabbage salad. Sauce: yogurt, dill, garlic.'], 'Fish in a tortilla with cabbage and sauce.'],
-    ['Potato omelette', '40 min', { eggs: 18, potatoes: 1200, onions: 2, oil: 45, 'cottage cheese': 600, tomatoes: 400, cucumber: 300 }, ['Fry thin potato slices and onion on low heat until soft, 15 min.', 'Mix with the beaten eggs and salt. Back in the pan, lid on, 10 min, then turn it with a plate.', 'With cottage cheese, tomato and cucumber.'], 'Cold in bread, or warm.'],
-    ['Tuna pasta bake', '40 min', { 'light tuna': 6, pasta: 500, 'canned tomatoes': 1, cheddar: 200, onions: 1, 'frozen spinach': 300 }, ['Cook the pasta 2 min short.', 'Fry the onion, add tomatoes, spinach, tuna, oregano.', 'Mix, cheddar on top, oven 400 °F (200 °C), 15 min.'], 'Oven or pan, then the edges get crisp.'],
-    ['Salmon bowl with avocado', '25 min, costs more', { 'salmon or trout': 1100, rice: 560, avocado: 3, cucumber: 400, carrots: 200, 'soy sauce': 80 }, ['Cook the rice. Salt the fish, pan or oven, to 70 °C inside.', 'Bowl: rice, fish, cucumber, carrot, avocado, soy sauce, lemon.'], 'Cold fish is good too. Cut the avocado fresh.']]]
+    ['Beef patties + mashed potatoes', '45 min', { 'lean ground beef': 650, eggs: 1, onions: .5, bread: 2, potatoes: 800, milk: 120, butter: 15, cabbage: 300 }, ['Beef, egg, grated onion, bread soaked in milk, salt, pepper. Shape 8 patties.', 'Fry 4 min per side in a little oil, to 71 °C inside.', 'Mash the potatoes with milk and butter. Cabbage salad next to it.'], 'Patty on bread with cucumber, or with fresh fried potatoes.'],
+    ['Bolognese', '40 min', { 'lean ground beef': 600, 'canned tomatoes': .5, onions: 1, carrots: 150, pasta: 300, oil: 8 }, ['Fry the beef until really brown. Onion, carrot and garlic in.', 'Tomatoes, salt, oregano. 20 min on low heat.', 'Cook only the pasta you eat now.'], 'Same sauce over potatoes, a little cheese on top.'],
+    ['Beef stew with potatoes', '2 h, 15 of work', { 'stewing beef': 650, potatoes: 700, carrots: 250, onions: 1, 'tomato paste': 50, oil: 15 }, ['Brown the beef in 2 rounds. Onion and tomato paste in, 2 min.', 'Water to cover, bay leaf, salt. 1 h 15 min on low heat, lid on.', 'Carrots and potatoes in, 30 min more.'], 'Even better the next day.'],
+    ['Lazy cabbage rolls', '45 min', { 'lean ground beef': 600, rice: 200, cabbage: 500, onions: .5, 'canned tomatoes': .5, 'sour cream': 80 }, ['Brown the beef with onion. Cut the cabbage small, in, 10 min.', 'Washed rice, tomatoes, 300 ml water, salt, pepper. Lid on, low heat, 25 min.', 'A spoon of sour cream on top.'], 'Warm it up in the pan until the edges are crisp.'],
+    ['Beef strips with peppers + rice', '30 min', { 'beef round steak': 650, 'bell peppers': 2, onions: 1, rice: 280, 'soy sauce': 40, oil: 22 }, ['Freeze the beef 20 min, then slice it very thin across the grain. The cheap cut gets tender that way.', 'Very hot pan, small rounds, 1-2 min each. Take it out.', 'Onion and peppers 4 min, soy sauce, garlic, beef back in. Rice next to it.'], 'In a tortilla, or over fried potatoes.'],
+    ['Burger bowl with potato wedges', '45 min', { 'lean ground beef': 600, potatoes: 700, tomatoes: 200, cabbage: 250, cheddar: 60, 'plain yogurt': 100, oil: 15 }, ['Potato wedges with oil, salt, paprika. Oven 425 °F (220 °C), 35 min.', 'Fry the beef brown with onion powder, salt and pepper.', 'Bowl: cabbage or lettuce, tomato, pickles, beef, cheddar, wedges. Sauce: yogurt, mustard, a little ketchup.'], 'The same in a tortilla.'],
+    ['Borscht with beef', '1 h 45, 20 of work', { 'stewing beef': 600, beets: 400, potatoes: 500, cabbage: 300, carrots: 150, onions: 1, 'tomato paste': 60, 'sour cream': 100, bread: 4 }, ['Beef in 2 litres of salted water, 1 h on low heat.', 'Fry onion, carrot and grated beets with tomato paste and a spoon of vinegar, 8 min.', 'Potatoes into the pot, 10 min. Then cabbage and the beets, 10 min. Garlic, dill.', 'Sour cream on top, bread next to it.'], 'Better on day 2, the taste needs a night.'],
+    ['Beef chili with corn, no beans', '40 min', { 'lean ground beef': 600, 'canned tomatoes': .5, 'bell peppers': 2, 'frozen corn': 250, onions: 1, rice: 220, 'sour cream': 60 }, ['Fry the beef really brown. Onion and peppers in, 5 min.', 'Chili, cumin, garlic, a small piece of dark chocolate if there is one. Tomatoes, 20 min.', 'Corn for the last 5. Rice and a spoon of sour cream.'], 'On a baked potato, or in a tortilla with cheddar.'],
+    ['Beef and broccoli + rice', '30 min', { 'beef round steak': 650, 'frozen broccoli': 600, 'soy sauce': 60, honey: 15, rice: 280, oil: 22 }, ['Slice half-frozen beef very thin. A spoon of soy sauce and a spoon of starch on it.', 'Very hot pan, 2 rounds, 1-2 min each. Take it out.', 'Broccoli with a splash of water, 4 min. Soy sauce, honey, garlic, beef back in.'], 'Fry it with the rice, all in one pan.'],
+    ['Meatballs in tomato sauce + pasta', '40 min', { 'lean ground beef': 600, eggs: 1, bread: 1, onions: 1, 'canned tomatoes': .5, pasta: 260, parmesan: 30 }, ['Beef, egg, soaked bread, half of the onion, garlic. Shape 20 small balls.', 'Brown them all around, 5 min.', 'Rest of the onion, tomatoes, oregano. Balls in, lid on, 15 min, to 71 °C inside. Parmesan on top.'], 'Meatballs in a bun or over mashed potatoes.'],
+    ['Beef tacos', '25 min', { 'lean ground beef': 600, tortillas: 8, lettuce: 200, tomatoes: 200, cheddar: 80, salsa: 150, avocado: 1 }, ['Fry the beef brown with chili, cumin, garlic, paprika. A splash of water at the end.', 'Warm the tortillas in a dry pan.', 'Everyone fills their own: lettuce, tomato, beef, cheddar, avocado, salsa.'], 'Taco salad: all in a bowl, one toasted tortilla in pieces.'],
+    ["Shepherd's pie", '55 min, 25 of work', { 'lean ground beef': 600, potatoes: 900, 'frozen peas and carrots': 350, onions: 1, 'tomato paste': 50, milk: 100, cheddar: 60 }, ['Boil the potatoes, mash them with milk.', 'Brown the beef and onion. Tomato paste, peas and carrots, a splash of water, 5 min.', 'Beef in a dish, mash and cheddar on top. Oven 425 °F (220 °C), 20 min.'], 'In the oven or pan again, crisp on top.'],
+    ['Buckwheat with beef in gravy', '1 h 30, 15 of work', { 'stewing beef': 650, buckwheat: 280, onions: 1, carrots: 200, 'sour cream': 100, cucumber: 300, oil: 15 }, ['Brown the beef, onion and carrot in. Water to cover, bay leaf, 1 h on low heat.', 'Sour cream and a spoon of flour stirred in, 3 min.', 'Buckwheat: 2 parts water, 15 min, lid on. Fresh cucumber next to it.'], 'Fry the buckwheat, a fried egg on top.'],
+    ['Korean beef bowl', '20 min', { 'lean ground beef': 600, rice: 260, cucumber: 300, carrots: 150, eggs: 4, 'soy sauce': 60, honey: 20 }, ['Cook the rice.', 'Fry the beef until crisp. Garlic, ginger, soy sauce, honey, chili, 2 min.', 'Cucumber and carrot in thin strips with vinegar and salt.', 'Bowl: rice, beef, vegetables, a fried egg.'], 'In lettuce leaves or a tortilla, a fresh egg on top.']]],
+  o: ['Fish, eggs, turkey', 'r', [
+    ['Egg fried rice with chicken', '30 min', { eggs: 5, rice: 280, 'chicken breast': 400, 'frozen peas and carrots': 350, 'soy sauce': 40, oil: 22 }, ['Cook the rice and let it cool. Yesterday\'s rice is the best.', 'Fry small chicken cubes until done, take them out. Scramble the eggs, take them out.', 'Rice in a very hot pan, vegetables, soy sauce, everything back in.'], 'Fry it again, add a fresh egg on top.'],
+    ['Oven fish + potatoes', '40 min', { 'white fish, frozen': 750, potatoes: 750, cabbage: 250, carrots: 100, lemon: .5, oil: 30, 'plain yogurt': 100 }, ['Potato slices with oil and salt, oven 425 °F (220 °C), 20 min.', 'Dry fish on top, oil, paprika, lemon. 15 min more, to 70 °C inside.', 'Cabbage salad. Sauce: yogurt, dill, garlic.'], 'Fish in a tortilla with cabbage and sauce.'],
+    ['Potato omelette', '40 min', { eggs: 9, potatoes: 600, onions: 1, oil: 22, 'cottage cheese': 300, tomatoes: 200, cucumber: 150 }, ['Fry thin potato slices and onion on low heat until soft, 15 min.', 'Mix with the beaten eggs and salt. Back in the pan, lid on, 10 min, then turn it with a plate.', 'With cottage cheese, tomato and cucumber.'], 'Cold in bread, or warm.'],
+    ['Tuna pasta bake', '40 min', { 'light tuna': 3, pasta: 250, 'canned tomatoes': .5, cheddar: 100, onions: .5, 'frozen spinach': 150 }, ['Cook the pasta 2 min short.', 'Fry the onion, add tomatoes, spinach, tuna, oregano.', 'Mix, cheddar on top, oven 400 °F (200 °C), 15 min.'], 'Oven or pan, then the edges get crisp.'],
+    ['Salmon bowl with avocado', '25 min, costs more', { 'salmon or trout': 550, rice: 280, avocado: 1.5, cucumber: 200, carrots: 100, 'soy sauce': 40 }, ['Cook the rice. Salt the fish, pan or oven, to 70 °C inside.', 'Bowl: rice, fish, cucumber, carrot, avocado, soy sauce, lemon.'], 'Cold fish is good too. Cut the avocado fresh.'],
+    ['Garlic shrimp pasta', '20 min', { 'shrimp, frozen': 600, pasta: 300, butter: 30, lemon: .5, 'frozen spinach': 300, parmesan: 30 }, ['Thaw the shrimp in cold water, 10 min. Dry them.', 'Butter, a lot of garlic, chili. Shrimp 2 min per side, until pink all through. Take them out.', 'Spinach, pasta and a ladle of pasta water into the pan. Shrimp back in, lemon, parmesan.'], 'Warm it up gently with a splash of water, the shrimp stay soft.'],
+    ['Fish tacos', '30 min', { 'white fish, frozen': 750, tortillas: 8, cabbage: 300, 'plain yogurt': 150, lemon: 1, avocado: 1, oil: 15 }, ['Dry fish with oil, paprika, cumin, garlic. Oven 425 °F (220 °C), 14 min, to 70 °C inside.', 'Thin cabbage with lemon and salt. Sauce: yogurt, garlic, chili.', 'Warm tortillas: fish, cabbage, avocado, sauce.'], 'As a bowl over the cabbage, the fish cold or warm.'],
+    ['Turkey meatballs + couscous', '35 min', { 'lean ground turkey': 650, eggs: 1, couscous: 240, cucumber: 300, tomatoes: 200, 'plain yogurt': 200, feta: 60, oil: 15 }, ['Turkey, egg, garlic, oregano, cumin, salt. Shape 20 small balls.', 'Tray, oven 425 °F (220 °C), 15 min, to 74 °C inside.', 'Couscous with tomato, cucumber, feta. Yogurt with garlic and lemon.'], 'In a pita with the salad.'],
+    ['Eggs in tomato sauce (shakshuka)', '30 min', { eggs: 10, 'canned tomatoes': 1, 'bell peppers': 2, onions: 1, feta: 100, bread: 8, oil: 15 }, ['Fry the onion and peppers soft, 8 min. Garlic, cumin, paprika.', 'Tomatoes in, 10 min until thick. Put half of the sauce away for tomorrow.', 'Make holes, eggs in, lid on, 6 min until set. Feta on top, toast next to it.'], 'The sauce is ready: warm it up, fresh eggs in, 10 min.'],
+    ['Salmon, sweet potato, broccoli', '40 min, 10 of work, costs more', { 'salmon or trout': 600, 'sweet potatoes': 900, 'frozen broccoli': 500, lemon: .5, oil: 15 }, ['Sweet potato cubes with oil and salt, oven 425 °F (220 °C), 20 min.', 'Fish and broccoli on the same tray, 14 min, to 70 °C inside.', 'Lemon, a little mustard with honey over the fish.'], 'Cold fish in pieces over a salad.'],
+    ['Turkey pasta with cheese', '30 min', { 'lean ground turkey': 600, pasta: 240, 'canned tomatoes': .5, 'bell peppers': 1, 'frozen corn': 150, cheddar: 80 }, ['Fry the turkey brown with onion powder, paprika and chili.', 'Tomatoes, pepper, corn and the raw pasta in, water to cover. Lid on, 12 min, stir often.', 'Cheddar on top, lid on, 2 min.'], 'Oven or pan until the top is crisp.'],
+    ['Salmon cakes + salad', '35 min', { 'canned salmon': 4, potatoes: 700, eggs: 2, onions: .5, lettuce: 200, cucumber: 300, 'plain yogurt': 150, oil: 30 }, ['Boil and mash the potatoes, let them cool a little.', 'Mix with salmon, eggs, onion, dill, pepper. Shape 12 flat cakes.', 'Fry 4 min per side. Salad, yogurt with lemon and dill.'], 'In a bun with cucumber and sauce.'],
+    ['Fish in tomato and peppers + rice', '35 min', { 'white fish, frozen': 750, 'canned tomatoes': .5, 'bell peppers': 2, onions: 1, rice: 260, oil: 22 }, ['Fry onion and peppers, 6 min. Garlic, paprika, tomatoes, 10 min.', 'Fish pieces into the sauce, lid on, 10 min, to 70 °C inside.', 'Lemon, parsley. Rice next to it.'], 'Thin it with water: a fish soup, bread next to it.'],
+    ['Turkey burgers + coleslaw', '30 min', { 'lean ground turkey': 650, 'burger buns': 4, cabbage: 400, carrots: 150, 'plain yogurt': 150, cheddar: 60, tomatoes: 200 }, ['Turkey with garlic, onion powder, salt, a spoon of yogurt. Shape 4 patties.', 'Fry 5 min per side, to 74 °C inside. Cheddar on top.', 'Coleslaw: cabbage, carrot, yogurt, mustard, vinegar.'], 'Patty in pieces over the coleslaw, no bun.']]],
+  s: ['Weekend', 'w', [
+    ['Homemade pizza', '1 h 15, 25 of work', { flour: 380, mozzarella: 200, 'canned tomatoes': .5, 'chicken breast': 350, 'bell peppers': 1, oil: 15 }, ['Dough: flour, 240 ml warm water, 1 spoon of dry yeast, salt, oil. Knead 5 min, rest 45 min.', 'Fry small chicken pieces until done.', 'Two thin trays: tomatoes with garlic and oregano, chicken, peppers, mozzarella.', 'Hottest oven, 475 °F (245 °C), 10-12 min.'], 'Dry pan with a lid, 4 min: crisp again.'],
+    ['Smash burgers + oven fries', '45 min', { 'lean ground beef': 560, 'burger buns': 4, potatoes: 800, cheddar: 80, lettuce: 100, tomatoes: 200, pickles: 100, oil: 22 }, ['Fries: potato sticks, dry, oil, salt. Oven 450 °F (230 °C), 30 min, turn once.', '8 balls of beef. Very hot pan, press them flat, 2 min, turn, cheddar, 1 min, to 71 °C inside.', 'Two thin patties per bun. Sauce: yogurt, mustard, chopped pickles, a little ketchup.'], 'Patties cut up over a salad, or a fresh bun.'],
+    ['Crispy oven chicken + coleslaw', '50 min', { 'boneless chicken thighs': 700, eggs: 1, bread: 4, cabbage: 500, carrots: 150, 'plain yogurt': 200, potatoes: 500, oil: 22 }, ['Thighs in yogurt, salt, paprika, garlic, 15 min.', 'Egg, then coarse dry bread crumbs with oil. Rack or tray, 425 °F (220 °C), 30 min, to 74 °C inside.', 'Potato wedges on a second tray. Coleslaw with yogurt and mustard.'], 'Cold in a wrap with the coleslaw.'],
+    ['Steak, potatoes, salad', '35 min, costs more', { 'sirloin steak': 650, potatoes: 900, butter: 20, lettuce: 200, tomatoes: 200, cucumber: 200, oil: 15 }, ['Boil small potatoes, press them flat, oil, oven 450 °F (230 °C), 20 min.', 'Dry the steak, salt. Very hot pan, 2-4 min per side. Butter and garlic at the end.', 'Rest 5 min, slice it thin. Big salad.'], 'Thin cold slices in a sandwich or salad.'],
+    ['Lazy lasagna', '1 h, 20 of work', { 'lean ground beef': 500, pasta: 240, 'canned tomatoes': 1, 'cottage cheese': 300, mozzarella: 120, onions: 1, 'frozen spinach': 200 }, ['Brown the beef and onion. Garlic, tomatoes, spinach, 10 min.', 'Broken lasagna sheets or short pasta, cooked 3 min short.', 'Layers: pasta, sauce, cottage cheese. Mozzarella on top. Oven 400 °F (200 °C), 25 min.'], 'It cuts better the next day.'],
+    ['Chicken ramen at home', '40 min', { 'chicken breast': 550, pasta: 260, eggs: 4, 'frozen spinach': 200, carrots: 150, 'soy sauce': 60, oil: 15 }, ['Broth: 1.5 litres of stock, soy sauce, garlic, ginger. Chicken in, 18 min, to 74 °C inside. Slice it.', 'Eggs 7 min, then cold water.', 'Thin spaghetti with a small spoon of baking soda in the water tastes like ramen.', 'Bowl: noodles, broth, chicken, spinach, carrot, half eggs, chili oil.'], 'Keep noodles and broth apart, then it is as good as new.'],
+    ['Beef kebabs + rice', '40 min', { 'lean ground beef': 650, rice: 240, onions: 1, tomatoes: 400, cucumber: 200, 'plain yogurt': 200, oil: 8 }, ['Beef with grated onion (squeezed dry), garlic, cumin, paprika, salt. Shape 8 long ones.', 'Tray under the grill or a hot pan, 10-12 min, to 71 °C inside. Tomato halves next to them.', 'Rice, cucumber with yogurt and garlic.'], 'In a pita with cucumber and sauce.'],
+    ['Beef plov', '1 h 30, 25 of work', { 'stewing beef': 600, rice: 300, carrots: 500, onions: 2, oil: 30 }, ['Brown the beef in oil. Onion in, then thick carrot sticks, 5 min.', 'Cumin, salt, water to cover, 45 min on low heat.', 'Washed rice on top, a whole garlic in the middle, hot water 1.5 cm over it. Lid on, 25 min. Do not stir.'], 'Warm it up with a spoon of water. Tomato and onion salad.'],
+    ['Greek lemon chicken + potatoes', '1 h, 10 of work', { 'boneless chicken thighs': 700, potatoes: 900, lemon: 1, feta: 60, cucumber: 300, tomatoes: 200, oil: 22 }, ['Potato wedges with lemon, oregano, garlic, oil and a cup of stock. Oven 425 °F (220 °C), 20 min.', 'Thighs on top, 30 min more, to 74 °C inside.', 'Salad: cucumber, tomato, feta.'], 'Pan until the potatoes are crisp, fresh salad.'],
+    ['Loaded baked potatoes', '1 h, 15 of work', { potatoes: 1200, 'lean ground beef': 500, cheddar: 80, 'sour cream': 80, 'frozen broccoli': 400 }, ['Whole potatoes with a little oil and salt. Oven 425 °F (220 °C), 50 min.', 'Fry the beef brown with garlic, paprika, chili.', 'Open the potatoes: beef, broccoli, cheddar, 5 min back in the oven. Sour cream.'], 'Cut in pieces and fried in the pan.'],
+    ['Fish and chips from the oven', '50 min', { 'white fish, frozen': 750, potatoes: 900, eggs: 1, bread: 3, 'frozen peas and carrots': 350, 'plain yogurt': 150, pickles: 60, oil: 30 }, ['Potato sticks, dry, oil, salt. Oven 450 °F (230 °C), 15 min.', 'Dry fish: egg, then crumbs of dry bread with oil. On a second tray, 15 min, to 70 °C inside.', 'Peas in the microwave. Sauce: yogurt, chopped pickles, lemon.'], 'Fish in a bun with pickles and sauce.']]]
 };
-const BREAK = [
-  ['Yogurt bowl', '1 min', { 'Greek yogurt': 200, oats: 40, banana: 1 }, 'Yogurt, dry oats, sliced banana. Done.'],
-  ['Eggs from the microwave on toast', '3 min', { eggs: 3, bread: 1 }, 'Beat the eggs in a big mug with a pinch of salt. 1 min, stir, then 20-30 sec more until set. Toast at the same time.'],
-  ['Protein shake with banana', '2 min', { 'protein powder': 1, milk: 300, banana: 1 }, 'Shake or blend. You can drink it on the way.'],
-  ['Cottage cheese + avocado toast', '2 min', { 'cottage cheese': 200, bread: 1, avocado: .5 }, 'Toast, avocado, cottage cheese, salt and pepper.'],
-  ['Oats from the fridge', '0 min, made the evening before', { oats: 50, milk: 200, 'Greek yogurt': 100, 'frozen berries': 80 }, 'In the evening: mix all in a jar, into the fridge. In the morning: open and eat. Make 2 days at once.'],
-  ['Boiled eggs + avocado toast', '2 min, eggs from the fridge', { eggs: 2, bread: 1, avocado: .5 }, 'Boil 8 eggs at once (10 min) while something else cooks: both of you, 2 days.']
+// Lunch for both, 5-12 minutes: [name, time, what for 2 plates, steps].
+const LUNCH = [
+  ['Tuna melt', '8 min', { 'light tuna': 2, bread: 4, cheddar: 60, 'plain yogurt': 60, cucumber: 200 }, ['Tuna with yogurt, mustard, pepper. On bread, cheddar on top.', 'Oven grill or a pan with a lid, 4 min. Cucumber next to it.']],
+  ['Chicken Caesar wrap', '12 min', { 'chicken breast': 300, tortillas: 4, parmesan: 30, 'plain yogurt': 80, lettuce: 150 }, ['Fry thin chicken strips, 7 min, until done.', 'Sauce: yogurt, garlic, lemon, mustard. Lettuce, chicken, parmesan, roll.']],
+  ['Egg salad sandwich', '5 min, eggs boiled before', { eggs: 6, bread: 4, 'plain yogurt': 80, cucumber: 200 }, ['Mash the boiled eggs with yogurt, mustard, salt, pepper.', 'On bread with cucumber.']],
+  ['Cottage cheese bowl', '5 min', { 'cottage cheese': 400, eggs: 4, avocado: 1, tomatoes: 300, bread: 2 }, ['Boiled or fried eggs, tomato, half an avocado each, cottage cheese.', 'Salt, pepper, chili flakes. Toast.']],
+  ['Turkey sandwich + apple', '5 min', { 'turkey slices': 240, bread: 4, cheddar: 40, tomatoes: 200, lettuce: 100, apples: 2 }, ['Mustard on the bread, turkey, thin cheddar, tomato, lettuce.', 'Good to take along. An apple each.']],
+  ['Cold tuna pasta salad', '12 min', { 'light tuna': 2, pasta: 160, cucumber: 200, tomatoes: 200, 'frozen corn': 100, 'plain yogurt': 100 }, ['Cook the pasta, rinse it cold.', 'Tuna, vegetables, corn, yogurt with mustard. Good to take along.']],
+  ['Couscous salad, feta, tuna', '8 min', { couscous: 140, feta: 80, 'light tuna': 1, cucumber: 200, tomatoes: 200, lemon: .5 }, ['Couscous with the same amount of boiling water, 5 min.', 'Everything in, lemon, oregano, pepper.']],
+  ['Turkey quesadilla', '8 min', { tortillas: 4, 'turkey slices': 200, cheddar: 60, salsa: 100, lettuce: 100 }, ['Half a tortilla: turkey, cheddar, a little salsa. Fold.', 'Dry pan, 2 min per side. Salad and salsa.']],
+  ['Spinach and feta omelette', '10 min', { eggs: 6, 'frozen spinach': 200, feta: 60, bread: 4 }, ['Spinach in the pan until the water is gone.', 'Beaten eggs over it, feta, lid on, 4 min until set. Toast.']],
+  ['Salmon and avocado toast', '5 min', { 'canned salmon': 2, avocado: 1, bread: 4, lemon: .5 }, ['Mash the avocado with lemon and salt, on toast.', 'Salmon, pepper, chili on top.']],
+  ['Eggs on fried rice', '12 min', { rice: 150, eggs: 6, 'frozen peas and carrots': 250, 'soy sauce': 20, oil: 8 }, ['Leftover rice is the best. Fry it hot with the vegetables and soy sauce.', 'Fry the eggs, 3 each. One of them can go into the rice.']],
+  ['Pita pizza', '12 min', { pita: 4, mozzarella: 100, 'tomato paste': 60, 'turkey slices': 120, 'bell peppers': 1 }, ['Tomato paste with a little water, garlic, oregano on the pita.', 'Turkey, pepper, mozzarella. Oven 425 °F (220 °C), 8 min.']],
+  ['Chicken pita with feta', '12 min', { 'chicken breast': 350, pita: 2, 'plain yogurt': 100, cucumber: 200, tomatoes: 150, feta: 50 }, ['Fry thin chicken strips with oregano and garlic, 7 min, until done.', 'Warm pita: chicken, cucumber, tomato, feta, yogurt.']],
+  ['Shrimp noodles', '12 min', { 'shrimp, frozen': 350, pasta: 160, 'frozen broccoli': 250, 'soy sauce': 30, oil: 8 }, ['Thin pasta and broccoli in one pot.', 'Shrimp with garlic and chili, 2 min per side, until pink all through. Mix with soy sauce.']],
+  ['Loaded sweet potato', '10 min, microwave', { 'sweet potatoes': 700, 'cottage cheese': 300, cheddar: 40, 'frozen corn': 100 }, ['Prick the potatoes, microwave 7-8 min until soft.', 'Open them: cottage cheese, corn, cheddar, chili.']],
+  ['Big chopped salad with chicken', '12 min', { 'chicken breast': 350, lettuce: 250, avocado: 1, 'frozen corn': 150, feta: 50, bread: 2 }, ['Fry the chicken cubes with paprika until done.', 'Chop everything small. Lemon, mustard, salt. Toast in cubes on top.']],
+  ['Tomato soup + grilled cheese', '12 min', { 'canned tomatoes': .5, milk: 200, bread: 4, cheddar: 90, 'turkey slices': 100 }, ['Tomatoes, garlic, basil, 6 min, blend, a splash of milk.', 'Bread, cheddar, turkey, bread. Pan, 3 min per side.']],
+  ['Egg burrito', '8 min', { tortillas: 4, eggs: 5, cheddar: 40, salsa: 100, 'bell peppers': 1 }, ['Scramble the eggs with the pepper.', 'Into the tortillas with cheddar and salsa. Roll, 1 min in the dry pan.']],
+  ['Buckwheat, egg, cottage cheese', '12 min', { buckwheat: 140, eggs: 4, 'cottage cheese': 250, cucumber: 250 }, ['Buckwheat in 2 parts of water, 12 min, lid on. Or from yesterday.', 'Fried or boiled eggs, cottage cheese, cucumber, dill.']],
+  ['Tuna rice bowl', '10 min', { rice: 140, 'light tuna': 2, cucumber: 200, avocado: 1, 'soy sauce': 20 }, ['Rice from yesterday, or cook it.', 'Tuna with a little yogurt and chili, cucumber, avocado, soy sauce.']],
+  ['Curry chicken sandwich', '12 min', { 'chicken breast': 320, bread: 4, 'plain yogurt': 100, apples: 1, lettuce: 100 }, ['Small chicken cubes, 7 min in the pan, until done.', 'Yogurt, curry powder, apple in tiny cubes, chicken. On bread with lettuce.']]
 ];
+// Breakfast, one plate each, 1-3 minutes: [name, time, what, steps].
+const BREAK = [
+  ['Yogurt bowl', '1 min', { 'Greek yogurt': 200, oats: 40, banana: 1 }, ['Yogurt, dry oats, sliced banana. Done.']],
+  ['Eggs from the microwave on toast', '3 min', { eggs: 3, bread: 1 }, ['Beat the eggs in a big mug with a pinch of salt. 1 min, stir, then 20-30 sec more until set. Toast at the same time.']],
+  ['Protein shake with banana', '2 min', { 'protein powder': 1, milk: 300, banana: 1 }, ['Shake or blend. You can drink it on the way.']],
+  ['Cottage cheese + avocado toast', '2 min', { 'cottage cheese': 200, bread: 1, avocado: .5 }, ['Toast, avocado, cottage cheese, salt and pepper.']],
+  ['Oats from the fridge', '0 min, made the evening before', { oats: 50, milk: 200, 'Greek yogurt': 100, 'frozen berries': 80 }, ['In the evening: mix all in a jar, into the fridge. In the morning: open and eat.']],
+  ['Boiled eggs + avocado toast', '2 min, eggs from the fridge', { eggs: 2, bread: 1, avocado: .5 }, ['Boil the eggs (10 min) while something else cooks the day before.']],
+  ['Berry smoothie', '2 min', { 'Greek yogurt': 200, milk: 200, 'frozen berries': 120, oats: 30 }, ['All in the blender. Thick? A little more milk.']],
+  ['Peanut butter toast + milk', '2 min', { bread: 2, 'peanut butter': 20, banana: .5, milk: 250 }, ['Toast, a thin layer of peanut butter, banana slices. A glass of milk.']],
+  ['Breakfast wrap', '3 min', { tortillas: 1, eggs: 2, cheddar: 20, salsa: 30 }, ['Eggs in a mug, 1 min in the microwave, stir, 20-30 sec more until set. Into the tortilla with cheddar and salsa.']],
+  ['Cottage cheese, berries, nuts', '1 min', { 'cottage cheese': 250, 'frozen berries': 100, honey: 10, nuts: 10 }, ['Berries 40 sec in the microwave, over the cottage cheese. Honey, nuts.']],
+  ['Turkey and cheese toast', '3 min', { bread: 2, 'turkey slices': 80, cheddar: 20, tomatoes: 80 }, ['Toast, turkey, thin cheddar, tomato.']],
+  ['Hot oats with apple', '3 min', { oats: 40, milk: 200, apples: 1, 'protein powder': .5 }, ['Oats, milk and apple pieces, 2 min in the microwave. Then stir in the protein powder and cinnamon.']],
+  ['Apple pie yogurt', '1 min', { 'Greek yogurt': 250, 'peanut butter': 15, apples: 1 }, ['Apple in small pieces, yogurt, peanut butter, cinnamon.']],
+  ['Egg and feta pita', '3 min', { pita: 1, eggs: 2, feta: 20, cucumber: 80 }, ['Eggs in a mug, 1 min in the microwave, stir, 20-30 sec more until set. In the pita with feta and cucumber.']]
+];
+// Snacks, one portion. The app picks 1-3 that fill what is left of the day.
+const SNACK = [
+  ['Protein shake with milk', { 'protein powder': 1, milk: 250 }], ['Greek yogurt with berries', { 'Greek yogurt': 200, 'frozen berries': 80 }], ['Apple with peanut butter', { apples: 1, 'peanut butter': 15 }], ['Cottage cheese with tomato', { 'cottage cheese': 200, tomatoes: 100 }], ['2 boiled eggs', { eggs: 2 }], ['Banana', { banana: 1 }], ['Apple with cheddar', { apples: 1, cheddar: 25 }],
+  ['Big bowl of popcorn', { 'popcorn kernels': 30, oil: 4 }], ['Orange + 20 g dark chocolate', { oranges: 1, 'dark chocolate': 20 }], ['Handful of nuts (25 g)', { nuts: 25 }], ['Carrot sticks with yogurt dip', { carrots: 150, 'Greek yogurt': 100 }], ['Turkey and cheese rolls', { 'turkey slices': 80, cheddar: 15 }], ['Protein shake with water', { 'protein powder': 1 }], ['Toast with cottage cheese', { bread: 1, 'cottage cheese': 100 }]
+];
+// Not in the plan, one tap: [name, about kcal, about g protein]. Usual sizes.
+const EXTRA = [['Coffee with cream + sugar', 150, 2], ['Pop, 1 can', 140, 0], ['Juice, 1 glass', 110, 1], ['Beer, 1 can', 150, 1], ['Wine, 1 glass', 125, 0], ['Banana or apple', 100, 1], ['Handful of nuts', 180, 6], ['Protein shake', 120, 24], ['Bread with butter', 150, 3], ['Slice of cheese', 100, 6], ['Cookie, big', 200, 2], ['Donut', 270, 4], ['Chocolate bar', 240, 3], ['Ice cream, 2 scoops', 280, 5], ['Chips, small bag', 220, 3], ['Fries, medium', 350, 4], ['Pizza, 1 slice', 290, 12], ['Burger', 550, 27], ['Shawarma wrap', 650, 35], ['Sushi, 8 pieces', 350, 12]];
+// The order they come in: new ones first, and rice / potatoes / pasta / bread change within a week.
+const ROT = { c: [2, 9, 13, 16, 12, 8, 15, 10, 11, 4, 7, 0, 6, 1, 14, 5, 3], b: [4, 12, 9, 13, 7, 0, 8, 6, 11, 5, 10, 1, 3, 2], o: [3, 12, 11, 8, 9, 5, 7, 6, 13, 0, 1, 4, 2, 10], s: [3, 8, 7, 1, 4, 0, 2, 10, 6, 9, 5], l: [4, 15, 11, 2, 13, 18, 0, 12, 19, 8, 1, 14, 5, 3, 7, 16, 6, 17, 10, 9, 20], break: [6, 8, 9, 3, 12, 10, 2, 13, 0, 1, 7, 4, 5, 11] };
+const FOOD = { c: DISH.c[2], b: DISH.b[2], o: DISH.o[2], s: DISH.s[2], l: LUNCH, break: BREAK };
+const COOK = { Mon: 'c', Tue: 'c', Wed: 'b', Thu: 'b', Fri: 'o', Sat: 'o', Sun: 's' }, NTH = { Tue: 1, Thu: 1, Sat: 1 }; // NTH = the second evening of the same pot
 const grams = (n, q) => FI[n][2] ? q * FI[n][2] : q;
 const energy = (b) => Object.entries(b).reduce((s, [n, q]) => [s[0] + grams(n, q) * FI[n][0] / 100, s[1] + grams(n, q) * FI[n][1] / 100], [0, 0]);
-const PART = { r: 1.15, m: .85 }; // the same pot: Roman a bigger plate, Mariia a smaller one
-const amount = (n, q) => FI[n][2] ? (q === .5 ? 'half an' : Math.ceil(q)) + (FI[n][3] ? ' ' + FI[n][3] + (q > 1 ? 's' : '') + ' of' : '') + ' ' + (FI[n][3] ? n.replace('canned ', '') : q <= 1 ? n.replace(/s$/, '') : n.replace(/([^s])$/, '$1s')) : n === 'oil' ? 'oil, ' + Math.round(q / 15) + ' spoon' + (q > 15 ? 's' : '') : /milk|soy/.test(n) ? q + ' ml ' + n : (q >= 1000 ? q / 1000 + ' kg ' : q + ' g ') + n;
+const plus = (...l) => l.reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+const amount = (n, q) => {
+  const [, , g, pc] = FI[n], half = q % 1 ? '½' : '', num = (Math.floor(q) || '') + half;
+  if (g) return pc ? num + ' ' + pc + (q > 1 ? 's' : '') + ' of ' + n.replace('canned ', '') : num + ' ' + (q <= 1 ? n.replace(/^(.*[^s])s$/, '$1') : n.replace(/([^s])$/, '$1s'));
+  return n === 'oil' ? 'oil, ' + Math.max(1, Math.round(q / 15)) + ' spoon' + (q > 22 ? 's' : '') : (/milk|soy/.test(n) ? q + ' ml ' : q >= 1000 ? +(q / 1000).toFixed(2) + ' kg ' : q + ' g ') + n;
+};
 // The same amount for the shopping list, name first: "Milk", "500 ml".
-const qty = (n, q) => FI[n][3] ? Math.ceil(q) + ' ' + FI[n][3] + (Math.ceil(q) > 1 ? 's' : '') : FI[n][2] ? String(Math.ceil(q)) : /milk|soy/.test(n) ? q + ' ml' : q >= 1000 ? q / 1000 + ' kg' : q + ' g';
-const foodPick = (k, w = tw) => k === 'break' ? pick('r', tw, td, 'food break', BREAK.length, Math.round((today - START) / 864e5) % BREAK.length) : pick('r', w, 'Mon', 'food ' + k, DISH[k][2].length, (w - 1) % DISH[k][2].length);
+const qty = (n, q) => FI[n][3] ? Math.ceil(q) + ' ' + FI[n][3] + (Math.ceil(q) > 1 ? 's' : '') : FI[n][2] ? String(Math.ceil(q)) : /milk|soy/.test(n) ? Math.ceil(q / 10) * 10 + ' ml' : q >= 1000 ? Math.ceil(q / 100) / 10 + ' kg' : Math.ceil(q / 10) * 10 + ' g';
+// ---- Everything about food is saved like the arrow picks (swKey), so it syncs to both phones by itself. Dishes are shared (key of Roman), target, snack, ticks and weight are per person.
+const FSLOT = { l: 'food lunch' }, foodKey = (k, w, d) => swKey('r', w, /^[cbos]$/.test(k) ? 'Mon' : d, FSLOT[k] || 'food ' + k), noKey = (k, i) => swKey('r', 1, 'Mon', 'no ' + k + i);
+function foodPick(k, w = tw, d = td) {
+  const L = FOOD[k], R = ROT[k], di = DAYS.indexOf(d), from = k === 'break' ? (w - 1) * 7 + di : k === 'l' ? (w - 1) * 6 + di : w - 1;
+  let ord = R.map((_, x) => R[(from + x) % R.length]); const ok = ord.filter((i) => !ticks[noKey(k, i)]); if (ok.length) ord = ok;
+  const key = foodKey(k, w, d), v = ticks[key], i = v && v <= L.length ? v - 1 : ord[0];
+  return { k, w, d, key, i, v: L[i], n: L.length, next: ord[(ord.indexOf(i) + 1) % ord.length] };
+}
+// ---- the daily target. Own numbers only on the phones and in the private sheet, never in this file (the page is public).
+const tKey = (p, f) => swKey(p, 1, 'Mon', 't ' + f), tget = (p, f) => ticks[tKey(p, f)] || 0, GOALS = [0, .25, .5, .75];
+const target = (p) => tget(p, 'kcal'), wdOf = (t) => { const i = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - START) / 864e5); return i < 0 ? null : [Math.floor(i / 7) + 1, DAYS[i % 7]]; };
+function weights(p) { // [[day number, kg]]: typed in here + for Roman the ones from Home Assistant
+  const o = {}; if (p === 'r') for (const [d, kg] of gym.weight) o[Math.round((dateMs(d) - 432e5 - START) / 864e5)] = kg;
+  for (const k in ticks) { const m = k[0] === p && k.endsWith(':swap kg') && k.match(/^[rm](\d+)([A-Z][a-z]{2})/); if (m) o[(m[1] - 1) * 7 + DAYS.indexOf(m[2])] = ticks[k] / 10; }
+  return Object.entries(o).map(([d, kg]) => [+d, kg]).sort((a, b) => a[0] - b[0]);
+}
+// Mifflin-St Jeor x 1.45 (gym 3-4 times a week), 1 kg = 7700 kcal. Never under what the body burns at rest, never under 1500 / 1200.
+function calc(o) {
+  const age = today.getFullYear() - o.born, bmr = 10 * o.kg + 6.25 * o.cm - 5 * age + (o.sex === 1 ? 5 : -161), bmi = o.kg / (o.cm / 100) ** 2;
+  const goal = bmi < 20 ? 0 : o.goal, low = Math.ceil(Math.max(bmr, o.sex === 1 ? 1500 : 1200) / 50) * 50, k = Math.round((bmr * 1.45 - goal * 1100) / 50) * 50;
+  return { kcal: Math.max(low, k), low, thin: bmi < 20 && o.goal > 0, floor: k < low };
+}
+const protein = (p) => { const l = weights(p), kg = l.length ? l[l.length - 1][1] : 0, cm = tget(p, 'cm') / 100; return kg && cm ? Math.round(1.6 * Math.min(kg, 27 * cm * cm) / 5) * 5 : 0; };
+const lowOf = (p) => { const l = weights(p); return l.length && tget(p, 'cm') ? calc({ sex: tget(p, 'sex'), born: tget(p, 'born'), cm: tget(p, 'cm'), kg: l[l.length - 1][1], goal: 0 }).low : 1500; };
+// The pot is made as big as both targets need, then split: Roman the bigger plate.
+function plates() {
+  let r = target('r'), m = target('m'); if (!r && !m) return { r: .575, m: .425, sum: 0 };
+  r = r || m * 1.35; m = m || r / 1.35; const a = Math.min(.65, Math.max(.4, r / (r + m))); return { r: a, m: 1 - a, sum: r + m };
+}
+function pot(v, share, P = plates()) { // share = which part of the day this pot is for both of you
+  const e = energy(v[2])[0], f = P.sum ? Math.min(1.3, Math.max(.8, P.sum * share / e)) : 1, o = {};
+  for (const n in v[2]) { const q = v[2][n] * f; o[n] = FI[n][2] ? (v[2][n] >= 2 ? Math.max(1, Math.round(q)) : Math.max(.5, Math.round(q * 2) / 2)) : q < 200 ? Math.max(5, Math.round(q / 5) * 5) : Math.round(q / 50) * 50; }
+  return o;
+}
+const DIN = .68, LUN = .29; // dinner: 34% of the day, two evenings
+const SE = SNACK.map((x) => energy(x[1])), SETS = []; for (let a = 0; a < SNACK.length; a++) { SETS.push([a]); for (let b = a + 1; b < SNACK.length; b++) { SETS.push([a, b]); for (let c = b + 1; c < SNACK.length; c++) SETS.push([a, b, c]); } }
+const SETE = SETS.map((s) => plus(...s.map((i) => SE[i])));
+function snacks(p, w, d, left, prot) { // the best sets for what is left of the day; another mix every day
+  if (left < 90) return null;
+  const day = (w - 1) * 7 + DAYS.indexOf(d), mood = SNACK.map((_, i) => ((day * 7 + i * 5 + (p === 'm' ? 3 : 0)) * 31 % 14) * 6);
+  const best = SETS.map((s, n) => [n, Math.abs(SETE[n][0] - left) + Math.max(0, SETE[n][0] - left) + Math.max(0, prot - SETE[n][1]) * 4 + s.reduce((x, i) => x + mood[i], 0) + s.length * 15 + (s.includes(0) && s.includes(12) ? 500 : 0)]).sort((a, b) => a[1] - b[1]).slice(0, 8);
+  const key = swKey(p, w, d, 'food snack'), v = ticks[key], pos = v && v <= 8 ? v - 1 : 0, n = best[pos][0];
+  return { key, next: (pos + 1) % 8, set: SETS[n], e: SETE[n] };
+}
+function dayPlan(p, w, d) {
+  const P = plates(), part = (b, n) => energy(b).map((x) => x * P[p] / n), T = target(p);
+  const bk = foodPick('break', w, d), dn = foodPick(COOK[d], w, d), left = d === 'Mon' && w > 2, ln = left ? foodPick('s', w - 1, 'Sun') : foodPick('l', w, d);
+  const B = { sw: bk, v: bk.v, b: bk.v[2], e: energy(bk.v[2]) }, db = pot(dn.v, DIN, P), D = { sw: dn, v: dn.v, b: db, e: part(db, 2), second: !!NTH[d] };
+  const lb = left ? pot(ln.v, DIN, P) : pot(ln.v, LUN, P), L = { sw: ln, v: ln.v, b: lb, e: part(lb, left ? 2 : 1), left };
+  const m = plus(B.e, L.e, D.e), s = snacks(p, w, d, T ? T - m[0] : 220, T ? protein(p) - m[1] : 0), S = s ? { ...s, e: s.e } : null;
+  return { B, L, D, S, sum: S ? plus(m, S.e) : m };
+}
+// ---- eaten: one number per person and day = which meals are ticked (B L D S) + extras + the meals' own kcal and protein that day, so a later change of the plan never changes the past.
+const MEALS = ['B', 'L', 'D', 'S'], ateKey = (p, w, d) => swKey(p, w, d, 'ate');
+function ate(p, w, d) {
+  let v = ticks[ateKey(p, w, d)] || 0; const cut = (n) => { const x = v % n; v = (v - x) / n; return x; };
+  const mask = cut(32), xk = cut(8192), xp = cut(512), mk = cut(8192), mp = v;
+  return { mask, xk, xp, k: xk + mk, p: xp + mp, on: (m) => !!(mask & 1 << MEALS.indexOf(m)) };
+}
+function setAte(p, w, d, mask, xk, xp) {
+  const pl = dayPlan(p, w, d), m = plus(...MEALS.filter((x, i) => mask & 1 << i && pl[x]).map((x) => pl[x].e)), cl = (n, top) => Math.min(top, Math.max(0, Math.round(n)));
+  const v = mask + 32 * (cl(xk, 8191) + 8192 * (cl(xp, 511) + 512 * (cl(m[0], 8191) + 8192 * cl(m[1], 511))));
+  if (v) ticks[ateKey(p, w, d)] = v; else delete ticks[ateKey(p, w, d)];
+}
+function foodSet(ch, msg) { // change something, keep today's sum right for both, Undo in the message
+  const old = { ...ticks }; ch();
+  for (const p of ['r', 'm']) { const a = ate(p, tw, td); if (a.mask) setAte(p, tw, td, a.mask, a.xk, a.xp); }
+  save(); render();
+  if (msg) { const now = { ...ticks }; toast(msg, () => { for (const k of new Set([...Object.keys(old), ...Object.keys(now)])) if (old[k] !== now[k]) { if (old[k]) ticks[k] = old[k]; else delete ticks[k]; } save(); render(); }); }
+}
+// ---- every 2 weeks: is the weight going the right way? Compares 7-day averages, small steps only.
+function checkIn(p) {
+  const T = target(p), at = tget(p, 'at'), i = Math.round((today - START) / 864e5); if (!T || i - at < 14) return null;
+  const W = weights(p), avg = (e) => { const l = W.filter((x) => x[0] <= e && x[0] > e - 7); return l.length >= 3 ? l.reduce((n, x) => n + x[1], 0) / l.length : 0; }, a = avg(i), b = avg(i - 14); if (!a || !b) return null;
+  const rate = (a - b) / 2, goal = GOALS[tget(p, 'goal') - 1] || 0, days = []; for (let n = 1; n <= 14; n++) { const t = new Date(today); t.setDate(t.getDate() - n); const x = wdOf(t); if (x) { const e = ate(p, ...x); if (e.k > T * .6) days.push(e.k); } }
+  const eaten = days.length ? days.reduce((n, x) => n + x, 0) / days.length : 0, txt = (rate > 0 ? '+' : rate < 0 ? '−' : '') + Math.abs(rate).toFixed(1) + ' kg a week';
+  const to = Math.max(lowOf(p), Math.round((T + Math.max(-150, Math.min(150, -(rate + goal) * 550))) / 50) * 50);
+  if (to < T && days.length < 8) return { txt, why: 'Only ' + days.length + ' of the last 14 days are ticked, so the target stays. Tick your meals, then it can be adjusted.' };
+  if (to < T && eaten > T + 150) return { txt, why: 'You ate about ' + Math.round((eaten - T) / 10) * 10 + ' kcal a day more than the target, so the target stays. Hit it first.' };
+  if (Math.abs(to - T) < 50) return { txt, why: goal ? 'The goal is −' + goal + ' kg a week. The target stays.' : 'The target stays.' };
+  return { txt, to, why: 'The goal is ' + (goal ? '−' + goal + ' kg a week' : 'to keep the weight') + '. ' + (to > T ? 'Eat a little more: ' : 'A little less: ') + n0(to) + ' kcal a day instead of ' + n0(T) + '.' };
+}
+const n0 = (x) => Math.round(x).toLocaleString('en-US'), n10 = (x) => n0(Math.round(x / 10) * 10);
 // ---- Shopping list (Dec 25): one list for both phones and Home Assistant (its Shopping list = Groceries on the iPhone). The Google script joins them; without login the ticks stay on this phone.
 // First tick what is at home, then the button puts only the rest into Groceries. After that a tick here = a tick there.
 // it = the script's list [{i, n, q, d ticked, t when, a in Groceries}], ed = not sent yet {id: [ticked, when, 1 = add to Groceries / 0 = undo]}. id = "week:food", or "u:..." for what is in Groceries but not in these dishes.
 let shop = { w: 0, it: [], ed: {} }; try { shop = Object.assign(shop, JSON.parse(localStorage.getItem('gym-shop') || '{}')); } catch (e) {}
 const saveShop = () => { try { localStorage.setItem('gym-shop', JSON.stringify(shop)); } catch (e) {} };
-function shopNeed(w) {
-  const all = {}; let at = 0;
-  for (const k of ['c', 'b', 'o']) { const sw = foodPick(k, w), b = DISH[k][2][sw.i][2], x = tk[swKey('r', w, 'Mon', 'food ' + k)]; if (x) at = Math.max(at, x[1]); for (const n in b) all[n] = (all[n] || 0) + b[n]; }
+function shopNeed(w) { // a whole week for both: 4 pots, 6 lunches, breakfasts and snacks. at = when something about it was last changed, the newest choice wins.
+  const all = {}, seen = (k) => { const x = tk[k]; if (x) at = Math.max(at, x[1]); }, add = (b, f = 1) => { for (const n in b) all[n] = (all[n] || 0) + b[n] * f; }; let at = FOOD_AT;
+  const P = plates(); for (const p of ['r', 'm']) for (const f of ['kcal', 'cm']) seen(tKey(p, f)); for (const k in tk) if (k.includes(':swap no ')) seen(k);
+  for (const d of ['Mon', 'Wed', 'Fri', 'Sun']) { const s = foodPick(COOK[d], w, d); seen(s.key); add(pot(s.v, DIN, P)); }
+  for (const d of DAYS) {
+    const b = foodPick('break', w, d); seen(b.key); add(b.v[2], 2);
+    if (d !== 'Mon' || w < 3) { const l = foodPick('l', w, d); seen(l.key); add(pot(l.v, LUN, P)); }
+    for (const p of ['r', 'm']) { const s = dayPlan(p, w, d).S; if (s) { seen(s.key); for (const i of s.set) add(SNACK[i][1]); } }
+  }
   return { at, l: Object.keys(FI).filter((n) => all[n] && n !== 'oil').map((n) => [n, n[0].toUpperCase() + n.slice(1), qty(n, all[n])]) };
 }
+const FOOD_AT = new Date(2026, 11, 27).getTime(); // the new Food page: its list wins over an older list for the same week
 const shopSend = () => { const want = {}; for (let w = tw; w < tw + 5; w++) want[w] = shopNeed(w); return { want, ed: { ...shop.ed } }; };
 function shopRows() {
   const by = {}; if (shop.w === tw) for (const x of shop.it) by[x.i] = x;
@@ -1192,23 +1386,93 @@ function applyShop(o, sent) {
   for (const i in shop.ed) if (!/^[un]:/.test(i) && parseInt(i) !== tw) delete shop.ed[i];
   const was = JSON.stringify([shop.w, shop.it]); shop.w = o.w; shop.it = o.it; saveShop(); return was !== JSON.stringify([shop.w, shop.it]);
 }
+const meter = (v, top, c) => '<div class="bar mt"><i style="width:' + Math.min(100, Math.round(v / top * 100)) + '%;background:' + c + '"></i></div>';
+const foodCan = () => planDate(st.w, st.d) <= today; // a day in the future is only the plan
 function foodHTML() {
-  const arrow = (k, sw) => '<div class="sws"><button class="swp" data-fd="' + k + '" aria-label="Show another one, ' + (sw.pos + 1) + ' of ' + sw.n + '"><b>↻</b>' + (sw.pos + 1) + ' of ' + sw.n + '</button></div>';
-  const num = (a, n) => '<div>' + Math.round(a[0] / 10) * 10 + ' kcal<small>' + n + ' · ' + Math.round(a[1]) + ' g protein</small></div>';
-  const card = (k, col, tag, sw, v, nums, more) => '<div class="step food ph-' + col + '"><div><div class="tag"><span>' + tag + '</span><em>' + v[1] + '</em></div><div class="nm">' + v[0] + '</div>' + arrow(k, sw) + '</div><div class="big n' + nums.length + '">' + nums.join('') + '</div><details data-fo="' + k + '"' + (foodOpen[k] ? ' open' : '') + '><summary>Recipe</summary><div>' + more + '</div></details></div>';
-  const chosen = ['c', 'b', 'o'].map((k) => { const sw = foodPick(k); return [k, sw, DISH[k][2][sw.i]]; });
-  const sb = foodPick('break'), b = BREAK[sb.i];
-  const buy = shopRows(), left = buy.filter((x) => !x.d), togo = left.filter((x) => !x.a); foodBuy = left.map((x) => x.n + (x.q ? ', ' + x.q : ''));
+  const p = st.p, w = st.w, d = st.d, pl = dayPlan(p, w, d), a = ate(p, w, d), T = target(p), Pr = protein(p), isT = w === tw && d === td, can = foodCan(), edit = planDate(w, d) >= today;
   const list = (o) => '<ul>' + o.map((x) => '<li>' + x + '</li>').join('') + '</ul>', fold = (k, t, h) => '<details data-fo="' + k + '"' + (foodOpen[k] ? ' open' : '') + '><summary>' + t + '</summary><div>' + h + '</div></details>';
-  return '<div class="hero"><div class="eyebrow">Roman + Mariia · this week</div><h2>Food</h2><p>Cook once, eat 2 days: lunch and dinner for both. Any order, whatever you feel like.</p><button class="edbtn" data-pg="0">← Back to the workout</button></div><div class="pgrid"><div><div class="sec">3 dishes this week</div>' +
-    chosen.map(([k, sw, v]) => { const e = energy(v[2]).map((x) => x / 8); return card(k, DISH[k][1], DISH[k][0], sw, v, [num(e.map((x) => x * PART.r), 'Roman'), num(e.map((x) => x * PART.m), 'Mariia')], '<b>For 8 portions</b>' + list(Object.keys(v[2]).map((n) => amount(n, v[2][n]))) + '<ol>' + v[3].map((x) => '<li>' + x + '</li>').join('') + '</ol><p><b>Day 2:</b> ' + v[4] + '</p>'); }).join('') +
-    '</div><div><div class="sec">Breakfast today</div>' + card('break', 'w', 'Fast', sb, b, [num(energy(b[2]), 'one portion')], list(Object.keys(b[2]).map((n) => amount(n, b[2][n]))) + '<p>' + b[3] + '</p>') +
-    '<div class="sec">Shopping + tips</div>' + fold('buy', 'Shopping list · ' + (left.length ? left.length + ' left' : 'all done'), '<p>' + (togo.length || !Sync.on ? 'For the 3 dishes above. Tick what you already have.' : 'Same list as Groceries on the iPhone. A tick here is a tick there.') + (Sync.on && togo.length && togo.length < left.length ? ' Green ring = in Groceries.' : '') + '</p><div class="shop">' + buy.map((x) => '<button class="shr' + (x.d ? ' on' : x.a ? ' in' : '') + '" role="checkbox" aria-checked="' + !!x.d + '" data-sh="' + esc(x.i) + '"><i>' + (x.d ? '✓' : '') + '</i><span>' + esc(x.n) + (x.q ? ' <small>' + esc(x.q) + '</small>' : '') + '</span></button>').join('') + '</div><p>Also at home: oil, garlic, salt, pepper, paprika, vinegar, dry herbs.</p>' + (Sync.on ? togo.length ? '<button class="edbtn go" data-buy="add">Add ' + togo.length + ' to Groceries</button>' : '' : left.length ? '<button class="edbtn" data-buy="1">Send ' + left.length + ' items</button>' : '')) +
-    fold('much', 'How much to eat', list(['<b>Plate:</b> half vegetables, a quarter meat, a quarter rice or potatoes.', '<b>Roman:</b> about 150 g protein a day. The two meals, breakfast and one shake get you there. Still hungry? You train, so add fruit, yogurt or a bigger plate.', '<b>Mariia:</b> the smaller plate, plus a fruit or a yogurt in between. Don\'t go lower than that. Still hungry? More vegetables and meat first.', '<b>Oil is the hidden part:</b> one spoon is about 120 kcal. Pour it with a spoon, not from the bottle.', '<b>Shake:</b> after the gym, or when a meal has little protein. Not on top of a full day.', '<b>Scale:</b> look at the 7-day average. No change for 3 weeks? A little less oil, rice or potatoes.']) + '<p>All numbers are estimates from raw weights. Protein: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018</a>.</p>') +
-    fold('cheap', 'Cheap, but good', list(['Buy the family packs of chicken and ground beef. Freeze them flat in bags, one bag for one dish.', 'Cabbage, carrots, onions, potatoes and frozen vegetables cost little and keep long.', 'Beef round and stewing beef instead of steak.', 'Worth the extra: avocado, good cheddar, fresh garlic, sour cream.', 'Buy avocados hard, 3-4 at once. Ripe ones go into the fridge.'])) +
-    fold('keep', 'How long it keeps', list(['Into the fridge soon after cooking, in flat boxes.', 'Mariia: 2 days. Roman: up to 4 days (<a href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html">Health Canada</a>). Freeze the rest.', 'Warm it up until it steams.'])) + '</div></div>';
+  const amounts = (b) => list(Object.keys(b).map((n) => amount(n, b[n]))), P = plates(), big = (e) => '<div class="big n2"><div>' + n10(e[0]) + '<small>kcal</small></div><div>' + Math.round(e[1]) + ' g<small>protein</small></div></div>';
+  const card = (m, col, tag, time, nm, sub, e, sw, more) => { const on = a.on(m); return '<div class="step food ph-' + col + (on ? ' done' : '') + '">' + (can ? '<button class="box" data-ate="' + m + '" role="checkbox" aria-checked="' + on + '" aria-label="Eaten: ' + esc(nm) + '">' + (on ? '✓' : '') + '</button>' : '<div class="box"></div>') + '<div><div class="tag"><span>' + tag + '</span><em>' + time + '</em></div><div class="nm">' + nm + '</div>' + (sub ? '<div class="how">' + sub + '</div>' : '') + (edit && !on && sw ? '<div class="sws">' + sw + '</div>' : '') + '</div>' + big(e) + (more ? '<details data-fo="' + m + '"' + (foodOpen[m] ? ' open' : '') + '><summary>Recipe</summary><div>' + more + '</div></details>' : '') + '</div>'; };
+  const arrows = (s) => '<button class="swp" data-fd="' + s.k + '" aria-label="Another dish"><b>↻</b>Another</button><button class="swp" data-all="' + s.k + '">All ' + s.n + '</button>';
+  const steps = (v) => '<ol>' + v[3].map((x) => '<li>' + x + '</li>').join('') + '</ol>';
+  const split = P.sum ? '<p><b>Split:</b> Roman takes ' + Math.round(P.r * 100) + '%, Mariia ' + Math.round(P.m * 100) + '%.</p>' : '<p><b>Split:</b> Roman the bigger plate, Mariia the smaller one.</p>';
+  const next = d === 'Sun' ? 'Monday\'s lunch' : 'tomorrow', { B, L, D, S } = pl;
+  let h = '<div class="hero"><div class="eyebrow">' + (p === 'r' ? 'Roman' : 'Mariia') + ' · ' + (isT ? 'Today' : planDate(w, d).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '')) + '</div>';
+  if (T && can) {
+    const l = T - a.k;
+    h += '<h2>' + (l >= 0 ? n10(l) + ' kcal left' : n10(-l) + ' kcal over') + '</h2><p><span class="kc">' + n10(a.k) + '</span> of ' + n0(T) + ' kcal eaten' + (Pr ? ' · <span class="pc">' + Math.round(a.p) + '</span> of ' + Pr + ' g protein' : '') + '</p>' + meter(a.k, T, 'var(--acc)') + (Pr ? meter(a.p, Pr, '#5cc8ff') : '');
+    const rest = MEALS.filter((m) => pl[m] && !a.on(m)), more = a.k + rest.reduce((n, m) => n + pl[m].e[0], 0) - T;
+    let tip = '';
+    if (l < 0) tip = 'Over is over, nothing to make up for. Tomorrow is a normal day again.';
+    else if (a.xk && more > 90 && rest.length) tip = rest.includes('S') && S.e[0] >= more - 90 ? 'Leave out the snack and today still fits.' : rest.includes('D') ? (rest.includes('S') ? 'Leave out the snack and take' : 'Take') + ' half of the rice, potatoes or bread at dinner. Keep the meat and vegetables.' : rest.includes('S') ? 'Leave out the snack.' : '';
+    if (isT && tip) h += '<p class="tip">' + tip + '</p>';
+  } else h += '<h2>Food</h2><p>' + (T ? 'The plan: ' + n10(pl.sum[0]) + ' of ' + n0(T) + ' kcal · ' + Math.round(pl.sum[1]) + ' g protein' : 'A full day that fits your goal. First it needs your target.') + '</p>';
+  h += '<button class="edbtn' + (T ? '' : ' go') + '" data-tg="1">' + (T ? 'Target + weight' : 'Set my target') + '</button><button class="edbtn" data-pg="0">← Workout</button></div>';
+  const ci = isT ? checkIn(p) : null;
+  if (ci) h += '<div class="note"><span>⚖</span><span><b>' + ci.txt + '.</b> ' + ci.why + '<br>' + (ci.to ? '<button class="edbtn go" data-ci="' + ci.to + '">Use ' + n0(ci.to) + '</button>' : '') + '<button class="edbtn" data-ci="0">' + (ci.to ? 'Keep ' + n0(T) : 'OK') + '</button></span></div>';
+  h += '<div class="pgrid"><div>' +
+    card('B', 'w', 'Breakfast', B.v[1], B.v[0], '', B.e, arrows(B.sw), '<b>One plate</b>' + amounts(B.b) + steps(B.v)) +
+    card('L', 'm', 'Lunch', L.left ? 'ready' : L.v[1], L.v[0], L.left ? 'Sunday\'s second half. ' + L.v[4] : '', L.e, L.left ? '' : arrows(L.sw), L.left ? '' : '<b>For 2 plates</b>' + amounts(L.b) + steps(L.v) + split) +
+    card('D', 'm', 'Dinner', D.second ? 'ready since yesterday' : D.v[1], D.v[0], D.second ? D.v[4] : 'Cook for today and ' + next + '.', D.e, D.second ? '' : arrows(D.sw), '<b>For 4 plates: ' + (D.second ? 'yesterday + today' : 'today + ' + next) + '</b>' + amounts(D.b) + steps(D.v) + '<p><b>Second time:</b> ' + D.v[4] + '</p>' + split) +
+    (S ? card('S', 'r', 'Snack', 'fills the day', S.set.map((i) => SNACK[i][0]).join(' + '), '', S.e, '<button class="swp" data-sn="1" aria-label="Another snack"><b>↻</b>Another</button>', '') : '<div class="note"><span>✓</span><span>No snack needed, the meals fill the day.</span></div>') +
+    (can ? '<div class="prow xr"><button class="edbtn go" data-xo="1">+ Something else</button>' + (a.xk || a.xp ? '<div><b>' + n0(a.xk) + ' kcal</b><small>not in the plan</small></div><button class="edbtn" data-xc="1">Clear</button>' : '') + '</div>' : '') + '</div><div>';
+  let log = 0, sum = 0;
+  const rows = DAYS.map((x) => { const e = ate(p, w, x), v = foodPick(COOK[x], w, x).v[0]; if (e.k > 0 && planDate(w, x) < today) { log++; sum += e.k; } return '<button class="wrw' + (x === d ? ' on' : '') + '" data-day="' + x + '"><b>' + x + '</b><span>' + v + (NTH[x] ? ' <small>2nd evening</small>' : '') + (e.k && T ? meter(e.k, T, 'var(--acc)') + '<small>' + n10(e.k) + ' of ' + n0(T) + ' kcal</small>' : '') + '</span></button>'; }).join('');
+  h += '<div class="sec">Dinners this week</div><div class="wrs">' + rows + (log && T ? '<p>' + log + (log > 1 ? ' days' : ' day') + ' ticked, ' + n10(sum / log) + ' kcal a day on average.</p>' : '') + '</div>';
+  const buy = shopRows(), left = buy.filter((x) => !x.d), togo = left.filter((x) => !x.a); foodBuy = left.map((x) => x.n + (x.q ? ', ' + x.q : ''));
+  const row = (x) => '<button class="shr' + (x.d ? ' on' : x.a ? ' in' : '') + '" role="checkbox" aria-checked="' + !!x.d + '" data-sh="' + esc(x.i) + '"><i>' + (x.d ? '✓' : '') + '</i><span>' + esc(x.n) + (x.q ? ' <small>' + esc(x.q) + '</small>' : '') + '</span></button>';
+  const part = (x) => { const n = x.i.replace(/^\d+:/, ''); return Object.keys(FG).find((g) => n in FG[g]) || 'Also in Groceries'; }, groups = [...Object.keys(FG), 'Also in Groceries'].map((g) => [g, buy.filter((x) => part(x) === g)]).filter((x) => x[1].length);
+  h += '<div class="sec">Shopping + tips</div>' + fold('buy', 'Shopping list · ' + (left.length ? left.length + ' left' : 'all done'), '<p>' + (togo.length || !Sync.on ? 'Everything for both of you, Monday to Sunday. Tick what you already have.' : 'Same list as Groceries on the iPhone. A tick here is a tick there.') + (Sync.on && togo.length && togo.length < left.length ? ' Green ring = in Groceries.' : '') + '</p><div class="shop">' + groups.map(([g, l]) => '<div class="pm">' + g + '</div>' + l.map(row).join('')).join('') + '</div><p>Also at home: oil, garlic, salt, pepper, paprika, cumin, chili, curry powder, oregano, dill, vinegar, mustard, yeast.</p>' + (Sync.on ? togo.length ? '<button class="edbtn go" data-buy="add">Add ' + togo.length + ' to Groceries</button>' : '' : left.length ? '<button class="edbtn" data-buy="1">Send ' + left.length + ' items</button>' : '')) +
+    fold('much', 'How it works', list(['<b>Target:</b> from your height, weight, age and goal. The meals and plates are sized to it, the snack fills the rest.', '<b>Tick what you ate.</b> Ate something else? "+ Something else", one tap. Then the page tells you how the day still fits.', '<b>Every 2 weeks</b> it compares your weight (7-day average) with the goal and suggests a small change. You decide.', '<b>Bored of a dish?</b> ↻ shows another one, "All" shows all of them. "Hide" there = never comes again.', '<b>Oil is the hidden part:</b> one spoon is about 120 kcal. Pour it with a spoon, not from the bottle.', '<b>Hungry?</b> More vegetables and lean meat first, they fill you up for few kcal.']) + '<p>All numbers are estimates from raw weights. Protein: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018</a>. Writing down what you eat helps to lose weight: <a href="https://pubmed.ncbi.nlm.nih.gov/21185970/">Burke 2011</a>.</p>') +
+    fold('cheap', 'Cheap, but good', list(['Buy the family packs of chicken and ground beef. Freeze them flat in bags, one bag for one dish.', 'Cabbage, carrots, onions, potatoes and frozen vegetables cost little and keep long.', 'Beef round and stewing beef instead of steak.', 'Worth the extra: avocado, good cheddar, fresh garlic, feta.', 'Buy avocados hard, 3-4 at once. Ripe ones go into the fridge.'])) +
+    fold('keep', 'How long it keeps', list(['Into the fridge soon after cooking, in flat boxes.', 'Every pot is eaten by the next day. Something left? Roman up to 4 days (<a href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html">Health Canada</a>), or freeze it.', 'Warm it up until it steams.'])) + '</div></div>';
+  return h;
 }
 let foodOpen = {}, foodBuy = [];
+// ---- the food windows (same window as Edit): all dishes of one kind, something else, target.
+function openAll(k) {
+  const s = foodPick(k, st.w, st.d), n = { c: 4, b: 4, o: 4, s: 4, l: 2, break: 1 }[k], P = plates(); edCtx = null; $('edt').textContent = { c: 'Chicken', b: 'Beef', o: 'Fish, eggs, turkey', s: 'Weekend', l: 'Lunch', break: 'Breakfast' }[k];
+  $('edbody').innerHTML = FOOD[k].map((v, i) => { const e = energy(k === 'break' ? v[2] : pot(v, k === 'l' ? LUN : DIN, P)).map((x) => k === 'break' ? x : x * P[st.p] * 2 / n), no = ticks[noKey(k, i)]; return '<div class="arw' + (i === s.i ? ' on' : '') + (no ? ' no' : '') + '"><button type="button" class="hid" data-no="' + k + '.' + i + '">' + (no ? 'Show' : 'Hide') + '</button><button type="button" class="pk" data-pk="' + k + '.' + i + '"><b>' + v[0] + '</b><small>' + v[1] + ' · ' + n10(e[0]) + ' kcal · ' + Math.round(e[1]) + ' g protein</small></button></div>'; }).join('');
+  if (!$('ed').open) showEd(false, 1);
+}
+function openExtra() {
+  edCtx = { xtra: 1, w: st.w, d: st.d, p: st.p }; $('edt').textContent = 'Something else';
+  $('edbody').innerHTML = '<div class="xg">' + EXTRA.map((x, i) => '<button type="button" data-x="' + i + '"><b>' + x[0] + '</b><small>' + x[1] + ' kcal</small></button>').join('') + '</div><div class="pair"><label>Other, kcal<input name="xk" type="number" inputmode="numeric" min="1" max="5000" placeholder="300"></label><label>Protein, g<input name="xp" type="number" inputmode="numeric" min="0" max="300" placeholder="0"></label></div><p class="hint">Tap one = added. Or type it and press Save. About is good enough.</p>';
+  showEd(false);
+}
+function addExtra(c, k, pr, nm) { const a = ate(c.p, c.w, c.d); foodSet(() => setAte(c.p, c.w, c.d, a.mask, a.xk + k, a.xp + pr), '+ ' + n0(k) + ' kcal' + (nm ? ' · ' + nm : '')); }
+function openTarget() {
+  const p = st.p, l = weights(p), kg = l.length ? l[l.length - 1][1] : '', v = (f) => tget(p, f) || '', opt = (o, on) => o.map(([a, b]) => '<option value="' + a + '"' + (+a === +on ? ' selected' : '') + '>' + b + '</option>').join('');
+  edCtx = { tgt: p }; $('edt').textContent = (p === 'r' ? 'Roman' : 'Mariia') + ': target';
+  $('edbody').innerHTML = '<div class="pair"><label>Weight today, kg<input name="kg" type="number" inputmode="decimal" step="any" min="35" max="250" value="' + (kg && (+kg).toFixed(1)) + '" required></label><label>Height, cm<input name="cm" type="number" inputmode="numeric" min="130" max="220" value="' + v('cm') + '" required></label></div>' +
+    '<div class="pair"><label>Year of birth<input name="born" type="number" inputmode="numeric" min="1920" max="' + (today.getFullYear() - 18) + '" value="' + v('born') + '" required></label><label>Body<select name="sex">' + opt([[1, 'Man'], [2, 'Woman']], v('sex') || (p === 'r' ? 1 : 2)) + '</select></label></div>' +
+    '<label>Goal<select name="goal">' + opt([[2, 'Lose 0.25 kg a week, easy'], [3, 'Lose 0.5 kg a week, normal'], [4, 'Lose 0.75 kg a week, hard'], [1, 'Keep my weight']], v('goal') || 3) + '</select></label>' +
+    '<label>Kcal a day<input name="kcal" type="number" inputmode="numeric" min="1200" max="5000" value="" placeholder=""></label><p class="hint" id="tgh"></p>';
+  tgShow(); showEd(false);
+}
+function tgRead() { const f = $('edf').elements, o = { sex: +f.sex.value, born: +f.born.value, cm: +f.cm.value, kg: parseFloat(f.kg.value), goal: GOALS[+f.goal.value - 1], g: +f.goal.value }; return o.kg >= 35 && o.kg <= 250 && o.cm >= 130 && o.cm <= 220 && o.born >= 1920 && o.born <= today.getFullYear() - 18 ? o : null; }
+function tgShow() { // the number under the fields follows what is typed. A target that is already there stays until something about you or the goal is changed.
+  const o = tgRead(), f = $('edf').elements, p = edCtx.tgt; if (!o) { f.kcal.placeholder = ''; $('tgh').textContent = 'Fill in all the fields, then the number shows up here.'; return; }
+  const c = calc(o), same_ = target(p) && ['sex', 'born', 'cm'].every((x) => tget(p, x) === o[x]) && tget(p, 'goal') === o.g; edCtx.auto = same_ ? target(p) : c.kcal;
+  f.kcal.placeholder = edCtx.auto; $('tgh').textContent = (same_ ? 'Your target now: ' : 'Calculated: ') + n0(edCtx.auto) + ' kcal. Leave it empty to use it, or type your own.' + (!same_ && c.thin ? ' Your weight is already low for your height, so this keeps it.' : !same_ && c.floor ? ' This is the lowest number that makes sense for you, so it goes a bit slower.' : '') + ' Pregnant, breastfeeding or ill? Ask a doctor first.';
+}
+function saveTarget(c) {
+  const o = tgRead(); if (!o) return; const p = c.tgt, own = parseInt($('edf').elements.kcal.value), low = o.sex === 1 ? 1500 : 1200, k = own ? Math.max(low, Math.min(5000, own)) : c.auto, was = target(p);
+  foodSet(() => { for (const f of ['sex', 'born', 'cm']) ticks[tKey(p, f)] = o[f]; ticks[tKey(p, 'goal')] = o.g; ticks[tKey(p, 'kcal')] = k; if (k !== was) ticks[tKey(p, 'at')] = Math.max(1, Math.round((today - START) / 864e5)); const l = weights(p); if (!l.length || Math.abs(l[l.length - 1][1] - o.kg) >= .05 || (p === 'm' && l[l.length - 1][0] !== Math.round((today - START) / 864e5))) ticks[swKey(p, tw, td, 'kg')] = Math.round(o.kg * 10); }, 'Target: ' + n0(k) + ' kcal a day');
+}
+function foodClick(e) { // true = it was a food button
+  const q = (s) => e.target.closest(s), foc = (s) => { const b = document.querySelector('#out ' + s); if (b) b.focus({ preventScroll: true }); }; let b;
+  if ((b = q('[data-ate]'))) { const m = b.dataset.ate, a = ate(st.p, st.w, st.d), on = a.on(m), nm = b.parentElement.querySelector('.nm').textContent; foodSet(() => setAte(st.p, st.w, st.d, a.mask ^ 1 << MEALS.indexOf(m), a.xk, a.xp), (on ? 'Unticked ' : '✓ ') + (nm.length > 22 ? nm.slice(0, 21) + '…' : nm)); foc('[data-ate="' + m + '"]'); return true; }
+  if ((b = q('[data-fd]'))) { const s = foodPick(b.dataset.fd, st.w, st.d); foodSet(() => { ticks[s.key] = s.next + 1; }); foc('[data-fd="' + s.k + '"]'); return true; }
+  if (q('[data-sn]')) { const s = dayPlan(st.p, st.w, st.d).S; if (s) foodSet(() => { ticks[s.key] = s.next + 1; }); foc('[data-sn]'); return true; }
+  if ((b = q('[data-all]'))) { openAll(b.dataset.all); return true; }
+  if (q('[data-xo]')) { openExtra(); return true; }
+  if (q('[data-xc]')) { const a = ate(st.p, st.w, st.d); foodSet(() => setAte(st.p, st.w, st.d, a.mask, 0, 0), 'Cleared ' + n0(a.xk) + ' kcal'); return true; }
+  if (q('[data-tg]')) { openTarget(); return true; }
+  if ((b = q('[data-ci]'))) { const k = +b.dataset.ci, p = st.p; foodSet(() => { if (k) ticks[tKey(p, 'kcal')] = k; ticks[tKey(p, 'at')] = Math.round((today - START) / 864e5); }, 'Target: ' + n0(k || target(p)) + ' kcal a day'); return true; }
+  if ((b = q('[data-day]'))) { st.d = b.dataset.day; render(); window.scrollTo(0, 0); return true; }
+  return false;
+}
 let cur = { dk: '', steps: [] };
 const ph = (x) => { if (x.pz) return x.pz; const n = x.id && !String(x.id).startsWith('new') ? x.id : x.nm; return /warm-up/i.test(n) ? 'w' : /cool-down|stretch|hydromassage|sauna|mobility/i.test(n) ? 'r' : 'm'; }; // by the plan's own name, so a renamed step keeps its color
 const PHN = { w: 'Warm-up', m: 'Workout', r: 'Recovery' };
@@ -1227,7 +1491,7 @@ const dateOf = (w, i) => new Date(START.getFullYear(), START.getMonth(), START.g
 function render() {
   $('when').innerHTML = '<b>' + today.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }) + '</b>' + 'Week ' + tw;
   document.querySelectorAll('#who button').forEach((b) => b.classList.toggle('on', b.dataset.p === st.p));
-  $('days').innerHTML = DAYS.map((d, i) => '<button data-d="' + d + '" class="' + (st.d === d ? 'on ' : '') + (td === d && tw === st.w ? 'today' : '') + '">' + dateOf(st.w, i) + '<small>' + d + '</small></button>').join('');
+  document.querySelector('.legend').style.display = st.pg === 2 ? 'none' : ''; $('days').innerHTML = DAYS.map((d, i) => '<button data-d="' + d + '" class="' + (st.d === d ? 'on ' : '') + (td === d && tw === st.w ? 'today' : '') + '">' + dateOf(st.w, i) + '<small>' + d + '</small></button>').join('');
   $('pgb').classList.toggle('on', st.pg === 1); $('fdb').classList.toggle('on', st.pg === 2);
   if (st.pg) { $('out').innerHTML = st.pg === 2 ? foodHTML() : progressHTML(st.p); $('out').dataset.key = ''; return; }
   const isToday = st.w === tw && st.d === td;
@@ -1309,12 +1573,12 @@ function toast(msg, undo) {
 
 // ---- events
 $('who').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.p = b.dataset.p; save(); render(); } });
-for (const [b, n] of [['pgb', 1], ['fdb', 2]]) $(b).addEventListener('click', () => { st.pg = st.pg === n ? 0 : n; editing = false; render(); window.scrollTo(0, 0); });
+for (const [b, n] of [['pgb', 1], ['fdb', 2]]) $(b).addEventListener('click', () => { const was = st.pg; st.pg = was === n ? 0 : n; if (st.pg === 2) [st.w, st.d] = [tw, td]; else if (was === 2) [st.w, st.d] = home(st.p); editing = false; render(); window.scrollTo(0, 0); });
 $('home').addEventListener('click', goHome);
 // Swipe the dates = another week, as often as you like. Mac: drag, two fingers on the trackpad, or the arrow keys.
 function goWeek(n) {
   const w = st.w + n, el = $('days'); if (w < 1 || w > 520) return;
-  st.w = w; st.pg = 0; editing = false; render();
+  st.w = w; if (st.pg !== 2) st.pg = 0; editing = false; render();
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (const b of el.children) b.animate([{ transform: 'translateX(' + n * 70 + 'px)', opacity: .1 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'ease-out' });
 }
 let swiped = 0;
@@ -1328,7 +1592,7 @@ let swiped = 0;
   el.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const t = Date.now(); if (t - wt < 450) return; wx += e.deltaX; if (Math.abs(wx) > 50) { goWeek(wx > 0 ? 1 : -1); wx = 0; wt = t; } }, { passive: false });
   el.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!n) return; e.preventDefault(); goWeek(n); const b = el.querySelector('.on'); if (b) b.focus({ preventScroll: true }); });
 })();
-$('days').addEventListener('click', (e) => { if (Date.now() - swiped < 350) return; const b = e.target.closest('button'); if (b) { st.d = b.dataset.d; st.pg = 0; render(); } });
+$('days').addEventListener('click', (e) => { if (Date.now() - swiped < 350) return; const b = e.target.closest('button'); if (b) { st.d = b.dataset.d; if (st.pg !== 2) st.pg = 0; render(); } });
 let lastTap = { k: '', t: 0 };
 const tog = (e) => {
   const s = e.target.closest('.step'); if (!s || e.target.closest('a')) return;
@@ -1347,13 +1611,12 @@ const tog = (e) => {
 $('out').addEventListener('click', (e) => {
   if (e.target.closest('#hbtn')) { openName('Rename title', titleOf(cur.h0), { title: cur.h0 }); return; }
   if (e.target.closest('#edbtn')) { editing = !editing; if (editing) Sync.pull(); render(); return; }
-  if (e.target.closest('[data-pg]')) { st.pg = 0; render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-pg]')) { if (st.pg === 2) [st.w, st.d] = home(st.p); st.pg = 0; render(); window.scrollTo(0, 0); return; }
+  if (st.pg === 2 && foodClick(e)) return;
   if (e.target.closest('#gobtn')) { doToday(st.w, st.d); return; }
   const no = e.target.closest('#nobtn');
   if (no) { const n = cur.steps.filter((x) => !x.sec && ticks[$('out').dataset.key + x.id]).length; if (n) confirm2(no, 'Sure? Removes ' + n + (n > 1 ? ' ticks' : ' tick'), notToday); else notToday(); return; }
   const go = e.target.closest('[data-go]'); if (go) { const [w, d] = go.dataset.go.split(','); doToday(+w, d); return; }
-  const fd = e.target.closest('[data-fd]');
-  if (fd) { const k = fd.dataset.fd, sw = foodPick(k); ticks[swKey('r', sw.w, sw.d, sw.slot)] = sw.next + 1; save(); render(); const nb = document.querySelector('#out [data-fd="' + k + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
   const by = e.target.closest('[data-buy]'); if (by) { if (by.dataset.buy === 'add') shopAdd(); else sendList(); return; }
   const sh = e.target.closest('[data-sh]');
   if (sh) { const i = sh.dataset.sh; shopTick(i); const nb = [...document.querySelectorAll('#out [data-sh]')].find((b) => b.dataset.sh === i); if (nb) nb.focus({ preventScroll: true }); return; }
@@ -1425,10 +1688,18 @@ function openWt(i) {
   $('edbody').innerHTML = '<p class="wnm">' + esc(x.nm) + '</p><div class="stp"><button type="button" data-st="-5" aria-label="5 lb less">− 5</button><input name="lb" type="number" inputmode="decimal" step="any" min="1" max="1000" value="' + x.lb + '" aria-label="Weight in lb" required><button type="button" data-st="5" aria-label="5 lb more">+ 5</button></div><p class="hint" id="wkg">' + kgText(e, x.lb) + '</p>';
   showEd(false);
 }
+$('edbody').addEventListener('click', (ev) => { // food: pick a dish, hide one, one-tap extras
+  const q = (s) => ev.target.closest(s); let b;
+  if ((b = q('[data-pk]'))) { const [k, i] = b.dataset.pk.split('.'), s = foodPick(k, st.w, st.d); $('ed').close(); foodSet(() => { ticks[s.key] = +i + 1; delete ticks[noKey(k, i)]; }, '✓ ' + FOOD[k][i][0]); }
+  else if ((b = q('[data-no]'))) { const [k, i] = b.dataset.no.split('.'), n = noKey(k, i), y = $('edbody').scrollTop; if (!ticks[n] && FOOD[k].filter((_, x) => !ticks[noKey(k, x)]).length < 4) { toast('Keep at least 3'); return; } foodSet(() => { if (ticks[n]) delete ticks[n]; else { ticks[n] = 1; const s = foodPick(k, st.w, st.d); if (ticks[s.key] === +i + 1) delete ticks[s.key]; } }); openAll(k); $('edbody').scrollTop = y; }
+  else if ((b = q('[data-x]')) && edCtx && edCtx.xtra) { const x = EXTRA[b.dataset.x], c = edCtx; edCtx = null; $('ed').close(); addExtra(c, x[1], x[2], x[0]); }
+});
+$('edbody').addEventListener('input', () => { if (edCtx && edCtx.tgt) tgShow(); });
 $('edbody').addEventListener('click', (ev) => { const b = ev.target.closest('[data-st]'); if (!b) return; const f = $('edf').elements.lb; f.value = Math.max(+b.dataset.st > 0 ? 5 : Math.min(5, +f.value || 5), Math.min(1000, (+f.value || 0) + +b.dataset.st)); $('wkg').textContent = kgText(LIB[edCtx.wt], +f.value); });
 $('edbody').addEventListener('input', (ev) => { if (ev.target.name === 'lb' && edCtx && edCtx.wt) $('wkg').textContent = +ev.target.value ? kgText(LIB[edCtx.wt], +ev.target.value) : ''; });
 // The keyboard only opens by itself when there is a name to type; otherwise all the numbers are visible right away.
-function showEd(typeName) {
+function showEd(typeName, noSave) {
+  $('ed').classList.toggle('nosave', !!noSave);
   $('ed').returnValue = ''; document.documentElement.classList.add('lock'); $('ed').showModal(); $('edbody').scrollTop = 0;
   if (typeName) $('edf').elements.nm.focus({ preventScroll: true });
   fitEd();
@@ -1454,6 +1725,8 @@ $('edcancel').addEventListener('click', () => { edCtx = null; $('ed').close(); }
 $('edf').addEventListener('submit', (ev) => {
   if (!ev.submitter || ev.submitter.value !== 'ok' || !edCtx) { edCtx = null; return; }
   const f = $('edf').elements, c = edCtx, old = JSON.stringify(edits); edCtx = null;
+  if (c.xtra) { const k = parseInt(f.xk.value), pr = parseInt(f.xp.value); if (k > 0) addExtra(c, Math.min(5000, k), pr > 0 ? pr : 0); return; }
+  if (c.tgt) { saveTarget(c); return; }
   if (c.wt) { const n = parseFloat(f.lb.value); if (n > 0 && n <= 1000 && n !== c.x.lb) { const undo = setWeight(st.p, c.wt, n); render(); toast('Weight saved: ' + lbText(LIB[c.wt], n), undo); } return; }
   const nm = f.nm.value.trim(); if (!nm) return;
   const done = (msg) => { tidy(); saveEd(); render(); toast(msg, () => { edits = JSON.parse(old); saveEd(); render(); }); };

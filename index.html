@@ -366,10 +366,10 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
   summary{padding:11px 14px;font-size:17px}
 }
 /* iPhone Duo (Dec 22, Roman): cards keep the full width; nothing to tap or read sits behind the clock.
+   Only the Roman / Mariia bar may (Roman, Dec 27): full width, two equal halves on every phone.
    Closed = 466 x 678 page, clock over the last ~76 px on the right, 167 px down. Open sideways = 951 x 669, same corner. */
 @media (max-width:599px) and (max-height:760px){
   .ctl{display:flex;flex-direction:column}
-  .seg{width:min(330px,calc(100% - 72px))}
   /* the sheet's title + buttons sit left of the clock, the fields start below it */
   #ed{--t:calc(8px + env(safe-area-inset-top));--b:8px;margin:0 auto auto}
   #ed .edhead{min-height:160px;padding-right:92px;display:flex;flex-direction:column;justify-content:space-between}
@@ -465,7 +465,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261227203000';
+  const BUILD = '20261227211942';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {

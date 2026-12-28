@@ -465,7 +465,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261227211942';
+  const BUILD = '20261227214500';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -1695,9 +1695,13 @@ function usual(p, m) { // the last one = when it was eaten last
 const dayBefore = (p, w, d, m) => { const n = dayNo(w, d) - 1; return n < 0 ? [] : (others()[p + (Math.floor(n / 7) + 1) + DAYS[n % 7]] || []).filter((x) => x.m === m).map((x) => [x.nm, x.k, x.p]); };
 const nameOf = (l) => l.slice(0, 3).map((x) => x[0]).join(' + ') + (l.length > 3 ? ' + ' + (l.length - 3) + ' more' : ''), kOf = (l) => l.reduce((n, x) => n + x[1], 0);
 // The big + guesses the meal from the time, a tap on another one always wins. Sweets, drinks, snacks and small bites go on top of the plan, so they never push out a planned meal.
+// A drink is a drink too when it was typed, counted from a photo or eaten before (Dec 27): on top of the plan, never "dinner". The same goes for a small thing that was under Extra the last time.
+const NODRINK = /\b(soup|ramen|pho|salad|curry|eggs?|stew|broth|borscht|chili|sauce|dressing|yogurt|cake|bread|toast|biscuits?|cookies?|chocolate|candy|ice cream|cereal|oats|oatmeal|pudding|rice|pasta|noodles|chicken|beef|fish|battered|beans?|tuna|corn)\b/, DRINK = /\b(beer|lager|ale|cider|wine|prosecco|champagne|vodka|whisk(e)?y|rum|gin|tequila|liqueur|cocktail|margarita|mojito|spiked|seltzer|cooler|spritz|drinks?|pop|soda|cola|coke|pepsi|sprite|fanta|ginger ale|juice|lemonade|kombucha|kvass|water|milk|coffee|latte|cappuccino|espresso|americano|mocha|frappuccino|tea|smoothie|shake|milkshake|hot chocolate)\b|,.*\b(ml|cans?|bottles?|shots?|pints?)\b/;
+const isDrink = (t) => { const n = low(t); return /\bhot chocolate\b/.test(n) || (DRINK.test(n) && !NODRINK.test(n)); };
+const wasExtra = (p, t) => { let b = null; for (const [day, l] of Object.entries(others())) if (day[0] === p) for (const x of l) if (sameF(x.nm) === sameF(t) && (!b || x.id > b.id)) b = x; return !!b && b.m === '-'; };
 function guessMeal(c, l = []) {
   if (c.w !== tw || c.d !== td) return '-'; const h = new Date().getHours(), m = h < 4 || h > 22 ? '-' : h < 11 ? 'B' : h < 17 ? 'L' : 'D', a = ate(c.p, c.w, c.d); if (m === '-') return m;
-  if (l.length && l.every((x) => /^(U:)?[SDN]\./.test(x[3] || ''))) return '-'; if (a.inst(m).length) return m; if (a.live ? ticks[eKey(c.p, c.w, c.d, m)] === 1 : a.on(m)) return '-';
+  const pm = dayPlan(c.p, c.w, c.d)[m]; if (l.length && l.every((x) => /^(U:)?[SDN]\./.test(x[3] || '') || isDrink(x[0]) || (pm && x[1] < pm.e[0] * .4 && !isSize(x) && wasExtra(c.p, x[0])))) return '-'; if (a.inst(m).length) return m; if (a.live ? ticks[eKey(c.p, c.w, c.d, m)] === 1 : a.on(m)) return '-';
   return !l.length || kOf(l) >= dayPlan(c.p, c.w, c.d)[m].e[0] * .4 ? m : '-';
 }
 function openExtra(m) { const c = { xtra: 1, m, from: m, pick: m !== '-', w: st.w, d: st.d, p: st.p, ai: [], n: {}, L: [], v: {} }; if (!c.pick) c.m = guessMeal(c); drawExtra(c); }
@@ -1810,9 +1814,10 @@ async function askAI(file) {
     c.ai.push(...l.map((x) => [String(x.n || 'Food').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Food', Math.min(5000, Math.max(0, Math.round(+x.k) || 0)), Math.min(300, Math.max(0, Math.round(+x.p) || 0))]));
     if (!l.length && text) c.ai.push([cut60(text), 0, 0]); // no calories found, like a zero pop: it can still be added
     if (text && clean(f.xn.value).slice(0, 1000) === text) { f.xn.value = ''; grow(f.xn); }
-    aiShow(l.length ? 'A guess. Change a number if it looks wrong, then Save.' : text ? 'No calories found, so it is added with 0 kcal. Not right? Type the number, then Save.' : 'No food found in the photo. Type what it was and press Enter.');
-  } catch (e) { if (edCtx === c) aiShow((e.server ? e.message : 'No connection right now.') + ' Tap a size, or type the kcal yourself.'); }
-  c.busy = 0; if (edCtx !== c) return; xShow(); xSum(); if (c.wait && c.wait.length) { const n = c.wait.shift(); if (n || xLeft()) askAI(n); }
+    if (!l.length) c.go = 0; aiShow(l.length ? 'A guess. Change a number if it looks wrong, then Save.' : text ? 'No calories found, so it is added with 0 kcal. Not right? Type the number, then Save.' : 'No food found in the photo. Type what it was and press Enter.');
+  } catch (e) { c.go = 0; if (edCtx === c) aiShow((e.server ? e.message : 'No connection right now.') + ' Tap a size, or type the kcal yourself.'); }
+  c.busy = 0; if (edCtx !== c) return; xShow(); xSum(); if (c.wait && c.wait.length) { const n = c.wait.shift(); if (n || xLeft()) { askAI(n); return; } }
+  if (c.go) { if (xLeft()) { askAI(); return; } const l = xItems(); if (!l.length) { c.go = 0; xSum(); return; } edCtx = null; $('ed').close(); addExtra(c, l); } // Save was pressed before it was counted
 }
 function aiShow(msg) {
   $('xai').innerHTML = edCtx.ai.map((x, i) => '<div class="prow xr"><button type="button" class="xrm" data-ax="' + i + '" aria-label="Remove ' + esc(x[0]) + '">✕</button><label class="xk"><input type="number" inputmode="numeric" min="0" max="5000" data-ak="' + i + '" value="' + x[1] + '" aria-label="kcal, ' + esc(x[0]) + '"></label><div><b>' + esc(x[0]) + '</b><small>kcal' + (x[2] ? ' · ' + x[2] + ' g protein' : '') + '</small></div></div>').join('') + (msg ? '<p class="hint">' + esc(msg) + '</p>' : '');
@@ -1824,11 +1829,11 @@ function xItems() { // what Save would add
   if (k >= 0) out.push([nm || 'Something else', Math.min(5000, k), pr > 0 ? Math.min(300, pr) : 0]);
   return out;
 }
-function xSum() { const l_ = xItems(); if (!edCtx.pick) edCtx.m = guessMeal(edCtx, l_); xMeal(); const s = kOf(l_), b = document.querySelector('#ed .pri'); b.textContent = l_.length ? 'Save ' + n0(s) + ' kcal' : 'Save';
+function xSum() { const l_ = xItems(); if (!edCtx.pick) edCtx.m = guessMeal(edCtx, l_); xMeal(); const s = kOf(l_), b = document.querySelector('#ed .pri'); b.textContent = edCtx.go && edCtx.busy ? 'Saving…' : l_.length ? 'Save ' + n0(s) + ' kcal' : 'Save';
   const c = edCtx, T = target(c.p); if (!T) { $('edsub').textContent = s ? n0(s) + ' kcal picked' : ''; return; } // what the day looks like after Save
   const a = ate(c.p, c.w, c.d), l = T - a.k - s + (c.m !== '-' && a.on(c.m) ? (dayPlan(c.p, c.w, c.d)[c.m] || { e: [0] }).e[0] : 0); $('edsub').innerHTML = '<b>' + n10(Math.abs(l)) + ' kcal ' + (l >= 0 ? 'left' : 'over') + '</b>' + (s ? ' after this' : ''); }
 function addExtra(c, items) {
-  if (!items.length) return; const a = ate(c.p, c.w, c.d), t = Date.now().toString(36), nm = items[0][0] + (items.length > 1 ? ' + ' + (items.length - 1) + ' more' : '');
+  if (!items.length) return; if (c.m === '-') setOpen('extra', true); const a = ate(c.p, c.w, c.d), t = Date.now().toString(36), nm = items[0][0] + (items.length > 1 ? ' + ' + (items.length - 1) + ' more' : '');
   foodSet(() => {
     for (const x of items) delete ticks[myKey(c.p, 'h Y.' + hash(x[0]))]; // typed again = wanted again
     items.forEach((x, i) => { ticks[swKey(c.p, c.w, c.d, 'x ' + c.m + ' ' + t + i.toString(36).padStart(2, '0') + ' ' + x[0])] = enc(x[1], x[2]); });
@@ -2272,7 +2277,7 @@ $('edcancel').addEventListener('click', () => leaveEd(1));
 $('edf').addEventListener('submit', (ev) => {
   if (!ev.submitter || ev.submitter.value !== 'ok' || !edCtx) { edCtx = null; return; }
   const f = $('edf').elements, c = edCtx, old = JSON.stringify(edits); edCtx = null;
-  if (c.xtra) { edCtx = c; const l = xItems(); if (c.busy) { ev.preventDefault(); return; } if (xLeft()) { ev.preventDefault(); if (Sync.ai) askAI(); else needK(); return; } edCtx = null; addExtra(c, l); return; }
+  if (c.xtra) { edCtx = c; const l = xItems(); if (c.busy) { ev.preventDefault(); c.go = 1; xSum(); return; } if (xLeft()) { ev.preventDefault(); if (Sync.ai) { c.go = 1; askAI(); xSum(); } else needK(); return; } edCtx = null; addExtra(c, l); return; }
   if (c.tgt) { saveTarget(c); return; }
   if (c.cat) { ev.preventDefault(); edCtx = c; if (saveCat(c)) drawExtra(c.ret); return; }
   if (c.log) { saveLog(c, f); return; }

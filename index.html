@@ -132,6 +132,11 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .pgb.on{border-color:var(--acc);color:var(--acc);background:var(--acc-dim)}
 .prow small{display:block;color:var(--mut);font:600 13px/1.35 var(--sans);margin-top:3px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));column-gap:16px;align-items:start}
+/* Apple Watch (Dec 29) */
+.wcard{padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.wh{margin:0 0 8px;color:var(--mut);font:600 14px/1.35 var(--sans)}.wh b{font:800 20px/1 var(--disp);color:var(--ink)}
+.pch{position:relative;height:108px;margin-bottom:10px}.pch svg{display:block;width:100%;height:100%;border-radius:8px;background:var(--card2)}.pch path{fill:none;vector-effect:non-scaling-stroke}.pch .ln{stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}.pch .lim{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4}.pch small{position:absolute;left:5px;transform:translateY(-105%);font:700 11px/1 var(--sans);color:var(--ink)}
+.zn{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden}.zn i{min-width:3px}.zl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;color:var(--mut);font:600 13px/1.35 var(--sans)}.zl b{color:var(--ink)}.zl i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.prow.wr{border-left:5px solid var(--pc)}.wcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px;margin-bottom:8px}.wcmp .prow{margin:0}.wfold p{margin:0 0 8px}.wfold small{color:var(--mut)}
 /* this week, large */
 .wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wk7 div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .wk7 b{font:800 17px/1 var(--disp);color:var(--ink)}.wk7 small{font:600 11px/1 var(--sans)}.wk7 .no b{color:var(--faint)}.wk7 .cur{border-color:var(--mut)}.wk7 .on{background:#c8ff2e;color:var(--on)}.wk7 .on b{color:var(--on)}.wk7 .on.c{background:#5cc8ff}
@@ -238,7 +243,7 @@ details.fs>summary svg,#gtk svg{width:16px;height:16px;flex:none;fill:none;strok
 #side .see,.pgrid .see{margin:0;padding:0;list-style:none}.kbox .hint{color:var(--mut);font:600 12.5px/1.4 var(--sans);margin:8px 0 0}.kbox .edbtn{margin:8px 0 0}.see li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.see li:last-child{border:0}.see b:first-child{color:var(--acc)}
 .fst{display:block;width:100%;padding:8px 0;border-bottom:1px solid var(--line);font:600 15px/1.3 var(--sans)}.fst:last-child{border:0}.fst small{color:var(--mut);font:600 12.5px var(--sans)}.fst .mt{margin:6px 0 2px;height:5px;max-width:none}
 #gtk[hidden]+#help{margin-top:16px}.synl{margin-top:12px}.synl .chip{margin:0;min-height:44px}.synl .chip{gap:6px}.synl .chip.ok,.synl .chip.busy{border-color:transparent;background:none;padding-left:2px;color:var(--mut);font-weight:600}
-#ed,#login,#relog{will-change:auto}dialog::backdrop{transition:opacity .18s}dialog.bye::backdrop{opacity:0}
+#ed,#login,#relog,#mine{will-change:auto}dialog::backdrop{transition:opacity .18s}dialog.bye::backdrop{opacity:0}
 .ptr.bad{color:var(--red);border-color:rgba(255,77,77,.5)}
 /* back to top, pull to refresh, toast */
 .totop{position:fixed;right:max(16px,calc((100vw - 608px)/2));bottom:calc(18px + env(safe-area-inset-bottom));z-index:12;width:46px;height:46px;border-radius:50%;border:1px solid var(--acc);background:var(--card2);color:var(--acc);font:800 20px/1 var(--sans);box-shadow:0 8px 22px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -308,9 +313,10 @@ details.fs>summary svg,#gtk svg{width:16px;height:16px;flex:none;fill:none;strok
 #relog{width:min(420px,calc(100% - 24px));border:1px solid rgba(255,77,77,.5);border-radius:14px;background:var(--card);color:var(--ink);padding:18px;margin:auto}
 #relog::backdrop{background:rgba(0,0,0,.72)}
 #relog h3{margin:0 0 8px;font:800 26px/1 var(--disp);text-transform:uppercase;color:var(--red)}
-#relog .rl{margin:0 0 14px;color:var(--mut);font-size:15px}
-#relog .btns{display:flex;gap:8px}
-#relog .btns button{flex:1;min-height:46px;border-radius:99px;border:1px solid var(--line2);background:transparent;font:800 16px var(--disp);letter-spacing:.06em;text-transform:uppercase}
+#relog .rl,#mine .rl{margin:0 0 14px;color:var(--mut);font-size:15px}
+#relog .btns,#mine .btns{display:flex;gap:8px}
+#relog .btns button,#mine .btns button{flex:1;min-height:46px;border-radius:99px;border:1px solid var(--line2);background:transparent;font:800 16px var(--disp);letter-spacing:.06em;text-transform:uppercase}
+#mine{width:min(420px,calc(100% - 24px));border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);padding:18px;margin:auto}#mine::backdrop{background:rgba(0,0,0,.72)}#mine h3{margin:0 0 8px;font:800 26px/1 var(--disp);text-transform:uppercase}
 #relog .btns .pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
 /* Edit sheet (Dec 22): --vt / --kb = what the keyboard hides (set in JS), so the sheet always fits above it. Only the fields scroll. */
 #ed{--t:calc(12px + env(safe-area-inset-top));--b:12px;top:calc(var(--t) + var(--vt,0px));bottom:calc(var(--b) + var(--kb,0px));max-height:calc(100% - var(--t) - var(--b) - var(--vt,0px) - var(--kb,0px));width:min(520px,calc(100% - 24px));border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);padding:0;margin:auto;overflow:hidden}
@@ -319,7 +325,7 @@ details.fs>summary svg,#gtk svg{width:16px;height:16px;flex:none;fill:none;strok
 #ed .edhead{flex:none;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
 #edbody{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px 6px}
 html.lock{overflow:hidden}
-html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behind the login windows stays still too (Dec 25) */
+html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hidden} /* the page behind the login windows stays still too (Dec 25) */
 #ed::backdrop{background:rgba(0,0,0,.72)}
 #ed h3{outline:0;margin:0 0 12px;font:800 24px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
 #ed label{display:block;font:600 13px var(--sans);color:var(--mut);margin-bottom:10px}
@@ -455,6 +461,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
   <details id="app"><summary>App</summary><div>
   <button class="clear" id="reset">Clear today's ticks</button>
   <button class="clear" id="share">Send my plan changes to the other phone</button>
+  <button class="clear" id="owner">Whose phone is this?</button>
   <button class="clear" id="logout" data-s="out">Log out</button>
   <div class="foot" id="foot"></div></div></details>
   <div id="sync"></div>
@@ -468,6 +475,8 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <div class="btns"><button type="button" id="lgcancel">Cancel</button><button type="submit" class="pri" id="lgbtn">Log in</button></div></form></dialog>
 <dialog id="relog"><form method="dialog"><h3>⚠ Logged out</h3><p class="rl">This phone was logged out, so ticks and plan changes don't sync. Log in again to keep both phones the same.</p>
 <div class="btns"><button value="later" type="submit">Not now</button><button value="in" type="submit" class="pri">Log in</button></div></form></dialog>
+<dialog id="mine"><form method="dialog"><h3>Whose phone is this?</h3><p class="rl">The app will always open on this person. You can still look at the other one any time.</p>
+<div class="btns"><button value="r" type="submit">Roman</button><button value="m" type="submit">Mariia</button></div></form></dialog>
 <dialog id="ed"><form method="dialog" id="edf"><div class="edhead"><div class="edtop"><h3 id="edt" tabindex="-1" autofocus>Edit</h3><select id="edday" aria-label="Day" hidden></select></div><p id="edsub" aria-live="polite"></p>
 <div class="btns"><button type="button" id="edcancel">Cancel</button><button value="ok" type="submit" class="pri">Save</button></div></div><div id="edbody"></div></form></dialog>
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
@@ -476,7 +485,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261229153500';
+  const BUILD = '20261229190000';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -821,8 +830,10 @@ function setToday() {
   td = DAYS[(today.getDay() + 6) % 7];
 }
 setToday();
+// Whose phone this is (Dec 29): the app opens on this person, whoever was looked at last. Asked once per phone, not synced.
+let owner = ''; try { owner = (localStorage.getItem('gym-me') || '').match(/^[rm]$/) ? localStorage.getItem('gym-me') : ''; } catch (e) {}
 let ticks = {};
-try { const s = JSON.parse(localStorage.getItem('gym-who') || '{}'); if (s.p) st.p = s.p; ticks = JSON.parse(localStorage.getItem('gym-ticks') || '{}'); } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem('gym-who') || '{}'); if (s.p) st.p = s.p; if (owner) st.p = owner; ticks = JSON.parse(localStorage.getItem('gym-ticks') || '{}'); } catch (e) {}
 // ticks: key -> time it was tapped (ms). How long: tooOld().
 // Dec 23: ticks sync too (other phone + iPhone widget). tk: key -> [tick time or 0 = unticked, when that changed, 1 = not sent yet]. The newest change of a step wins.
 let tk = null; try { tk = JSON.parse(localStorage.getItem('gym-tk') || 'null'); } catch (e) {}
@@ -1149,7 +1160,7 @@ const Sync = (() => {
   function logout() { const k = auth && auth.key; saveAuth(null); try { localStorage.removeItem('gym-was-in'); } catch (e) {} if (k) call({ action: 'logout', key: k }).catch(() => {}); status = ''; state = 'off'; paint(); toast('Logged out. Changes and ticks stay on this phone only.'); }
   function askLogin() {
     let was = ''; try { was = localStorage.getItem('gym-was-in'); } catch (e) {}
-    if (auth || !was || sessionStorage.getItem('gym-relog-skip') || $('relog').open || $('login').open) return;
+    if (auth || !was || sessionStorage.getItem('gym-relog-skip') || $('relog').open || $('login').open || $('mine').open) return;
     state = 'out'; paint(); $('relog').showModal();
   }
   function paint() {
@@ -1200,13 +1211,81 @@ function widgetCards() {
 // ---- Progress (Dec 25): its own page behind the button at the top, nothing extra on the workout page
 let gym = { visits: [], weight: [] }; try { gym = JSON.parse(localStorage.getItem('gym-data') || 'null') || gym; } catch (e) {}
 const older = (was, now, day) => { const first = now.length ? day(now[0]) : ''; return first ? [...(was || []).filter((x) => day(x) < first).slice(-800), ...now] : now; };
-const saveGym = (g) => { if (!g || !Array.isArray(g.visits)) return false; g = { ...g, visits: older(gym.visits, g.visits, (v) => v.d), weight: older(gym.weight, g.weight || [], (x) => x[0]) }; const s = JSON.stringify(g), ch = s !== JSON.stringify(gym); if (ch) { gym = g; try { localStorage.setItem('gym-data', s); } catch (e) {} } return ch; };
+function saveGym(g) { if (!g || !Array.isArray(g.visits)) return false; g = { ...g, visits: older(gym.visits, g.visits, (v) => v.d), weight: older(gym.weight, g.weight || [], (x) => x[0]), pulse: [...(gym.pulse || []).filter((x) => !(g.pulse || []).some((y) => y.d === x.d)), ...(g.pulse || [])].sort((x, y) => x.d < y.d ? -1 : 1).slice(-60) }; const s = JSON.stringify(g), ch = s !== JSON.stringify(gym); if (ch) { gym = g; try { localStorage.setItem('gym-data', s); } catch (e) {} } return ch; }
 const pad = (s) => s.split('-').map((x) => x.padStart(2, '0')).join('-');
 const visitOn = (date) => gym.visits.find((v) => v.d === pad(date));
 const dayTxt = (s) => new Date(dateMs(s)).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
 function spark(v) { // small line, last point filled
   if (v.length < 2) return ''; const W = 96, H = 26, lo = Math.min(...v), hi = Math.max(...v), y = (n) => hi === lo ? H / 2 : H - 4 - (n - lo) / (hi - lo) * (H - 8), x = (i) => 3 + i * (W - 6) / (v.length - 1);
   return '<svg class="spk" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><polyline points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '"/><circle cx="' + x(v.length - 1).toFixed(1) + '" cy="' + y(v[v.length - 1]).toFixed(1) + '" r="3"/></svg>';
+}
+// ---- Apple Watch, minute by minute (Dec 29): the iPhone shortcut "Gym pulse" -> Home Assistant -> Gym sync. t = {d, s: start (sec), a / m: average / highest pulse per 15 sec (0 = none), k: meters per minute, x: [min, average, max, readings], w: starts of the later watch workouts}
+const pulseOn = (date) => (gym.pulse || []).find((v) => v.d === pad(date)), isRun = (x) => !!x.t && x.k >= 5.9;
+const partOf = (t, a, b) => { const l = t.a.slice(a * 4, b * 4).filter(Boolean), km = t.k.slice(a, b).reduce((n, x) => n + x, 0) / 1000; return { a, b, min: b - a, hr: l.length ? Math.round(l.reduce((n, x) => n + x, 0) / l.length) : 0, mx: Math.max(0, ...t.m.slice(a * 4, b * 4)), km, v: km / (b - a) * 60, top: Math.max(0, ...t.k.slice(a, b)) * .06 }; };
+// Which minutes belong to which step of the plan? The treadmill steps come in the order of the plan: the best fit of speed + planned minutes + the times of the ticks. The exercises after that: from tick to tick.
+function matchWatch(t, steps, key) {
+  const T = t.k.length, sp = t.k.map((m) => m * .06), tick = (x) => { const v = ticks[key + x.id]; return v > 1 ? (v / 1000 - t.s) / 60 : -1; }, out = [];
+  const f0 = steps.findIndex((x) => x.t), J = []; if (f0 >= 0) for (let i = f0; i < steps.length && steps[i].t; i++) J.push(i);
+  const spread = J.length > 1 && J.every((i, n) => !n || tick(steps[i]) - tick(steps[J[n - 1]]) > .4 * steps[i].min) && tick(steps[J[0]]) > 0; // ticked one by one, not all at the end
+  // Roman's watch: "Indoor Walk" or "Indoor Run" first, then "Traditional Strength". So the treadmill is over when the next workout starts (unless that would leave out most of it).
+  const cut = (t.w || []).map((x) => Math.round((x - t.s) / 60)).find((m) => m > 2 && m < T && m >= .6 * J.reduce((n, i) => n + steps[i].min, 0)) || 0, M = J.length && cut || T;
+  let end = 0;
+  if (J.length && (t.k.reduce((n, x) => n + x, 0) > 300 || spread)) {
+    const cost = (x, v) => isRun(x) ? (v >= 5.5 ? Math.min(.3, Math.abs(v - x.k) * .05) : v >= 3.5 ? .8 : 1.5) : v > 7 ? 2 : v < 2 ? 1.2 : Math.min(.8, Math.abs(v - x.k) / 3);
+    const idle = [0]; for (let m = 0; m < M; m++) idle.push(idle[m] + (sp[m] > 3.5 ? .5 : .02));
+    let was = idle.slice(); const from = [];
+    for (const i of J) {
+      const x = steps[i], c = [0], tk = spread ? tick(x) : -1, now = [], fr = []; for (let m = 0; m < M; m++) c.push(c[m] + cost(x, sp[m]));
+      for (let e = 0; e <= M; e++) { let b = was[e] + .6 + .35 * x.min, at = e; // the step was left out
+        for (let n = 1; n <= Math.min(e, 2 * x.min + 8); n++) { const q = was[e - n] + c[e] - c[e - n] + .35 * Math.abs(n - x.min) + (tk > 0 ? Math.min(.8, .15 * Math.abs(e - tk)) : 0); if (q < b) { b = q; at = e - n; } }
+        now.push(b); fr.push(at); }
+      was = now; from.push(fr);
+    }
+    let e = 0, b = 1e9; for (let m = 0; m <= M; m++) { const q = was[m] + idle[M] - idle[m]; if (q < b) { b = q; e = m; } }
+    end = e; for (let n = J.length - 1; n >= 0; n--) { const a = from[n][e]; if (a < e) out.unshift({ i: J[n], ...partOf(t, a, e) }); e = a; }
+  }
+  let prev = Math.max(end, J.length ? cut : 0); // exercises, core, stretches. Several ticks at once say nothing about each one.
+  steps.forEach((x, i) => { if (x.sec || x.opt || J.includes(i) || /^(sauna|hydromassage)/i.test(x.id)) return; const e = Math.round(tick(x)); if (e > T || e <= prev) return; if (e - prev <= 25 && !steps.some((y) => y !== x && !y.sec && Math.abs(tick(y) - tick(x)) < .25)) out.push({ i, ...partOf(t, prev, e) }); prev = e; });
+  return out;
+}
+const Z = [[0, 'under 120', '#5cc8ff'], [120, '120 to 155', '#c8ff2e'], [156, '156 to 170', '#ffad33'], [171, 'over 170', '#ff4d4d']]; // the limits of the running plan
+const zones = (L) => { const o = [0, 0, 0, 0]; for (const t of L) for (const b of t.a) if (b) o[b >= 171 ? 3 : b >= 156 ? 2 : b >= 120 ? 1 : 0] += .25; return o; };
+const zoneHTML = (o) => { const n = o.reduce((a, b) => a + b, 0) || 1; return '<div class="zn" aria-hidden="true">' + o.map((m, i) => m ? '<i style="flex:' + (m / n).toFixed(3) + ';background:' + Z[i][2] + '"></i>' : '').join('') + '</div><p class="zl">' + o.map((m, i) => m ? '<span><i style="background:' + Z[i][2] + '"></i>' + Z[i][1] + ' <b>' + (m < 1 ? 'under 1' : Math.round(m)) + ' min</b></span>' : '').join('') + '</p>'; };
+function pulseChart(t, L, steps, cardio) { // the highest pulse of every 15 seconds, behind it the steps in their colors
+  const n = t.m.length, seen = t.m.filter(Boolean), lo = Math.min(90, ...seen) - 3, hi = Math.max(cardio ? 160 : 0, ...seen) + 5, y = (v) => ((hi - v) / (hi - lo) * 100).toFixed(1), C = { w: '#ffad33', m: '#c8ff2e', r: '#5cc8ff' };
+  let d = '', gap = 9; t.m.forEach((v, i) => { if (!v) { gap++; return; } d += (gap > 8 ? 'M' : 'L') + i + ' ' + y(v); gap = 0; });
+  return '<div class="pch"><svg viewBox="0 0 ' + n + ' 100" preserveAspectRatio="none" role="img" aria-label="Pulse during the visit, ' + t.x[0] + ' to ' + t.x[2] + '">' + L.map((g) => '<rect x="' + g.a * 4 + '" y="0" width="' + (g.b - g.a) * 4 + '" height="100" fill="' + C[ph(steps[g.i])] + '" opacity="' + (g.i % 2 ? .13 : .2) + '"/>').join('') + (cardio ? '<path d="M0 ' + y(155) + 'H' + n + '" class="lim"/>' : '') + '<path d="' + d + '" class="ln"/></svg>' + (cardio ? '<small style="top:' + y(155) + '%">155</small>' : '') + '</div>';
+}
+function watchTips(t, L, steps, w, fri) { // plain words from the real numbers, the most important first
+  const o = [], runs = L.filter((g) => isRun(steps[g.i])), min = (m) => m < 1 ? 'less than a minute' : many(Math.round(m), 'minute'), hot = fri && fast(w);
+  if (runs.length) {
+    const k = Math.min(...runs.map((g) => steps[g.i].k)), a = Math.min(...runs.map((g) => g.a)), b = Math.max(...runs.map((g) => g.b)), bins = t.m.slice(a * 4, b * 4).filter(Boolean), mx = Math.max(0, ...bins), top = Math.max(...runs.map((g) => g.top)), o155 = bins.filter((x) => x > 155).length / 4, o170 = bins.filter((x) => x > 170).length / 4, sprint = !hot && top > k * 1.35;
+    if (o170) o.push('Your pulse was over 170 for ' + min(o170) + ', the highest was ' + mx + '. ' + (sprint ? 'That was the fast part. ' : '') + 'Next time walk as soon as it is over 170, until it is under 150.');
+    else if (o155 > (b - a) / 4 && !hot) o.push('Your pulse was over 155 for ' + min(o155) + ' of the run. Next time run 0.3 mph slower or walk 1 minute.');
+    else if (bins.length && !hot) o.push('Good: the run stayed easy, ' + (mx > 155 ? 'almost all of it under 155.' : 'always under 155.'));
+    if (sprint) { const nf = [...Array(12)].map((_, i) => w + i).find((x) => x > w && fast(x)); o.push('This run is meant to be easy, ' + mph(k) + ' mph. Legs and tendons need longer than the heart to get used to running, so a sprint is a risk now.' + (nf ? ' Fast minutes come on Friday in week ' + nf + '.' : '')); }
+  }
+  const c = L.filter((g) => steps[g.i].t && ph(steps[g.i]) === 'r').pop(); if (c) { const l = t.a.slice(c.b * 4 - 4, c.b * 4).filter(Boolean), e = l.length ? l[l.length - 1] : 0; if (e > 125) o.push('At the end of the cool-down your pulse was still ' + e + '. Walk slowly for 2 or 3 minutes more.'); }
+  return o;
+}
+function dayDone(date) { // which workout was really done on this date (also one that was moved): the one with the most ticks
+  const n = dnum(new Date(dateMs(date))); let best = null, c = 0;
+  for (const i of [n, ...[...Array(20)].map((_, j) => n - 13 + j)]) { if (i < 0 || c > 3) continue; const [w, d] = dayAt(i), x = dayOf('r', w, d); if (pad(x.date) !== date) continue; const k = x.steps.filter((y) => !y.sec && ticks[x.key + y.id] > 1).length + (i === n ? .5 : 0); if (k > c) { c = k; best = { w, d, ...x }; } }
+  return best;
+}
+function watchHTML(t, r, w) {
+  const S = r.steps, L = matchWatch(t, S, r.key), cardio = S.some(isRun), run = L.filter((g) => S[g.i].t), oth = L.filter((g) => !S[g.i].t);
+  const beat = (g) => g.hr ? 'pulse ' + g.hr + ', highest ' + g.mx : 'no pulse', tips = watchTips(t, L, S, w, r.r0.k === 'fri');
+  const row = (g) => { const x = S[g.i]; return '<div class="prow wr ph-' + ph(x) + '"><div><b>' + g.min + ' min' + (g.v > .5 ? ' · ' + mph(g.v) + ' mph' : '') + '</b><small>' + esc(x.nm) + ' · ' + beat(g) + (isRun(x) && g.top > g.v * 1.2 ? '. Fastest minute ' + mph(g.top) + ' mph' : '') + '</small><small class="pl">Plan: ' + x.min + ' min · ' + mph(x.k) + ' mph</small></div></div>'; };
+  return '<div class="sec">Apple Watch</div><div class="wcard"><p class="wh"><b>Pulse ' + t.x[1] + '</b> on average, highest <b>' + t.x[2] + '</b></p>' + pulseChart(t, L, S, cardio) + zoneHTML(zones([t])) + '</div>' + (tips.length ? '<div class="note wt3"><span>♥&#xFE0E;</span><span>' + tips.join('<br>') + '</span></div>' : '') +
+    (run.length ? '<div class="pm">Plan and what you did</div><div class="wcmp">' + run.map(row).join('') + '</div>' : '') +
+    (oth.length ? '<details class="wfold"><summary>Pulse per exercise</summary><div>' + oth.map((g) => '<p>' + esc(S[g.i].nm) + '<br><small>' + g.min + ' min · ' + beat(g) + '</small></p>').join('') + '</div></details>' : '');
+}
+function pulseStats(P) { // Stats: time in each pulse zone and all runs of the period
+  const V = (gym.pulse || []).filter((t) => { const n = dnum(new Date(dateMs(t.d))); return n >= P.a && n <= P.b; }); if (!V.length) return '';
+  const R = V.map((t) => { const r = dayDone(t.d); if (!r) return null; const g = matchWatch(t, r.steps, r.key).filter((x) => isRun(r.steps[x.i])); return g.length ? { t, g: partOf(t, g[0].a, g[g.length - 1].b), w: r.w, d: r.d } : null; }).filter(Boolean), hi = Math.max(...V.map((t) => t.x[2]));
+  return '<div class="sec">Pulse</div><div class="wcard"><p class="wh">Highest <b>' + hi + '</b> in ' + many(V.length, 'visit') + '</p>' + zoneHTML(zones(V)) + '</div>' +
+    (R.length ? '<div class="sec">Runs</div>' + (R.length > 1 ? '<div class="prow"><div><b>' + R.reduce((n, x) => n + x.g.km, 0).toFixed(1) + ' km</b><small>' + many(R.length, 'run') + ', average pulse of each run</small></div>' + spark(R.slice(-20).map((x) => x.g.hr)) + '</div>' : '') + R.slice(-8).reverse().map((x) => '<button class="prow" data-nd="' + x.w + ',' + x.d + '"><div><b>' + x.g.min + ' min · ' + mph(x.g.v) + ' mph</b><small>' + dayTxt(x.t.d) + ' · ' + x.g.km.toFixed(2) + ' km · pulse ' + x.g.hr + ', highest ' + x.g.mx + '</small></div></button>').join('') : '');
 }
 // ---- Stats per week, month or year, and the ones before (Dec 29). Days are numbers here, 0 = Mon Dec 21, 2026.
 const dnum = (t) => Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - START) / 864e5), dday = (n) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + n);
@@ -1263,7 +1342,8 @@ function progressHTML(p) {
   if (!WIDE.matches) h += left;
   h += aiHTML(p, 'w', P, s.did > 0, 'After the first workout of this ' + PERS[P.k] + ' you can ask here.');
   const g = p === 'r' ? kgIn(p, P) : { a: 0 }; if (g.a) h += '<div class="sec">Body weight</div><div class="prow"><div><b>' + g.a.toFixed(1) + ' kg</b><small>' + g.txt + '</small></div>' + spark(g.sp) + '</div>';
-  if (s.vs.length && P.k !== 'y') h += '<div class="sec">Gym visits</div>' + s.vs.slice().reverse().map((v) => '<div class="prow"><div><b>' + Math.round((v.e - v.s) / 60) + ' min</b><small>' + dayTxt(v.d) + ' · ' + fmt(v.s * 1000) + ' – ' + fmt(v.e * 1000) + (p === 'r' && v.kcal ? ' · ' + v.kcal + ' kcal' : '') + (p === 'r' && v.hr && v.hr[2] ? ' · heart ' + (v.hr[1] ? v.hr[1] + ', max ' : 'max ') + v.hr[2] : '') + '</small></div></div>').join('');
+  if (p === 'r') h += pulseStats(P);
+  if (s.vs.length && P.k !== 'y') h += '<div class="sec">Gym visits</div>' + s.vs.slice().reverse().map((v) => { const t = p === 'r' && pulseOn(v.d); return t ? { ...v, hr: t.x } : v; }).map((v) => '<div class="prow"><div><b>' + Math.round((v.e - v.s) / 60) + ' min</b><small>' + dayTxt(v.d) + ' · ' + fmt(v.s * 1000) + ' – ' + fmt(v.e * 1000) + (p === 'r' && v.kcal ? ' · ' + v.kcal + ' kcal' : '') + (p === 'r' && v.hr && v.hr[2] ? ' · heart ' + (v.hr[1] ? v.hr[1] + ', max ' : 'max ') + v.hr[2] : '') + '</small></div></div>').join('');
   else if (s.vs.length) h += '<div class="sec">Gym visits</div><div class="prow"><div><b>' + n0(s.min / 60) + ' hours</b><small>' + many(s.vs.length, 'visit') + ' · ' + avg + ' min each</small></div></div>';
   h += '</div><div><div class="sec">Weights</div>';
   const G = Object.entries(POOL).map(([m, o]) => [o.nm, o.L.map((e) => e[0]).filter((n) => by[n])]).filter((x) => x[1].length);
@@ -2081,6 +2161,7 @@ function render() {
   if (ms) h += '<div class="note"><span>↺</span><span><b>' + esc(titleOf((st.p === 'r' ? roman : mariia)(...ms).h)) + '</b> from ' + ms[1] + ' is not done.<br><button class="edbtn go" data-go="' + ms.join() + '">▶&#xFE0E; Do it today</button></span></div>';
   if (editing) h += '<div class="edtools"><p>Changes count for every ' + (titleOf(KN[r0.k] || '') || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks. A new name shows everywhere, for both of you.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo names + every-day</button>' : '') + '</div>';
   if (st.p === 'r' && (r0.k === 'run' || r0.k === 'fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. ' + (r0.k === 'fri' && fast(st.w) ? 'Heart rate over 170: walk until it is under 150.' : 'Heart rate over 155: slow down 0.3 mph or walk 1 min.') + '</span></div>';
+  const wt = st.p === 'r' && !editing && pulseOn(date); if (wt && all.some((i) => tk(i) > 1)) h += watchHTML(wt, { r0, key, steps: r.steps }, st.w) + '<div class="sec">Exercises</div>';
   const firstLift = editing ? -1 : r.steps.findIndex((x) => x.lift); // the 'take turns' tip sits right above the first machine
   let grp = ''; // warm-ups after each other share one card
   h += '<div class="sg">' + r.steps.map((x, i) => { const g = editing ? '' : mini(x), o = (grp && grp !== g ? '</div>' : '') + (g && grp !== g ? '<div class="grp ph-' + g + '"><div class="tag"><span>' + (g === 'w' ? 'Warm-up' : 'Cool-down') + '</span></div>' : ''); grp = g; return o + (i === firstLift ? '<div class="note"><span>⇄</span><span>' + TURNS + '</span></div>' : '') + stepHTML(x, i, key, nowI); }).join('') + (grp ? '</div>' : '') + '</div>';
@@ -2105,6 +2186,7 @@ const gymHelp = () => `
 <li>Every week shows another way to do them.</li></ul></div></details>
 <details><summary>Heart rate · Roman</summary><div><div class="hr">
 <span>Warm-up walk</span><b>105-120</b><span>Easy run</span><b>120-155</b><span>Fast minutes (some Fridays from week 9)</span><b>150-170</b><span>Cool-down</span><b>below 120</b><span>Wednesday walk</span><b>105-130</b></div>
+<p><b>After the workout</b> your Apple Watch data shows up on that day by itself: pulse, speed and what fits the plan. On a treadmill the watch only estimates the speed, so it can differ from the display.</p>
 <p>Over 170: slow down or walk 1 min until under 150. Chest pain, fainting, or a racing heart that won't slow with rest: call 911. Dizziness or skipping heartbeat: see a doctor (Health Links nurse line 204-788-8200).</p></div></details>
 <details><summary>Exercises + weights</summary><div><ul>
 <li><b>The same exercises every week,</b> so you learn them well and see that you get stronger.</li>
@@ -2136,7 +2218,7 @@ ${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>'
 <li>Warm-up: walking is the best warm-up; short stretches under 60 sec per muscle barely affect strength, longer ones cut it by 4-7% (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680">Chaabene 2019</a>), so the stretches stay at the end.</li>
 <li>Sauna max 15-20 min, water after (<a href="https://www.harvardhealth.org/healthy-aging-and-longevity/saunas-and-your-health">Harvard Health</a>). Hydromassage max 15 min (<a href="https://dahlc.mayoclinic.org/?p=2784">Mayo Clinic</a>).</li></ul></div></details>`;
 
-const statHelp = () => fold_('Help', ulist(['<b>⚡ or fork and knife:</b> workouts or meals.', '<b>Week, Month, Year:</b> ‹ and › go back and forward. Tap a week or a month in the lists and charts to open it.', '<b>Foods you added:</b> everything that was not from the plan, by how often, calories or protein.', '<b>AI advice:</b> looks at the period you picked, for workouts and for meals.', '<b>Meals:</b> only finished days count, today would look too low. Orange = more than 100 kcal over the target. Tap a bar to open that day.', '<b>Pale green = only the plan:</b> nothing was tapped by hand that day.', '<b>Workouts:</b> a day counts when most of its exercises are ticked, on the date it was really done. Filled = done, gray frame = today. The Wednesday walk is a bonus.', '<b>The arrow at the top</b> goes from Gym to Meals to Stats. Swipe right = back.']));
+const statHelp = () => fold_('Help', ulist(['<b>⚡ or fork and knife:</b> workouts or meals.', '<b>Week, Month, Year:</b> ‹ and › go back and forward. Tap a week or a month in the lists and charts to open it.', '<b>Foods you added:</b> everything that was not from the plan, by how often, calories or protein.', '<b>AI advice:</b> looks at the period you picked, for workouts and for meals.', '<b>Meals:</b> only finished days count, today would look too low. Orange = more than 100 kcal over the target. Tap a bar to open that day.', '<b>Pale green = only the plan:</b> nothing was tapped by hand that day.', '<b>Workouts:</b> a day counts when most of its exercises are ticked, on the date it was really done. Filled = done, gray frame = today. The Wednesday walk is a bonus.', '<b>Pulse and runs:</b> the real numbers from the Apple Watch. Blue = under 120, green = 120 to 155 (easy run), orange = up to 170, red = over 170. Tap a run to open that day.', '<b>The arrow at the top</b> goes from Gym to Meals to Stats. Swipe right = back.']));
 // ---- toast
 let toastT;
 function toast(msg, undo, label) { // over an open window it has to be inside of it
@@ -2189,7 +2271,7 @@ const outClick = (e) => {
   if (e.target.closest('#hbtn')) { openName('Rename title', titleOf(cur.h0), { title: cur.h0 }); return; }
   if (e.target.closest('#edbtn')) { editing = !editing; if (editing) Sync.pull(); render(); return; }
   if (st.pg && foodClick(e)) return;
-  const nd = e.target.closest('[data-nd]'); if (nd) { const [w, d] = nd.dataset.nd.split(','); st.w = +w; st.d = d; render(); window.scrollTo(0, 0); return; }
+  const nd = e.target.closest('[data-nd]'); if (nd) { const [w, d] = nd.dataset.nd.split(','); if (st.pg) { trail.push({ ...here(), j: 1 }); st.pg = 0; } st.w = +w; st.d = d; render(); window.scrollTo(0, 0); return; }
   if (e.target.closest('#gobtn')) { doToday(st.w, st.d); return; }
   const no = e.target.closest('#nobtn');
   if (no) { const n = cur.steps.filter((x) => !x.sec && ticks[$('out').dataset.key + x.id]).length; if (n) confirm2(no, 'Sure? Removes ' + n + (n > 1 ? ' ticks' : ' tick'), notToday); else notToday(); return; }
@@ -2317,7 +2399,7 @@ function sheet(dl, body, shut) {
   });
   dl.addEventListener('close', () => { if (dl.contains($('toast'))) document.body.appendChild($('toast')); });
 }
-sheet($('ed'), $('edbody'), () => leaveEd()); sheet($('login'), null, () => $('login').close()); sheet($('relog'), null, () => $('relog').close('later'));
+sheet($('ed'), $('edbody'), () => leaveEd()); sheet($('login'), null, () => $('login').close()); sheet($('relog'), null, () => $('relog').close('later')); sheet($('mine'), null, () => $('mine').close(''));
 foodHook = () => { if ($('ed').open && edCtx && edCtx.xtra) { const f = $('edf').elements; edCtx.v = { xn: f.xn.value, xk: f.xk.value, xp: f.xp.value }; edCtx.top = $('edbody').scrollTop; drawExtra(edCtx); } };
 $('edday').addEventListener('change', () => { const c = edCtx; if (!c || !c.xtra) return; [c.w, c.d] = dayAt(+$('edday').value); if (!c.pick) c.m = guessMeal(c, xItems()); $('xyd').innerHTML = ydHTML(c); xSum(); });
 $('edbody').addEventListener('click', (ev) => { // own food lists + one logged food
@@ -2397,6 +2479,15 @@ $('edf').addEventListener('submit', (ev) => {
 // ---- send edits to the other phone with a link
 $('lgf').addEventListener('submit', (e) => { e.preventDefault(); Sync.submitLogin(); });
 $('lgcancel').addEventListener('click', () => $('login').close());
+const askOwner = () => { $('mine').returnValue = ''; $('mine').showModal(); };
+$('owner').addEventListener('click', askOwner);
+$('mine').addEventListener('close', () => {
+  const v = $('mine').returnValue;
+  if (v === 'r' || v === 'm') { owner = v; try { localStorage.setItem('gym-me', v); } catch (e) {} toOwner(); toast('This phone now opens on ' + (v === 'r' ? 'Roman' : 'Mariia')); }
+  if (!Sync.on) Sync.askLogin();
+});
+const ownLabel = () => { $('owner').textContent = owner ? 'This phone opens on ' + (owner === 'r' ? 'Roman' : 'Mariia') + ' · Change' : 'Whose phone is this?'; };
+function toOwner() { ownLabel(); if (!owner || st.p === owner) return; st.p = owner; BC = {}; trail = []; [st.w, st.d] = nowDay(); save(); render(); window.scrollTo(0, 0); }
 $('relog').addEventListener('close', () => { if ($('relog').returnValue === 'in') Sync.login(); else sessionStorage.setItem('gym-relog-skip', '1'); });
 $('syncchip').addEventListener('click', () => { if (!Sync.on) { Sync.login(); return; } syncNow(); });
 const syncNow = () => Sync.pull().then(() => { Sync.paint(); toast(document.querySelector('#syncchip.ok') ? '✓ Synced' : '⚠ Not synced. Check the internet.'); });
@@ -2476,6 +2567,9 @@ document.addEventListener('visibilitychange', () => {
   const old = dkey; setToday();
   if (dkey !== old) { BC = {}; if (!Sync.on) foodDay(); [st.w, st.d] = nowDay(); render(); }
 });
+// ---- away for a minute or more = opened again: back to the owner of the phone. Shorter (a message, the camera), an open window or edit: stay.
+let leftAt = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { leftAt = Date.now(); return; } if (leftAt && Date.now() - leftAt >= 6e4 && !editing && !document.querySelector('dialog[open]')) toOwner(); leftAt = 0; });
 
 // ---- swipe to the right anywhere = back (the dates keep their own swipe). In Safari the left edge belongs to Safari.
 (function () {
@@ -2520,11 +2614,13 @@ document.addEventListener('visibilitychange', () => {
 
 if (!Sync.on) fillLogs(); // with sync: after the first answer, so both phones know the same weights
 // A new version loads the page again: back to the same place.
-window.__keep = () => { try { sessionStorage.setItem('gym-view', JSON.stringify({ ...here(), t: Date.now() })); } catch (e) {} };
+window.__keep = () => { try { sessionStorage.setItem('gym-view', JSON.stringify({ ...here(), p: st.p, t: Date.now() })); } catch (e) {} };
 let kept = null; try { kept = JSON.parse(sessionStorage.getItem('gym-view') || 'null'); sessionStorage.removeItem('gym-view'); } catch (e) {}
+if (kept && Date.now() - kept.t < 6e4 && kept.p) st.p = kept.p;
 [st.w, st.d] = home(st.p); if (kept && Date.now() - kept.t < 6e4) { st.pg = kept.pg; st.w = kept.w; st.d = kept.d; } else kept = null;
 render(); if (kept) window.scrollTo(0, kept.y);
 Sync.paint();
+ownLabel(); if (!owner) askOwner();
 Sync.ready.then(() => { Sync.paint(); if (!Sync.on) Sync.askLogin(); return Sync.pull(); });
 }
 </script>

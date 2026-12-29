@@ -49,6 +49,11 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 /* Names bar (Dec 26): away when scrolling down, back after a small scroll up (.off / .pin: see "names bar" in the script). Floats, no solid strip. */
 #who{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:5;transition:transform .26s cubic-bezier(.3,.7,.3,1),box-shadow .2s}
 #who.pin{border-color:var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.6)}
+/* Duo open, held upright (Dec 28, Roman): it floats at the very top, in one line with the clock, not under it. Mariia's name moves left while it floats: the clock and the live icons cover the last ~222 px. */
+@media (min-width:600px) and (max-width:759px) and (orientation:portrait){
+  #who{top:min(18px,calc(8px + env(safe-area-inset-top)))}
+  #who [data-p=m]{transition:padding-right .26s cubic-bezier(.3,.7,.3,1)}#who.pin [data-p=m]{padding-right:191px}
+}
 #who.off{transform:translateY(calc(-100% - 40px - env(safe-area-inset-top)));box-shadow:none}
 
 .strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin-bottom:8px;scroll-snap-type:x proximity}
@@ -467,7 +472,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261228181500';
+  const BUILD = '20261228191500';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {

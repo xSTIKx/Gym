@@ -134,9 +134,13 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));column-gap:16px;align-items:start}
 /* this week, large */
 .wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wk7 div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
-.wk7 b{font:800 17px/1 var(--disp);color:var(--ink)}.wk7 small{font:600 11px/1 var(--sans)}.wk7 .no b{color:var(--faint)}.wk7 .cur{border-color:var(--acc)}.wk7 .on{background:#c8ff2e;color:var(--on)}.wk7 .on b{color:var(--on)}.wk7 .on.c{background:#5cc8ff}
-.wk12{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;max-width:340px}
-.wk12>div{display:grid;grid-template-columns:26px repeat(7,1fr);gap:5px;align-items:center;margin-bottom:5px}
+.wk7 b{font:800 17px/1 var(--disp);color:var(--ink)}.wk7 small{font:600 11px/1 var(--sans)}.wk7 .no b{color:var(--faint)}.wk7 .cur{border-color:var(--mut)}.wk7 .on{background:#c8ff2e;color:var(--on)}.wk7 .on b{color:var(--on)}.wk7 .on.c{background:#5cc8ff}
+.per{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px}.pk,.pn{display:flex;gap:6px;align-items:center}.pk{margin-bottom:8px}.per .pk{margin:0}
+.pk button,.pn button{min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mut);font:700 13.5px var(--sans)}.pk .on{border-color:var(--acc);color:var(--acc)}
+.pn button{width:44px;padding:0;color:var(--ink);font-size:20px}.pn button:disabled{opacity:.3}.pn b{margin-left:6px;font:800 19px/1.1 var(--disp)}
+.wk12{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;max-width:420px}
+.wk12>div,.wk12>button{display:grid;grid-template-columns:62px repeat(7,1fr);gap:5px;align-items:center;width:100%;padding:0;border:0;background:none;text-align:left}.wk12>button{min-height:44px}.wk12>button:disabled{opacity:.5}
+button.prow{width:100%;text-align:left;color:var(--ink)}button.prow:disabled{opacity:.5}
 .wk12 b{font:800 14px/1 var(--disp);color:var(--mut)}.wk12 .cur b{color:var(--acc)}
 .wk12 span{font:600 11px var(--sans);color:var(--faint);text-align:center}
 .wk12 i{height:12px;border-radius:4px;background:transparent}
@@ -472,7 +476,7 @@ html:has(#login[open]),html:has(#relog[open]){overflow:hidden} /* the page behin
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261228191500';
+  const BUILD = '20261229153500';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -807,7 +811,7 @@ const waysFor = (p, w, d, slot, nm, L, big) => { const sw = pick(p, w, d, slot, 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---- state
-const st = { p: 'r', w: 1, d: 'Mon', pg: 0, sv: 'f' }; try { st.sv = localStorage.getItem('gym-sv') || 'f'; } catch (e) {} // pg: 0 Gym, 2 Meals, 1 Stats. sv: Stats of w = workouts, f = meals
+const st = { p: 'r', w: 1, d: 'Mon', pg: 0, sv: 'f', pr: 'w', po: 0, tp: 'c' }; try { st.sv = localStorage.getItem('gym-sv') || 'f'; st.pr = (localStorage.getItem('gym-pr') || '').match(/^[wmy]$/) ? localStorage.getItem('gym-pr') : 'w'; st.tp = (localStorage.getItem('gym-tp') || '').match(/^[ckp]$/) ? localStorage.getItem('gym-tp') : 'c'; } catch (e) {} // pg: 0 Gym, 2 Meals, 1 Stats. sv: Stats of w = workouts, f = meals. pr: Stats per w = week, m = month, y = year, po = how many of them back. tp: foods by c = how often, k = kcal, p = protein
 let today, dkey, tw, td;
 function setToday() {
   const n = new Date();
@@ -1081,8 +1085,9 @@ const Sync = (() => {
       return j;
     } finally { clearTimeout(to); }
   }
-  const ok = () => { last = Date.now(); status = ''; state = 'ok'; try { localStorage.setItem('gym-sync-last', String(last)); } catch (e) {} paint(); };
-  const fail = (e) => { const out = /log in/i.test(e.message) || !auth; if (out) setTimeout(askLogin, 300); status = out ? 'You were logged out. Log in again to sync.' : 'No connection right now. It will sync when the phone is online.'; state = out ? 'out' : 'err'; paint(); };
+  let retry = 0; // right after the iPhone wakes up the first try often has no connection yet: once more after 4 seconds
+  const ok = () => { retry = 0; last = Date.now(); status = ''; state = 'ok'; try { localStorage.setItem('gym-sync-last', String(last)); } catch (e) {} paint(); };
+  const fail = (e) => { const out = /log in/i.test(e.message) || !auth; if (out) setTimeout(askLogin, 300); status = out ? 'You were logged out. Log in again to sync.' : 'No connection right now. It will sync when the phone is online.'; state = out ? 'out' : 'err'; paint(); if (!out && !retry) { retry = 1; setTimeout(pull, 4000); } };
   function apply(r) {
     if (r && r.t > edT) {
       const inc = mig(r.edits), changed = JSON.stringify(inc) !== JSON.stringify(edits);
@@ -1194,7 +1199,8 @@ function widgetCards() {
 }
 // ---- Progress (Dec 25): its own page behind the button at the top, nothing extra on the workout page
 let gym = { visits: [], weight: [] }; try { gym = JSON.parse(localStorage.getItem('gym-data') || 'null') || gym; } catch (e) {}
-const saveGym = (g) => { if (!g || !Array.isArray(g.visits)) return false; const s = JSON.stringify(g), ch = s !== JSON.stringify(gym); if (ch) { gym = g; try { localStorage.setItem('gym-data', s); } catch (e) {} } return ch; };
+const older = (was, now, day) => { const first = now.length ? day(now[0]) : ''; return first ? [...(was || []).filter((x) => day(x) < first).slice(-800), ...now] : now; };
+const saveGym = (g) => { if (!g || !Array.isArray(g.visits)) return false; g = { ...g, visits: older(gym.visits, g.visits, (v) => v.d), weight: older(gym.weight, g.weight || [], (x) => x[0]) }; const s = JSON.stringify(g), ch = s !== JSON.stringify(gym); if (ch) { gym = g; try { localStorage.setItem('gym-data', s); } catch (e) {} } return ch; };
 const pad = (s) => s.split('-').map((x) => x.padStart(2, '0')).join('-');
 const visitOn = (date) => gym.visits.find((v) => v.d === pad(date));
 const dayTxt = (s) => new Date(dateMs(s)).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
@@ -1202,26 +1208,67 @@ function spark(v) { // small line, last point filled
   if (v.length < 2) return ''; const W = 96, H = 26, lo = Math.min(...v), hi = Math.max(...v), y = (n) => hi === lo ? H / 2 : H - 4 - (n - lo) / (hi - lo) * (H - 8), x = (i) => 3 + i * (W - 6) / (v.length - 1);
   return '<svg class="spk" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><polyline points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '"/><circle cx="' + x(v.length - 1).toFixed(1) + '" cy="' + y(v[v.length - 1]).toFixed(1) + '" r="3"/></svg>';
 }
+// ---- Stats per week, month or year, and the ones before (Dec 29). Days are numbers here, 0 = Mon Dec 21, 2026.
+const dnum = (t) => Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - START) / 864e5), dday = (n) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + n);
+const PERS = { w: 'week', m: 'month', y: 'year' }, isAB = (k) => /^[AB]$/.test(k), planned = (k) => /^(A|B|run|fri)$/.test(k); // the easy Wednesday walk is optional
+const span = (a, b) => { const x = dday(a), y = dday(b), m = (t) => t.toLocaleDateString('en-CA', { month: 'short' }).replace('.', ''); return m(x) + ' ' + x.getDate() + (a === b ? '' : ' – ' + (m(x) === m(y) ? '' : m(y) + ' ') + y.getDate()); };
+function per(k = st.pr, o = st.po) { // a..b = first and last day, e = the last one that is not in the future
+  const Y = today.getFullYear(), M = today.getMonth(), x = k === 'm' ? new Date(Y, M - o, 1) : new Date(Y - o, 0, 1);
+  const a = k === 'w' ? (tw - 1 - o) * 7 : dnum(x), b = k === 'w' ? a + 6 : dnum(k === 'm' ? new Date(Y, M - o + 1, 0) : new Date(Y - o, 11, 31));
+  return { k, o, x, a: Math.max(0, a), b, e: Math.min(b, todayNo()), more: a > 0, word: (o ? 'that ' : 'this ') + PERS[k], nm: k === 'w' ? span(Math.max(0, a), b) : k === 'm' ? x.toLocaleDateString('en-CA', { month: 'long', year: 'numeric' }) : x.getFullYear() + (o ? '' : ' to date') };
+}
+function parts(P) { // the smaller pieces: days of a week, weeks of a month, months of a year. go = what a tap opens
+  const o = []; if (P.k === 'w') for (let n = P.a; n <= P.b; n++) { const [w, d] = dayAt(n); o.push({ a: n, b: n, l: d[0] + '<br>' + dday(n).getDate(), t: dateTxt(w, d), at: 'data-hd="' + w + ',' + d + '"' }); }
+  else if (P.k === 'm') for (let w = Math.floor(P.a / 7) + 1; (w - 1) * 7 <= P.b; w++) { const a = Math.max(P.a, (w - 1) * 7), b = Math.min(P.b, w * 7 - 1); o.push({ a, b, w, l: dday(a).getDate() + (a === b ? '' : '–' + dday(b).getDate()), t: span(a, b), at: 'data-go="w,' + (tw - w) + '"' }); }
+  else for (let m = 0; m < 12; m++) { const x = new Date(P.x.getFullYear(), m, 1), b = dnum(new Date(P.x.getFullYear(), m + 1, 0)); if (b >= 0) o.push({ a: Math.max(0, dnum(x)), b, l: x.toLocaleDateString('en-CA', { month: 'short' }).slice(0, 3), t: x.toLocaleDateString('en-CA', { month: 'long' }), at: 'data-go="m,' + ((today.getFullYear() - x.getFullYear()) * 12 + today.getMonth() - m) + '"' }); }
+  return o;
+}
+const pills = (name, L, on) => '<div class="pk" role="group">' + L.map(([k, t]) => '<button data-' + name + '="' + k + '"' + (on === k ? ' class="on"' : '') + ' aria-pressed="' + (on === k) + '">' + t + '</button>').join('') + '</div>';
+const perHTML = (P) => '<div class="per">' + pills('pr', [['w', 'Week'], ['m', 'Month'], ['y', 'Year']], P.k) + '<div class="pn"><button data-po="1" aria-label="The ' + PERS[P.k] + ' before"' + (P.more ? '' : ' disabled') + '>‹</button><button data-po="-1" aria-label="The next ' + PERS[P.k] + '"' + (P.o ? '' : ' disabled') + '>›</button><b>' + P.nm + '</b></div></div>';
+// What was really done on a date, whichever day's card was used: a workout done early or late counts on the day it was done, never on the day it was planned for.
+function doneDays(p) {
+  const id = 'dn' + p; if (BC[id]) return BC[id]; const o = {}, x = doneIdx();
+  for (const c in x) { if (c[0] !== p) continue; const w = +c.slice(1, -3), k = week(w, c.slice(-3)); for (const t in x[c]) if (x[c][t] >= (isAB(k) ? 4 : 2)) { const n = dnum(new Date(dateMs(t))); if (!o[n] || !isAB(o[n])) o[n] = k; } }
+  return (BC[id] = o);
+}
+function trainDays(p, a, b) { // on = done that day, due = planned and not done on another day of the same week
+  const D = doneDays(p), o = [];
+  for (let n = a; n <= b; n++) { const [w, d] = dayAt(n), k = week(w, d), t = D[n] ? '' : wasDone(p, w, d), m = t ? dnum(new Date(dateMs(t))) : -1; o.push({ n, d, k: D[n] || k, on: !!D[n], due: !D[n] && planned(k) && !(m >= 0 && Math.floor(m / 7) === w - 1), moved: m >= 0 && Math.floor(m / 7) === w - 1 }); }
+  return o;
+}
+function trainSum(p, a, b, all) { // all = also the days still to come (the running week)
+  const L = trainDays(p, a, b), on = L.filter((x) => x.on), wt = on.filter((x) => isAB(x.k)).length, miss = L.filter((x) => x.due && x.n < todayNo()), vs = gym.visits.filter((v) => { const n = dnum(new Date(dateMs(v.d))); return v.e > v.s && n >= a && n <= b; }), min = vs.reduce((n, v) => n + (v.e - v.s) / 60, 0);
+  return { L, did: on.length, wt, ca: on.length - wt, miss, of: on.length + (all ? L.filter((x) => x.due).length : miss.length), vs, min };
+}
+const many = (n, a, b) => n + ' ' + (n === 1 ? a : b || a + 's');
+const wtca = (s) => [s.wt && s.wt + ' × weights', s.ca && s.ca + ' × cardio'].filter(Boolean).join(' · ');
+function liftsIn(p, P) { // exercise -> all of them up to the end of the period, l = in it, was = the weight to compare with
+  const by = {}, o = {};
+  for (const k in ticks) { const m = k[0] === p && ticks[k] > 0 && k.match(LOGK); if (!m || m[5] !== 'lb' || !LIB[m[6]]) continue; (by[m[6]] = by[m[6]] || []).push([dnum(new Date(dateMs(m[4]))), ticks[k]]); }
+  for (const n in by) { const S = by[n].filter((x) => x[0] <= P.b).sort((a, b) => a[0] - b[0]), l = S.filter((x) => x[0] >= P.a), b = S.filter((x) => x[0] < P.a).pop(); if (l.length) o[n] = { S, l, z: l[l.length - 1][1], was: b ? b[1] : l.length > 1 ? l[0][1] : 0 }; }
+  return o;
+}
+function kgIn(p, P) { // 7-day averages: at the end of the period, and just before it (or the first one in it)
+  const W = weights(p).filter((x) => x[0] <= P.e), avg = (e) => { const l = W.filter((x) => x[0] <= e && x[0] > e - 7); return l.length ? l.reduce((a, x) => a + x[1], 0) / l.length : 0; }, I = W.filter((x) => x[0] >= P.a), a = avg(P.e) || (W.length ? W[W.length - 1][1] : 0), b = avg(P.a - 1) || (I.length && P.e - I[0][0] > 6 ? I[0][1] : 0);
+  return { a, txt: b ? (a - b >= .05 ? '+' : a - b <= -.05 ? '−' : '') + Math.abs(a - b).toFixed(1) + ' kg ' + P.word : '7-day average', sp: (I.length > 1 ? I : W.slice(-30)).map((x) => x[1]) };
+}
 function progressHTML(p) {
-  const by = {}, dates = {}; // exercise -> [[date, lb]]
-  for (const k in ticks) { const m = k[0] === p && ticks[k] > 0 && k.match(LOGK); if (!m || m[5] !== 'lb' || !LIB[m[6]]) continue; (by[m[6]] = by[m[6]] || []).push([m[4], ticks[k]]); dates[m[4]] = 1; }
-  let wt = 0, ca = 0; const grid = [], plan = (k) => /^(A|B|run|walk|fri)$/.test(k);
-  for (let w = 1; w <= tw; w++) { let any = 0; const row = DAYS.map((d) => { const k = week(w, d), on = !!wasDone(p, w, d); if (on) { any = 1; if (/^[AB]$/.test(k)) wt++; else ca++; } return '<i class="' + (on ? 'on ' + (/^[AB]$/.test(k) ? 'l' : 'c') : plan(k) ? 'p' : '') + '"></i>'; }).join(''); if (any && w < tw) grid.push('<div><b>' + w + '</b>' + row + '</div>'); } // only weeks with something in them
-  const vs = gym.visits.filter((v) => v.e > v.s), avg = vs.length ? Math.round(vs.reduce((n, v) => n + (v.e - v.s) / 60, 0) / vs.length) : 0;
-  const now7 = DAYS.map((d) => ({ d, k: week(tw, d), on: !!wasDone(p, tw, d) })), did = now7.filter((x) => x.on).length, all7 = now7.filter((x) => x.on || (plan(x.k) && x.k !== 'walk')).length; // the easy Wednesday walk is optional
-  let h = statHero(who(p) + ' · Workouts, week ' + tw, did + ' of ' + all7 + ' done', wt || ca ? 'So far ' + wt + ' weights and ' + ca + ' cardio ' + (wt + ca > 1 ? 'days' : 'day') + (avg ? ' · ' + avg + ' min per visit' : '') : 'Tick your exercises, the day then counts by itself.', meter(did, all7 || 1, 'var(--acc)')) +
-    '<div class="pgrid"><div>', left = '<div class="sec">This week</div><div class="wk7">' + now7.map((x) => { const ab = /^[AB]$/.test(x.k), t = ab ? x.k : x.k === 'walk' || (p === 'm' && plan(x.k)) ? 'Walk' : plan(x.k) ? 'Run' : '–'; return '<div class="' + (x.on ? 'on ' : '') + (ab ? 'l' : plan(x.k) ? 'c' : 'no') + (x.d === td ? ' cur' : '') + '"><small>' + x.d + '</small><b>' + t + '</b></div>'; }).join('') + '</div>' +
-    (grid.length ? '<div class="sec">Weeks before</div><div class="wk12"><div class="hd"><b></b>' + DAYS.map((d) => '<span>' + d[0] + '</span>').join('') + '</div>' + grid.slice(-12).join('') + '<p><i class="on l"></i> weights <i class="on c"></i> cardio <i class="p"></i> planned</p></div>' : '');
+  const P = per(), s = trainSum(p, P.a, P.b, P.k === 'w'), by = liftsIn(p, P), n1 = todayNo(), avg = s.vs.length ? Math.round(s.min / s.vs.length) : 0;
+  const nm = (x) => isAB(x.k) ? x.k : x.k === 'walk' || (p === 'm' && planned(x.k)) ? 'Walk' : planned(x.k) ? 'Run' : x.on ? '✓' : '–', cls = (x) => isAB(x.k) ? 'l' : planned(x.k) || x.k === 'walk' || x.on ? 'c' : 'no';
+  let left = '';
+  if (P.k === 'w') left = '<div class="sec">Day by day</div><div class="wk7">' + s.L.map((x) => '<div class="' + (x.on ? 'on ' : '') + (x.moved ? 'no' : cls(x)) + (x.n === n1 ? ' cur' : '') + '"><small>' + (x.n === n1 ? 'Today' : x.d) + '</small><b>' + (x.moved ? '–' : nm(x)) + '</b></div>').join('') + '</div>';
+  else if (P.k === 'm') left = '<div class="sec">Week by week</div><div class="wk12"><div class="hd"><b></b>' + DAYS.map((d) => '<span>' + d[0] + '</span>').join('') + '</div>' + parts(P).map((q) => '<button ' + q.at + (q.a > n1 ? ' disabled' : '') + ' aria-label="Open the week ' + q.t + '"><b>' + q.l + '</b>' + DAYS.map((_, i) => { const x = s.L.find((y) => y.n === (q.w - 1) * 7 + i); return '<i class="' + (!x ? '' : x.on ? 'on ' + (isAB(x.k) ? 'l' : 'c') : x.due ? 'p' : '') + '"></i>'; }).join('') + '</button>').join('') + '<p><i class="on l"></i> weights <i class="on c"></i> cardio <i class="p"></i> planned</p></div>';
+  else left = '<div class="sec">Month by month</div>' + parts(P).filter((q) => q.a <= n1).reverse().map((q) => { const y = trainSum(p, q.a, q.b); return '<button class="prow" ' + q.at + '><div><b>' + q.t + '</b><small>' + (y.did ? y.did + ' of ' + y.of + ' done · ' + wtca(y) : 'No workouts') + '</small></div></button>'; }).join('');
+  let h = statHero(who(p) + ' · Workouts', s.did || s.of ? s.did + ' of ' + s.of + ' done' : 'No workouts', s.did ? wtca(s) + (avg ? ' · ' + avg + ' min per visit' : '') : P.o ? 'Nothing was ticked in ' + P.nm + '.' : 'Tick your exercises, the day then counts by itself.', meter(s.did, s.of || 1, 'var(--acc)')) + perHTML(P) + '<div class="pgrid"><div>';
   if (!WIDE.matches) h += left;
-  if (p === 'r' && gym.weight.length) {
-    const g = gym.weight.map((x) => [x[0], x[1]]).sort((a, b) => a[0] < b[0] ? -1 : 1), end = dateMs(g[g.length - 1][0]), wk = (e) => { const l = g.filter((x) => dateMs(x[0]) <= e && dateMs(x[0]) > e - 7 * 864e5); return l.length ? l.reduce((n, x) => n + x[1], 0) / l.length : null; }, a = wk(end), b = wk(end - 7 * 864e5);
-    h += '<div class="sec">Body weight</div><div class="prow"><div><b>' + a.toFixed(1) + ' kg</b><small>7-day average' + (b ? ' · ' + (a - b > 0 ? '+' : '') + (a - b).toFixed(1) + ' kg in a week' : '') + '</small></div>' + spark(g.slice(-30).map((x) => x[1])) + '</div>';
-  }
-  if (vs.length) h += '<div class="sec">Gym visits</div>' + vs.slice(-6).reverse().map((v) => '<div class="prow"><div><b>' + Math.round((v.e - v.s) / 60) + ' min</b><small>' + dayTxt(v.d) + ' · ' + fmt(v.s * 1000) + ' – ' + fmt(v.e * 1000) + (p === 'r' && v.kcal ? ' · ' + v.kcal + ' kcal' : '') + (p === 'r' && v.hr && v.hr[2] ? ' · heart ' + (v.hr[1] ? v.hr[1] + ', max ' : 'max ') + v.hr[2] : '') + '</small></div></div>').join('');
+  h += aiHTML(p, 'w', P, s.did > 0, 'After the first workout of this ' + PERS[P.k] + ' you can ask here.');
+  const g = p === 'r' ? kgIn(p, P) : { a: 0 }; if (g.a) h += '<div class="sec">Body weight</div><div class="prow"><div><b>' + g.a.toFixed(1) + ' kg</b><small>' + g.txt + '</small></div>' + spark(g.sp) + '</div>';
+  if (s.vs.length && P.k !== 'y') h += '<div class="sec">Gym visits</div>' + s.vs.slice().reverse().map((v) => '<div class="prow"><div><b>' + Math.round((v.e - v.s) / 60) + ' min</b><small>' + dayTxt(v.d) + ' · ' + fmt(v.s * 1000) + ' – ' + fmt(v.e * 1000) + (p === 'r' && v.kcal ? ' · ' + v.kcal + ' kcal' : '') + (p === 'r' && v.hr && v.hr[2] ? ' · heart ' + (v.hr[1] ? v.hr[1] + ', max ' : 'max ') + v.hr[2] : '') + '</small></div></div>').join('');
+  else if (s.vs.length) h += '<div class="sec">Gym visits</div><div class="prow"><div><b>' + n0(s.min / 60) + ' hours</b><small>' + many(s.vs.length, 'visit') + ' · ' + avg + ' min each</small></div></div>';
   h += '</div><div><div class="sec">Weights</div>';
-  const g = Object.entries(POOL).map(([m, o]) => [o.nm, o.L.map((e) => e[0]).filter((n) => by[n])]).filter((x) => x[1].length);
-  if (!g.length) h += '<div class="rest"><b>Nothing yet</b>Tick your exercises. The weights show up here by themselves.</div>';
-  for (const [nm, L] of g) h += '<div class="pm">' + nm + '</div>' + L.map((n) => { const l = by[n].sort((a, b) => ymd(a[0]) - ymd(b[0])).map((x) => x[1]), e = LIB[n], z = l[l.length - 1]; return '<div class="prow"><div><b>' + lbText(e, z) + '</b><small>' + esc(n) + (l.length > 1 ? ' · ' + (z > l[0] ? '+' + (z - l[0]) + ' lb' : z < l[0] ? (z - l[0]) + ' lb' : 'same') + ' in ' + l.length + ' times' : '') + '</small></div>' + spark(l) + '</div>'; }).join('');
+  const G = Object.entries(POOL).map(([m, o]) => [o.nm, o.L.map((e) => e[0]).filter((n) => by[n])]).filter((x) => x[1].length);
+  if (!G.length) h += '<div class="rest"><b>Nothing yet</b>' + (P.o ? 'No weights were logged in ' + P.nm + '.' : 'Tick your exercises. The weights show up here by themselves.') + '</div>';
+  for (const [t, L] of G) h += '<div class="pm">' + t + '</div>' + L.map((n) => { const { S, l, z, was } = by[n]; return '<div class="prow"><div><b>' + lbText(LIB[n], z) + '</b><small>' + esc(n) + ' · ' + (!was ? 'first time' : (z > was ? '+' + (z - was) + ' lb' : z < was ? '−' + (was - z) + ' lb' : 'same weight') + ' · ' + many(l.length, 'time')) + '</small></div>' + spark(S.slice(-20).map((x) => x[1])) + '</div>'; }).join('');
   return [(h + '</div></div>').replace('<div class="pgrid"><div></div>', '<div class="pgrid">'), WIDE.matches ? left : ''];
 }
 // ---- Food (Dec 27, new): a full day for each person (breakfast, lunch, dinner, snack) that adds up to a daily target, a tick = eaten, extras, a check every 2 weeks from the body weight.
@@ -1436,10 +1483,10 @@ function ate(p, w, d) { // xk / xp = extras of the first version, without a name
   const raw = cut(32), xk = cut(8192), xp = cut(512), it = others()[p + w + d] || [], sum = (l) => l.reduce((n, x) => [n[0] + x.k, n[1] + x.p], [0, 0]), i = sum(it), inst = (m) => it.filter((x) => x.m === m);
   let mk = cut(8192), mp = v, mask = raw & 15; const n = dayNo(w, d), lv = live(p, n) && n <= todayNo(), auto = lv && byItself(p, n), shut = !!(raw & 16), said = {};
   if (lv) {
-    const pl = BC['pl' + p + n] || (BC['pl' + p + n] = dayPlan(p, w, d)), at = (m) => new Date(planDate(w, d)).setHours(MEALT[m]) <= Date.now(); let want = 0;
-    MEALS.forEach((m, x) => { const e = said[m] = ticks[eKey(p, w, d, m)] || 0; if (inst(m).length || e === 2) return; if (e === 1 ? pl[m] : raw & 1 << x || (!shut && auto && pl[m] && at(m))) want |= 1 << x; });
+    const pl_ = () => BC['pl' + p + n] || (BC['pl' + p + n] = dayPlan(p, w, d)), at = (m) => new Date(planDate(w, d)).setHours(MEALT[m]) <= Date.now(); let want = 0;
+    MEALS.forEach((m, x) => { const e = said[m] = ticks[eKey(p, w, d, m)] || 0; if (inst(m).length || e === 2) return; if (e === 1 ? pl_()[m] : raw & 1 << x || (!shut && auto && at(m) && pl_()[m])) want |= 1 << x; });
     // A closed day (16) keeps its numbers, unless something about it was changed afterwards.
-    if (!shut || want !== mask) { const s = plus(...MEALS.filter((m, x) => want & 1 << x && pl[m]).map((m) => pl[m].e)); mk = Math.round(s[0]); mp = Math.round(s[1]); mask = want; } else said.closed = 1;
+    if (!shut || want !== mask) { const pl = pl_(), s = plus(...MEALS.filter((m, x) => want & 1 << x && pl[m]).map((m) => pl[m].e)); mk = Math.round(s[0]); mp = Math.round(s[1]); mask = want; } else said.closed = 1;
   }
   return { mask, raw, live: lv, auto, closed: !!said.closed, xk, xp, it, k: xk + mk + i[0], p: xp + mp + i[1], on: (m) => !!(mask & 1 << MEALS.indexOf(m)), self: (m) => auto && said[m] !== 1 && (shut || !(raw & 1 << MEALS.indexOf(m))), inst, sum, own: it.length > 0 || MEALS.some((m) => said[m]) || (!auto && mask > 0) };
 }
@@ -1892,21 +1939,26 @@ function foodClick(e) { // true = it was a food button
   if (q('[data-ho]')) { foodOpen.hist = 1; const y = window.scrollY; render(); window.scrollTo(0, y); return true; }
   if ((b = q('[data-xe]'))) { openLog(b.dataset.xe); return true; }
   if ((b = q('[data-sv]'))) { st.sv = b.dataset.sv; try { localStorage.setItem('gym-sv', st.sv); } catch (e) {} render(); return true; }
+  const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y); }, mem = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  if ((b = q('[data-pr]'))) { st.pr = b.dataset.pr; st.po = 0; mem('gym-pr', st.pr); keep(); foc('[data-pr="' + st.pr + '"]'); return true; }
+  if ((b = q('[data-po]'))) { const v = b.dataset.po; if (+v > 0 ? per().more : st.po > 0) st.po += +v; keep(); foc('[data-po="' + v + '"]'); return true; }
+  if ((b = q('[data-go]'))) { const [k, o] = b.dataset.go.split(','); st.pr = k; st.po = Math.max(0, +o); mem('gym-pr', k); render(); window.scrollTo(0, 0); return true; }
+  if ((b = q('[data-tp]'))) { st.tp = b.dataset.tp; mem('gym-tp', st.tp); keep(); foc('[data-tp="' + st.tp + '"]'); return true; }
   if ((b = q('[data-adv]'))) { askAdvice(b); return true; }
   if ((b = q('[data-day]'))) { st.d = b.dataset.day; render(); window.scrollTo(0, 0); return true; }
   return false;
 }
 // ---- Statistics of the meals (Dec 27). Only finished days, today would look too low. pl = only the plan counted, nothing was tapped by hand.
-function foodDays(p, back) { const n = todayNo(), o = []; for (let i = Math.max(0, n - back); i < n; i++) { const [w, d] = dayAt(i), a = ate(p, w, d); o.push({ i, w, d, k: a.k, p: a.p, it: a.it, pl: a.k > 0 && a.auto && !a.own }); } return o; }
-function foodSum(p) {
-  const T = target(p), Pr = protein(p), all = foodDays(p, 14), D = all.filter((x) => x.k > 0), n = D.length, mean = (l, f) => l.length ? l.reduce((s, x) => s + f(x), 0) / l.length : 0, by = lists(p).by, C = lists(p).C, cat = {}, top = {};
-  for (const x of D) for (const y of x.it) { const it = by[low(y.nm)], g = y.m !== '-' ? 'Instead of a planned meal' : XSZ.has(y.nm) ? 'Extra plates' : it && !it.dead ? C[it.cat].nm : 'Other'; cat[g] = (cat[g] || 0) + y.k; if (!XSZ.has(y.nm)) { const t = top[low(y.nm)] = top[low(y.nm)] || { nm: y.nm, c: 0, k: 0 }; t.c++; t.k += y.k; } }
+function foodDays(p, a, e) { const o = []; for (let i = Math.max(0, a); i <= e; i++) { const [w, d] = dayAt(i), a = ate(p, w, d); o.push({ i, w, d, k: a.k, p: a.p, it: a.it, pl: a.k > 0 && a.auto && !a.own }); } return o; }
+function foodSum(p, P = per()) {
+  const T = target(p), Pr = protein(p), all = foodDays(p, P.a, Math.min(P.b, todayNo() - 1)), D = all.filter((x) => x.k > 0), n = D.length, mean = (l, f) => l.length ? l.reduce((s, x) => s + f(x), 0) / l.length : 0, by = lists(p).by, C = lists(p).C, cat = {}, top = {};
+  for (const x of D) for (const y of x.it) { const it = by[low(y.nm)], g = y.m !== '-' ? 'Instead of a planned meal' : XSZ.has(y.nm) ? 'Extra plates' : it && !it.dead ? C[it.cat].nm : 'Other'; cat[g] = (cat[g] || 0) + y.k; if (!XSZ.has(y.nm)) { const t = top[low(y.nm)] = top[low(y.nm)] || { nm: y.nm, c: 0, k: 0, p: 0 }; t.c++; t.k += y.k; t.p += y.p; } }
   const we = (x) => x.d === 'Sat' || x.d === 'Sun', W = D.filter(we), M = D.filter((x) => !we(x)), sum = (id) => D.reduce((s, x) => s + x.it.reduce((a, y) => { const it = by[low(y.nm)]; return a + (y.m === '-' && it && it.cat === id ? y.k : 0); }, 0), 0) / (n || 1);
   return { T, Pr, all, D, n, k: mean(D, (x) => x.k), p: mean(D, (x) => x.p), good: D.filter((x) => x.k <= T + 100 && x.k >= T * .75).length, pl: D.filter((x) => x.pl).length, we: W.length && M.length > 1 ? mean(W, (x) => x.k) - mean(M, (x) => x.k) : 0, S: sum('S'), Dr: sum('D'),
-    cat: Object.entries(cat).map(([g, k]) => [g, k / (n || 1)]).sort((a, b) => b[1] - a[1]), top: Object.values(top).sort((a, b) => b.c - a.c || b.k - a.k).slice(0, 6) };
+    cat: Object.entries(cat).map(([g, k]) => [g, k / (n || 1)]).sort((a, b) => b[1] - a[1]), top: Object.values(top) };
 }
 function foodSee(s) { // what stands out, the most useful first, 4 at most
-  const o = [], T = s.T; if (s.n < 3) return o;
+  const o = [], T = s.T; if (s.n < 3) return o; // a period with 1 or 2 days says nothing yet
   if (s.pl > s.n / 2) o.push(['?', s.pl + ' of ' + s.n + ' days are only the plan, nothing was tapped by hand. If a coffee, a sweet or a bigger plate is missing, these numbers look better than they are.']);
   if (s.k > T + 100) o.push(['↑', 'About ' + n10(s.k - T) + ' kcal a day over the target.' + (s.cat.length ? ' The biggest part on top: ' + esc(s.cat[0][0]) + ', ' + n10(s.cat[0][1]) + ' kcal a day.' : '')]);
   else if (s.k < T * .8) o.push(['↓', 'A lot under the target: ' + n10(s.k) + ' of ' + n0(T) + ' kcal. Too little makes you hungry later and costs muscle. Eat the whole plan.']);
@@ -1917,34 +1969,58 @@ function foodSee(s) { // what stands out, the most useful first, 4 at most
   if (s.good >= s.n * .7 && s.pl <= s.n / 2) o.push(['✓', s.good + ' of ' + s.n + ' days on target. That is what brings the result, keep it like this.']);
   return o.slice(0, 4);
 }
-let advice = {}; try { advice = JSON.parse(localStorage.getItem('gym-advice') || '{}'); } catch (e) {}
+// AI advice, one per person, workouts or meals, and period. Kept on this phone.
+let advice = {}, asking = {}; try { advice = JSON.parse(localStorage.getItem('gym-advice2') || '{}'); } catch (e) {}
+const advKey = (p, kind, P) => p + kind + P.k + P.a;
+function aiHTML(p, kind, P, ready, wait) {
+  if (!Sync.ai) return ''; const k = advKey(p, kind, P), v = advice[k], b = asking[k];
+  return '<div class="sec">AI advice</div><div class="kbox">' + (v ? '<ul class="see">' + v.tips.map((x) => '<li><b>→</b><span>' + esc(x) + '</span></li>').join('') + '</ul><p class="hint">From ' + dayTxt(v.d) + '. A guess by an AI, not a doctor.</p>' : '') +
+    (ready ? '<button class="edbtn go" data-adv="' + kind + '"' + (b ? ' disabled' : '') + '>' + (b ? 'Thinking…' : v ? 'Ask again' : 'Give me advice for ' + P.word) + '</button><p class="hint" id="advh">' + (kind === 'f' ? 'Sends Google\'s AI only what you ate and percents. No name, no weight, no target.' : 'Sends Google\'s AI only which workouts were done and how the exercises changed in percent. No name, no body weight.') + '</p>' : v ? '' : wait) + '</div>';
+}
 const who = (p) => p === 'r' ? 'Roman' : 'Mariia';
 // The big card of Stats: the numbers, and the same two symbols as at the top to choose workouts or meals.
 const statHero = (eye, h2, sub, bars) => '<div class="hero hs"><div class="eyebrow">' + eye + '</div><h2>' + h2 + '</h2><p>' + sub + '</p><div class="hsb">' + bars + '</div><div class="sv" role="group" aria-label="Show">' + [['w', 'Workouts', 0], ['f', 'Meals', 2]].map(([k, t, g]) => '<button data-sv="' + k + '"' + (st.sv === k ? ' class="on"' : '') + ' aria-pressed="' + (st.sv === k) + '" aria-label="' + t + '" title="' + t + '">' + PAGES[g][1] + '</button>').join('') + '</div></div>';
-function weightHTML(p) {
-  const i = todayNo(), W = weights(p), avg = (e) => { const l = W.filter((x) => x[0] <= e && x[0] > e - 7); return l.length ? l.reduce((a, x) => a + x[1], 0) / l.length : 0; }, a = avg(i) || (W.length ? W[W.length - 1][1] : 0), b = avg(i - 7), goal = GOALS[tget(p, 'goal') - 1] || 0;
-  return a ? '<div class="sec">Weight and goal</div><div class="prow"><div><b>' + a.toFixed(1) + ' kg</b><small>' + (b ? (a - b > 0 ? '+' : a - b < 0 ? '−' : '') + Math.abs(a - b).toFixed(1) + ' kg in a week' : '7-day average') + ' · goal ' + (goal ? '−' + goal + ' a week' : 'keep it') + '</small></div>' + (W.length > 1 ? spark(W.slice(-30).map((x) => x[1])) : '') + '</div>' : target(p) ? '<div class="sec">Weight and goal</div><div class="prow"><div><b>' + (goal ? '−' + goal + ' kg a week' : 'Keep the weight') + '</b><small>your goal</small></div><button class="edbtn" data-tg="1" style="margin:0">Add my weight</button></div>' : '';
+function weightHTML(p, P = per()) {
+  const { a, txt, sp } = kgIn(p, P), goal = GOALS[tget(p, 'goal') - 1] || 0;
+  return a ? '<div class="sec">Weight and goal</div><div class="prow"><div><b>' + a.toFixed(1) + ' kg</b><small>' + txt + ' · goal ' + (goal ? '−' + goal + ' a week' : 'keep it') + '</small></div>' + spark(sp) + '</div>' : target(p) && !P.o ? '<div class="sec">Weight and goal</div><div class="prow"><div><b>' + (goal ? '−' + goal + ' kg a week' : 'Keep the weight') + '</b><small>your goal</small></div><button class="edbtn" data-tg="1" style="margin:0">Add my weight</button></div>' : '';
 }
+const TOPS = { c: ['Most often', (x) => x.c, (x) => x.c + ' × · ' + n0(x.k) + ' kcal together'], k: ['Most calories', (x) => x.k, (x) => n0(x.k) + ' kcal together · ' + x.c + ' ×'], p: ['Most protein', (x) => x.p, (x) => n0(x.p) + ' g protein together · ' + n0(x.k) + ' kcal'] };
+const topBy = (s, k) => s.top.filter((x) => TOPS[k][1](x) > 0).sort((a, b) => TOPS[k][1](b) - TOPS[k][1](a) || b.k - a.k);
 function foodStats(p) {
-  const s = foodSum(p), { T, D, n, Pr } = s; if (!T) return [statHero(who(p) + ' · Meals', 'No target yet', 'Set it once, then this page can compare.', '<div><button class="edbtn go" data-tg="1">Set my target</button></div>') + (WIDE.matches ? '' : weightHTML(p)), WIDE.matches ? weightHTML(p) : ''];
-  const bars = (k, g) => meter(k, T, over(k, T)) + (Pr ? meter(g, Pr, '#5cc8ff') : ''), nums = (k, g, t) => '<span class="kc" style="color:' + over(k, T) + '">' + n10(k) + '</span> of ' + n0(T) + ' kcal' + t + (Pr ? ' · <span class="pc">' + Math.round(g) + '</span> of ' + Pr + ' g protein' : '');
-  if (!n) { const a = ate(p, tw, td), l = T - a.k; const g = weightHTML(p); return [statHero(who(p) + ' · Meals, today so far', n10(a.k) + ' kcal', nums(a.k, a.p, ''), bars(a.k, a.p)) + '<div class="pgrid">' + (WIDE.matches ? '' : '<div>' + g + '</div>') + '<div><div class="sec">What comes next</div><div class="kbox">Tomorrow your first full day shows up here. From 3 days on, this page also tells you what helps and what gets in the way.</div></div></div>', WIDE.matches ? g : '']; }
-  let h = statHero(who(p) + ' · Meals, last 2 weeks', n10(s.k) + ' kcal a day', s.good + ' of ' + n + (n > 1 ? ' days' : ' day') + ' on target · ' + nums(s.k, s.p, '').replace(/^.*?<\/span> of/, 'target'), bars(s.k, s.p)) + '<div class="pgrid"><div>';
-  const cats = !s.cat.length ? '' : '<div class="sec">Not from the plan, a day</div><div class="kbox">' + s.cat.map(([g, k]) => '<div class="fst">' + esc(g) + ' <small>· ' + n10(k) + ' kcal</small>' + meter(k, Math.max(s.cat[0][1], T * .25), 'var(--acc)') + '</div>').join('') + '</div>',
-    top = Math.max(T * 1.25, ...s.all.map((x) => x.k)) * 1.02, see = foodSee(s);
+  const P = per(), s = foodSum(p, P), { T, D, n, Pr } = s, hero = who(p) + ' · Meals'; if (!T) return [statHero(hero, 'No target yet', 'Set it once, then this page can compare.', '<div><button class="edbtn go" data-tg="1">Set my target</button></div>') + (WIDE.matches ? '' : weightHTML(p, P)), WIDE.matches ? weightHTML(p, P) : ''];
+  const bars = (k, g) => meter(k, T, over(k, T)) + (Pr ? meter(g, Pr, '#5cc8ff') : ''), nums = (k, g) => '<span class="kc" style="color:' + over(k, T) + '">' + n10(k) + '</span> of ' + n0(T) + ' kcal' + (Pr ? ' · <span class="pc">' + Math.round(g) + '</span> of ' + Pr + ' g protein' : ''), W = weightHTML(p, P);
+  if (!n) { // no finished day yet
+    const a = ate(p, tw, td), wait = P.o ? 'Nothing was logged in ' + P.nm + '.' : 'Tomorrow the first full day of ' + P.word + ' shows up here. The days before: tap ‹ or Month.';
+    return [(P.o ? statHero(hero, 'Nothing logged', 'No meals in ' + P.nm + '.', '') : statHero(hero + ', today so far', n10(a.k) + ' kcal', nums(a.k, a.p), bars(a.k, a.p))) + perHTML(P) + '<div class="pgrid">' + (WIDE.matches || !W ? '' : '<div>' + W + '</div>') + '<div>' + (P.o ? '' : '<div class="sec">What comes next</div><div class="kbox">' + wait + '</div>' + aiHTML(p, 'f', P, false, 'After the first full day of ' + P.word + ' you can ask here.')) + '</div></div>', WIDE.matches ? W : ''];
+  }
+  const see = foodSee(s), pt = parts(P).map((q) => { const l = D.filter((x) => x.i >= q.a && x.i <= q.b), m = (f) => l.reduce((a, x) => a + f(x), 0) / l.length; return { ...q, c: l.length, k: l.length ? m((x) => x.k) : 0, p: l.length ? m((x) => x.p) : 0, pl: l.length > 0 && l.every((x) => x.pl) }; }), top = Math.max(T * 1.25, ...pt.map((x) => x.k)) * 1.02, one = P.k === 'w';
+  const cats = !s.cat.length ? '' : '<div class="sec">Not from the plan, a day</div><div class="kbox">' + s.cat.map(([g, k]) => '<div class="fst">' + esc(g) + ' <small>· ' + n10(k) + ' kcal</small>' + meter(k, Math.max(s.cat[0][1], T * .25), 'var(--acc)') + '</div>').join('') + '</div>';
   const first = '<div class="sec">What stands out</div>' + (see.length ? '<div class="kbox"><ul class="see">' + see.map((x) => '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>').join('') + '</ul></div>' : '<div class="kbox">' + (n < 3 ? 'From 3 full days on, the page tells you here what helps and what gets in the way.' : 'Nothing special. The days are close to the target.') + '</div>');
-  h += (WIDE.matches ? '' : first) + '<div class="sec">Last 2 weeks, kcal</div><div class="kbox"><div class="kch">' + s.all.map((x) => { const t = dateTxt(x.w, x.d) + ': ' + (x.k ? n10(x.k) + ' kcal, ' + Math.round(x.p) + ' g protein' + (x.pl ? ', only the plan' : '') : 'nothing logged'); return '<button class="' + (!x.k ? 'no' : (x.k > T + 100 ? 'ov' : '') + (x.pl ? ' pl' : '')) + '" data-hd="' + x.w + ',' + x.d + '" title="' + t + '" aria-label="' + t + '"><i style="height:' + (x.k / top * 100).toFixed(1) + '%"></i></button>'; }).join('') + '<div class="ktl" style="bottom:' + (T / top * 100 * .96).toFixed(1) + '%"></div></div><div class="kdy">' + s.all.map((x) => '<span>' + x.d[0] + '<br>' + planDate(x.w, x.d).getDate() + '</span>').join('') + '</div><div class="kleg"><span><i></i>on target</span>' + (s.pl ? '<span class="pl"><i></i>only the plan</span>' : '') + (D.some((x) => x.k > T + 100) ? '<span class="ov"><i></i>over</span>' : '') + '<span class="tl"><i></i>target ' + n0(T) + '</span><span>Tap a day to open it</span></div></div>' + (WIDE.matches ? cats : weightHTML(p)) + '</div><div>';
-  if (Sync.ai && n >= 3) { const v = advice[p]; h += '<div class="sec">AI advice</div><div class="kbox">' + (v ? '<ul class="see">' + v.tips.map((x) => '<li><b>→</b><span>' + esc(x) + '</span></li>').join('') + '</ul><small class="hint">From ' + dayTxt(v.d) + '. A guess by an AI, not a doctor.</small><br>' : '') + '<button class="edbtn go" data-adv="1">' + (v ? 'Ask again' : 'Give me advice') + '</button><p class="hint" id="advh">Sends Google\'s AI only what you ate and percents. No name, no weight, no target.</p></div>'; }
-  if (!WIDE.matches) h += cats;
-  if (s.top.length) h += '<div class="sec">Most often</div><div class="kbox">' + s.top.map((x) => '<div class="fst">' + esc(x.nm) + ' <small>· ' + x.c + ' ×, ' + n0(x.k) + ' kcal together</small></div>').join('') + '</div>';
-  return [h + '</div></div>', WIDE.matches ? first + weightHTML(p) : ''];
+  const ai = aiHTML(p, 'f', P, true, ''), L = topBy(s, st.tp).slice(0, 8);
+  let h = statHero(hero, n10(s.k) + ' kcal a day', s.good + ' of ' + many(n, 'day') + ' on target · target ' + n0(T) + ' kcal' + (Pr ? ' · <span class="pc">' + Math.round(s.p) + '</span> of ' + Pr + ' g protein' : ''), bars(s.k, s.p)) + perHTML(P) + '<div class="pgrid"><div>';
+  h += (WIDE.matches ? '' : first) + '<div class="sec">' + (one ? 'Day by day, kcal' : (P.k === 'm' ? 'Week by week' : 'Month by month') + ', kcal a day') + '</div><div class="kbox"><div class="kch">' + pt.map((x) => { const t = x.t + ': ' + (x.c ? n10(x.k) + ' kcal' + (one ? '' : ' a day') + ', ' + Math.round(x.p) + ' g protein' + (x.pl ? ', only the plan' : '') : one && x.a === todayNo() ? 'today is not finished' : 'nothing logged'); return '<button class="' + (!x.c ? 'no' : (x.k > T + 100 ? 'ov' : '') + (x.pl ? ' pl' : '')) + '" ' + x.at + (x.a > todayNo() ? ' disabled' : '') + ' title="' + t + '" aria-label="' + t + '"><i style="height:' + (x.k / top * 100).toFixed(1) + '%"></i></button>'; }).join('') + '<div class="ktl" style="bottom:' + (T / top * 100 * .96).toFixed(1) + '%"></div></div><div class="kdy">' + pt.map((x) => '<span>' + x.l + '</span>').join('') + '</div><div class="kleg"><span><i></i>on target</span>' + (pt.some((x) => x.pl) ? '<span class="pl"><i></i>only the plan</span>' : '') + (pt.some((x) => x.k > T + 100) ? '<span class="ov"><i></i>over</span>' : '') + '<span class="tl"><i></i>target ' + n0(T) + '</span><span>Tap a ' + (one ? 'day' : P.k === 'm' ? 'week' : 'month') + ' to open it</span></div></div>' + (WIDE.matches ? cats : W) + '</div><div>' + ai + (WIDE.matches ? '' : cats);
+  h += '<div class="sec">Foods you added</div>' + pills('tp', Object.entries(TOPS).map(([k, x]) => [k, x[0]]), st.tp) + '<div class="kbox">' + (L.length ? L.map((x) => '<div class="fst">' + esc(x.nm) + ' <small>· ' + TOPS[st.tp][2](x) + '</small></div>').join('') : 'Only meals from the plan ' + P.word + '.') + '</div>';
+  return [h + '</div></div>', WIDE.matches ? first + W : ''];
 }
-// Only percents of the target and the names of the foods go out.
-function adviceData(p) { const s = foodSum(p), pc = (x) => Math.round(x / s.T * 100); return { goal: (GOALS[tget(p, 'goal') - 1] || 0) ? 'lose weight slowly' : 'keep the weight', days: s.D.map((x) => [x.d, pc(x.k), x.pl ? 'only the plan' : 'logged']), protein: s.Pr ? Math.round(s.p / s.Pr * 100) : null, extra: s.cat.map(([g, k]) => [g, pc(k)]), often: s.top.map((x) => [x.nm, x.c, pc(x.k / x.c)]) }; }
+// Only percents of the target and the names of the foods go out. A year goes as months.
+function adviceData(p, P = per()) {
+  const s = foodSum(p, P), pc = (x) => Math.round(x / s.T * 100), f = (x) => [cut60(x.nm, 40), x.c, pc(x.k / x.c)], mean = (l) => l.reduce((a, x) => a + x.k, 0) / l.length;
+  const days = P.k === 'y' ? parts(P).map((q) => [q.t, s.D.filter((x) => x.i >= q.a && x.i <= q.b)]).filter((x) => x[1].length).map(([t, l]) => [t, pc(mean(l)), many(l.length, 'day')]) : s.D.map((x) => [x.d, pc(x.k), x.pl ? 'only the plan' : 'logged']);
+  return { period: PERS[P.k], running: !P.o, count: s.n, goal: (GOALS[tget(p, 'goal') - 1] || 0) ? 'lose weight slowly' : 'keep the weight', days, protein: s.Pr ? Math.round(s.p / s.Pr * 100) : null, extra: s.cat.map(([g, k]) => [cut60(g, 40), pc(k)]), often: topBy(s, 'c').slice(0, 8).map(f), biggest: topBy(s, 'k').slice(0, 8).map(f) };
+}
+// Workouts: what was done and percents, never pounds, body weight or names.
+function gymData(p, P = per()) {
+  const s = trainSum(p, P.a, P.b, P.k === 'w'), by = liftsIn(p, P);
+  return { period: PERS[P.k], running: !P.o, done: s.did, planned: s.of, weights: s.wt, cardio: s.ca, missed: s.miss.slice(-12).map((x) => [x.d, isAB(x.k) ? 'weights' : 'cardio']), minutes: s.vs.length ? Math.round(s.min / s.vs.length) : null, exercises: Object.entries(by).map(([n, x]) => [n, x.l.length, x.was ? Math.round((x.z / x.was - 1) * 100) : null]).slice(0, 30) };
+}
 async function askAdvice(btn) {
-  const p = st.p; if (btn.disabled) return; btn.disabled = true; btn.textContent = 'Thinking…';
-  try { const j = await Sync.food({ data: adviceData(p) }, 'advice'), tips = (j.tips || []).map((x) => clean(x).slice(0, 300)).filter(Boolean).slice(0, 4); if (!tips.length) throw Object.assign(new Error('No advice this time. Try again later.'), { server: true }); advice[p] = { d: dkey, tips }; try { localStorage.setItem('gym-advice', JSON.stringify(advice)); } catch (e) {} if (st.pg === 1) render(); }
-  catch (e) { if (btn.isConnected) { btn.disabled = false; btn.textContent = 'Try again'; $('advh').textContent = e.server ? e.message : 'No connection right now.'; } }
+  const p = st.p, kind = btn.dataset.adv, P = per(), k = advKey(p, kind, P); if (btn.disabled || asking[k]) return; asking[k] = 1; btn.disabled = true; btn.textContent = 'Thinking…'; let err = '';
+  try {
+    const j = await (kind === 'f' ? Sync.food({ data: adviceData(p, P) }, 'advice') : Sync.food({ data: gymData(p, P) }, 'gymadvice')), tips = (j.tips || []).map((x) => clean(x).slice(0, 300)).filter(Boolean).slice(0, 4); if (!tips.length) throw Object.assign(new Error('No advice this time. Try again later.'), { server: true });
+    delete advice[k]; advice[k] = { d: dkey, tips }; for (const x of Object.keys(advice).slice(0, -40)) delete advice[x]; try { localStorage.setItem('gym-advice2', JSON.stringify(advice)); } catch (e) {}
+  } catch (e) { err = e.server ? e.message : 'No connection right now.'; }
+  delete asking[k]; if (st.pg !== 1) return; const y = window.scrollY; render(); window.scrollTo(0, y);
+  if (err && $('advh') && advKey(st.p, st.sv, per()) === k) $('advh').textContent = err;
 }
 const statHTML = (p) => st.sv === 'f' ? foodStats(p) : progressHTML(p); // [the page, the left column on wide screens]
 let cur = { dk: '', steps: [] };
@@ -1975,7 +2051,7 @@ const dateOf = (w, i) => new Date(START.getFullYear(), START.getMonth(), START.g
 // Dec 27: one arrow goes round Gym, Meals, Stats. A swipe to the right goes back, one step at a time.
 const NEXT = { 0: 2, 2: 1, 1: 0 }, PAGES = { 0: ['Gym', '<svg viewBox="0 0 22 30" aria-hidden="true"><path d="M14 0 2 17h7l-3 13L20 11h-7l4-11z" fill="currentColor"/></svg>'], 2: ['Meals', '<svg class="k" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v5a2.500 2.500 0 0 0 5 0V2M6.500 2v16M14.500 18v-6.500M14.500 11.500c-2 0-2.600-2-2.600-4.500S13 2 14.500 2z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>'], 1: ['Stats', '<svg class="k" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V11M8 17V7M13 17V9M18 17V3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'] };
 let trail = []; const here = () => ({ pg: st.pg, w: st.w, d: st.d, y: Math.round(window.scrollY) });
-function goPg(n) { trail.push(here()); if (trail.length > 30) trail.shift(); st.pg = n; editing = false; [st.w, st.d] = nowDay(); render(); window.scrollTo(0, 0); }
+function goPg(n) { trail.push(here()); if (trail.length > 30) trail.shift(); st.pg = n; st.po = 0; editing = false; [st.w, st.d] = nowDay(); render(); window.scrollTo(0, 0); if (n === 1 && Sync.on) Sync.pull(); }
 const away = () => st.pg !== 1 && nowDay().join() !== st.w + ',' + st.d, canBack = () => editing || away() || trail.length > 0 || st.pg > 0;
 function goBack() { // an open edit, then another day, then the page before
   const last = trail[trail.length - 1]; let y = 0;
@@ -2060,7 +2136,7 @@ ${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>'
 <li>Warm-up: walking is the best warm-up; short stretches under 60 sec per muscle barely affect strength, longer ones cut it by 4-7% (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680">Chaabene 2019</a>), so the stretches stay at the end.</li>
 <li>Sauna max 15-20 min, water after (<a href="https://www.harvardhealth.org/healthy-aging-and-longevity/saunas-and-your-health">Harvard Health</a>). Hydromassage max 15 min (<a href="https://dahlc.mayoclinic.org/?p=2784">Mayo Clinic</a>).</li></ul></div></details>`;
 
-const statHelp = () => fold_('Help', ulist(['<b>⚡ or fork and knife:</b> workouts or meals.', '<b>Meals:</b> only finished days count, today would look too low. Orange = more than 100 kcal over the target. Tap a bar to open that day.', '<b>Pale green = only the plan:</b> nothing was tapped by hand that day.', '<b>Workouts:</b> a day counts when most of its exercises are ticked. The Wednesday walk is a bonus.', '<b>The arrow at the top</b> goes from Gym to Meals to Stats. Swipe right = back.']));
+const statHelp = () => fold_('Help', ulist(['<b>⚡ or fork and knife:</b> workouts or meals.', '<b>Week, Month, Year:</b> ‹ and › go back and forward. Tap a week or a month in the lists and charts to open it.', '<b>Foods you added:</b> everything that was not from the plan, by how often, calories or protein.', '<b>AI advice:</b> looks at the period you picked, for workouts and for meals.', '<b>Meals:</b> only finished days count, today would look too low. Orange = more than 100 kcal over the target. Tap a bar to open that day.', '<b>Pale green = only the plan:</b> nothing was tapped by hand that day.', '<b>Workouts:</b> a day counts when most of its exercises are ticked, on the date it was really done. Filled = done, gray frame = today. The Wednesday walk is a bonus.', '<b>The arrow at the top</b> goes from Gym to Meals to Stats. Swipe right = back.']));
 // ---- toast
 let toastT;
 function toast(msg, undo, label) { // over an open window it has to be inside of it
@@ -2138,7 +2214,7 @@ for (const id of ['out', 'side']) {
 }
 const gtkShow = () => { const on = $('gtk').hidden || isOpen('gtk'); $('gtk').setAttribute('aria-expanded', on); document.querySelector('.info').classList.toggle('shut', !on); };
 $('gtk').addEventListener('click', () => { setOpen('gtk', !isOpen('gtk')); gtkShow(); });
-setInterval(() => { if (st.pg === 2 && !document.hidden && Sync.on && !editing && !$('ed').open) Sync.pull(); }, 30000); // the shopping list and the food of the other person follow the other phone
+setInterval(() => { if (st.pg && !document.hidden && Sync.on && !editing && !$('ed').open) Sync.pull(); }, 30000); // Meals and Stats follow the other phone (Stats since Dec 29: it kept showing a removed tick)
 async function sendList() {
   const text = foodBuy.join('\n');
   try { if (navigator.share) { await navigator.share({ title: 'Shopping list', text }); return; } } catch (e) { if (e.name === 'AbortError') return; }

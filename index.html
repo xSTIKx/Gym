@@ -206,7 +206,7 @@ details a{color:var(--acc)}
 .foot{color:var(--faint);font-size:12.5px;text-align:center;margin-top:14px}
 
 /* Add food: the field is always first, then what was counted. While typing, what fits comes right below it, above the keyboard. */
-#edbody.x{display:flex;flex-direction:column}#edbody.x>*{flex:none}#edbody.x>.xnw{order:-4}#edbody.x>#xai{order:-3}#edbody.x.sr>.xgr[data-g]{order:-2}#edbody.x.sr>:is(#xh,.own,#xown){order:-1}#edbody.x.sr .cath{display:none}#edbody.x.sr .xgr .xg{margin-bottom:6px}#xai .hint{margin:0 0 10px}
+#edbody.x{display:flex;flex-direction:column}#edbody.x>*{flex:none}#edbody.x>.xnw{order:-40}#edbody.x>.xgo{order:-39;align-self:flex-start}#edbody.x>#xai{order:-38}#edbody.x.sr>.xgr[data-g]{order:-30}#edbody.x.sr.fd>.xgo{order:-2}#edbody.x.sr>:is(#xh,.own,#xown){order:-1}#edbody.x.sr .cath{display:none}#edbody.x.sr .xgr .xg{margin-bottom:6px}#xai .hint{margin:0 0 10px}
 /* Meals (Dec 27, 2nd): the big + and the small gear in the card, own food lists, history, statistics */
 .hero.fh{padding-right:100px;min-height:158px}.fh .mt{max-width:460px}
 .hgear,.hadd{position:absolute;display:grid;place-items:center;padding:0;border-radius:50%}.hgear svg,.hadd svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
@@ -493,7 +493,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261229235000';
+  const BUILD = '20261229235500';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -1779,7 +1779,7 @@ function foodHTML() { // [the page, what goes to the left column on wide screens
   h += foldSec('buy', 'Shopping list · ' + (left.length ? left.length + ' left' : 'all done'), '<div class="kbox"><p>' + (togo.length || !Sync.on ? 'Everything for both of you, Monday to Sunday. Tick what you already have.' : 'Same list as Groceries on the iPhone. A tick here is a tick there.') + (Sync.on && togo.length && togo.length < left.length ? ' Green ring = in Groceries.' : '') + '</p><div class="shop">' + groups.map(([g, l]) => '<div class="pm">' + g + '</div>' + l.map(row).join('')).join('') + '</div><p>Also at home: oil, garlic, salt, pepper, paprika, cumin, chili, curry powder, oregano, dill, vinegar, mustard, yeast.</p>' + (Sync.on ? togo.length ? '<button class="edbtn go" data-buy="add">Add ' + togo.length + ' to Groceries</button>' : '' : left.length ? '<button class="edbtn" data-buy="1">Send ' + left.length + ' items</button>' : '') + '</div>');
   return WIDE.matches ? [h + '</div></div>', side] : [h + side + '</div></div>', ''];
 }
-const fold_ = (t, h) => '<details><summary>' + t + '</summary><div>' + h + '</div></details>', foodHelp = () => fold_('How it works', ulist(['<b>Target:</b> from your height, weight, age and goal. The meals and plates are sized to it, the snack fills the rest.', '<b>The plan counts by itself:</b> breakfast at 11 AM, lunch at 3 PM, dinner at 9 PM, the snack at 10 PM. Ate it earlier? Tick it. Did not eat it? Tap the ✓ away. You can turn this off behind the gear ⚙&#xFE0E;.', '<b>Ate something?</b> The big + at the top. Choose the meal: Breakfast, Lunch, Dinner or Snack takes the place of the planned one, Extra goes on top of the plan and shows right under the top card. The app guesses it from the time and from what you tap.', '<b>Breakfast or lunch gone?</b> Not ticked by 11 AM / 3 PM, it moves to "Not ticked" under the meals. Open it there to tick it.', '<b>The tip in the top card</b> is only for the person shown: it looks at the kcal and protein that are left and at the meals still to come.', '<b>Ate the same?</b> What the other one added shows under the top card, one tap adds it for you too. More or less of it? Tap the pencil next to the food, then a size.', '<b>Wrong meal?</b> Tap the pencil next to the food and choose another one.', '<b>Carbs and fat</b> are only a guide: fat about 30% of the kcal, carbs the rest. For your weight the kcal count, for your muscles the protein. More or less carbs than fat is fine.', '<b>Forgot something?</b> Pick the day in the + window, or tap the day under "History". Everything there can still be changed.', '<b>Your own lists:</b> the pencil next to Sweets, Drinks and so on changes names and kcal, deletes and adds. What you eat most comes first. Each of you has your own lists.', '<b>A completely different meal?</b> "Ate other" on that meal, it takes its place. Not in the list: type the name and the kcal, or tap a plate size. Next time it is there under "Eaten before" or "Added by you".', '<b>Every 2 weeks</b> it compares your weight (7-day average) with the goal and suggests a small change. You decide.', '<b>Bored of a dish?</b> "Swap" shows another one, "All" shows all of them. The eye there hides a dish: it never comes again.', '<b>Oil is the hidden part:</b> one spoon is about 120 kcal. Pour it with a spoon, not from the bottle.', '<b>Hungry?</b> More vegetables and lean meat first, they fill you up for few kcal.']) + '<p>All numbers are estimates from raw weights. Protein: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018</a>. Writing down what you eat helps to lose weight: <a href="https://pubmed.ncbi.nlm.nih.gov/21185970/">Burke 2011</a>.</p>') +
+const fold_ = (t, h) => '<details><summary>' + t + '</summary><div>' + h + '</div></details>', foodHelp = () => fold_('How it works', ulist(['<b>Target:</b> from your height, weight, age and goal. The meals and plates are sized to it, the snack fills the rest.', '<b>The plan counts by itself:</b> breakfast at 11 AM, lunch at 3 PM, dinner at 9 PM, the snack at 10 PM. Ate it earlier? Tick it. Did not eat it? Tap the ✓ away. You can turn this off behind the gear ⚙&#xFE0E;.', '<b>Ate something?</b> The big + at the top. Choose the meal: Breakfast, Lunch, Dinner or Snack takes the place of the planned one, Extra goes on top of the plan and shows right under the top card. The app guesses it from the time and from what you tap.', '<b>Breakfast or lunch gone?</b> Not ticked by 11 AM / 3 PM, it moves to "Not ticked" under the meals. Open it there to tick it.', '<b>The tip in the top card</b> is only for the person shown: it looks at the kcal and protein that are left and at the meals still to come.', '<b>Ate the same?</b> What the other one added shows under the top card, one tap adds it for you too. More or less of it? Tap the pencil next to the food, then a size.', '<b>Wrong meal?</b> Tap the pencil next to the food and choose another one.', '<b>Carbs and fat</b> are only a guide: fat about 30% of the kcal, carbs the rest. For your weight the kcal count, for your muscles the protein. More or less carbs than fat is fine.', '<b>Forgot something?</b> Pick the day in the + window, or tap the day under "History". Everything there can still be changed.', '<b>Your own lists:</b> the pencil next to Sweets, Drinks and so on changes names and kcal, deletes and adds. What you eat most comes first. Each of you has your own lists.', '<b>A completely different meal?</b> "Ate other" on that meal, it takes its place. Not in the list: type the name and the kcal, or tap a plate size. The search looks through your lists and the meal plan first, typos are fine; only when nothing fits, the AI counts it. Next time it is there under "Eaten before" or "Added by you".', '<b>Every 2 weeks</b> it compares your weight (7-day average) with the goal and suggests a small change. You decide.', '<b>Bored of a dish?</b> "Swap" shows another one, "All" shows all of them. The eye there hides a dish: it never comes again.', '<b>Oil is the hidden part:</b> one spoon is about 120 kcal. Pour it with a spoon, not from the bottle.', '<b>Hungry?</b> More vegetables and lean meat first, they fill you up for few kcal.']) + '<p>All numbers are estimates from raw weights. Protein: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018</a>. Writing down what you eat helps to lose weight: <a href="https://pubmed.ncbi.nlm.nih.gov/21185970/">Burke 2011</a>.</p>') +
     fold_('Cheap, but good', ulist(['Buy the family packs of chicken and ground beef. Freeze them flat in bags, one bag for one dish.', 'Cabbage, carrots, onions, potatoes and frozen vegetables cost little and keep long.', 'Beef round and stewing beef instead of steak.', 'Worth the extra: avocado, good cheddar, fresh garlic, feta.', 'Buy avocados hard, 3-4 at once. Ripe ones go into the fridge.'])) +
     fold_('How long it keeps', ulist(['Into the fridge soon after cooking, in flat boxes.', 'Every pot is eaten by the next day. Something left? Roman up to 4 days (<a href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html">Health Canada</a>), or freeze it.', 'Warm it up until it steams.']));
 let foodOpen = {}, foodBuy = [];
@@ -1848,8 +1848,7 @@ function dayTip(p, w, d, pl, a) { // {t: the tip, set: a better snack (number of
   }
   if (Pr && rest.length && t && Pr - best.g > 15) t += ' It is ' + Math.round(Pr - best.g) + ' g short on protein' + (best.k <= T + 100 && !/shake/i.test(snName(best.set)) ? ': a protein shake with water adds about 24 g for 120 kcal.' : '.');
   let t2 = ''; const by = lists(p).by, sweet = (x) => { const i = by[low(x.nm)]; return i && 'SDN'.includes(i.cat); };
-  if (miss.length) t2 = cap(names(miss)) + (miss.length > 1 ? ' are' : ' is') + ' not ticked, so ' + (miss.length > 1 ? 'they count' : 'it counts') + ' as not eaten. Ate ' + (miss.length > 1 ? 'them' : 'it') + '? Open "Not ticked" under the meals.';
-  else if (['B', 'L', 'D'].some((m) => a.on(m) && a.self(m)) && batches(a.inst('-')).some((l) => a.sum(l)[0] >= 300 && !l.every(sweet) && (l.length > 1 || XSZ.has(l[0].nm) || (by[low(l[0].nm)] || {}).cat === 'M'))) t2 = 'Was something under "Extra" your breakfast, lunch or dinner? Choose the meal there, else the planned one counts too.';
+  if (!miss.length && ['B', 'L', 'D'].some((m) => a.on(m) && a.self(m)) && batches(a.inst('-')).some((l) => a.sum(l)[0] >= 300 && !l.every(sweet) && (l.length > 1 || XSZ.has(l[0].nm) || (by[low(l[0].nm)] || {}).cat === 'M'))) t2 = 'Was something under "Extra" your breakfast, lunch or dinner? Choose the meal there, else the planned one counts too.';
   return { t, set, t2 };
 }
 // Other food moves to another meal, or on top of the plan ("-").
@@ -1944,12 +1943,13 @@ const ydHTML = (c) => { c.ydm = c.m; c.yd = dayBefore(c.p, c.w, c.d, c.m); if (!
 function drawExtra(c) { // also after a change in the lists: what was tapped and typed stays
   const ai = Sync.ai, L = lists(c.p), us = usual(c.p, c.m), had = {}; for (const i in c.n) had[c.L[i][3]] = c.n[i];
   const ord = c.m === '-' ? 'YSDNM' : 'YMNSD', inU = new Set(us.map((x) => x[3])), cats = L.cats.map((x) => x.id === 'Y' ? { ...x, items: x.items.filter((y) => !inU.has(y.id)) } : x).sort((a, b) => (ord.indexOf(a.id) + 1 || 9) - (ord.indexOf(b.id) + 1 || 9)).filter((x) => x.id !== 'Y' || x.items.length);
-  const groups = [{ id: 'Z', nm: SIZE, l: EXTRA[SIZE].map((x) => x) }, ...(us.length ? [{ id: 'U', nm: USUAL, fold: !!ticks[myKey(c.p, 'f U')], l: us.map((x) => [x[0], x[1], x[2], 'U:' + x[3], x[4], x[5], x[6]]) }] : []), ...cats.map((x) => ({ ...x, l: x.items.map((y) => itm(y, y.id)) }))];
-  c.L = groups.flatMap((g) => g.l); c.n = {}; edCtx = c;
+  const groups = [{ id: 'Z', nm: SIZE, l: EXTRA[SIZE].map((x) => x) }, ...(us.length ? [{ id: 'U', nm: USUAL, fold: !!ticks[myKey(c.p, 'f U')], l: us.map((x) => [x[0], x[1], x[2], 'U:' + x[3], x[4], x[5], x[6]]) }] : []), ...cats.map((x) => ({ ...x, l: x.items.map((y) => itm(y, y.id)) })), { id: 'P', l: planFoods(c.p, L) }];
+  c.L = groups.flatMap((g) => g.l); c.n = {}; c.S = c.fr = null; edCtx = c;
   let i = 0; const btn = (x, sz) => { const n = had[x[3]] || (/^U:Y\./.test(x[3]) ? had[x[3].slice(2)] : /^Y\./.test(x[3]) ? had['U:' + x[3]] : 0) || (sz ? had['Z' + x[0]] : 0); if (n) c.n[i] = n; return '<button type="button" data-x="' + i++ + '"' + (n ? ' class="on"' : '') + '>' + (sz ? PLATE[EXTRA[SIZE].indexOf(x)] : '') + '<b>' + esc(x[0]) + '</b><small>' + n0(x[1]) + (sz ? '<i> kcal</i>' : ' kcal' + (x[4] ? ' · ' + x[4] : '')) + '</small><em' + (n ? '' : ' hidden') + '>' + (n ? (sz ? '' : '✓ ') + n : '') + '</em></button>'; };
-  const grp = (g) => g.id === 'Z' ? '<div class="xgr xsz"><div class="pm">' + g.nm + '</div><div class="xg">' + g.l.map((x) => btn(x, 1)).join('') + (ai ? '<label class="xph">' + CAM + '<small>Photo</small><input type="file" accept="image/*" data-ph aria-label="Photo of the food"></label>' : '') + '</div></div>'
+  c.fill = (l) => { i = c.L.length - l.length; return l.map((x) => btn(x)).join(''); }; // the dishes of the plan: only drawn when they are needed
+  const grp = (g) => g.id === 'P' ? '<div class="xgr" data-g="P" hidden><div class="cath"><span class="pm">From the meal plan</span></div><div class="xg">' + (g.l.some((x) => had[x[3]]) ? c.fill(g.l) : '') + '</div></div>' : g.id === 'Z' ? '<div class="xgr xsz"><div class="pm">' + g.nm + '</div><div class="xg">' + g.l.map((x) => btn(x, 1)).join('') + (ai ? '<label class="xph">' + CAM + '<small>Photo</small><input type="file" accept="image/*" data-ph aria-label="Photo of the food"></label>' : '') + '</div></div>'
     : '<div class="xgr' + (g.id === 'U' ? ' xus' : '') + (g.fold ? ' shut' : '') + '" data-g="' + g.id + '"><div class="cath"><button type="button" class="cat" data-cf="' + g.id + '" aria-expanded="' + !g.fold + '">' + CHEV + '<span>' + esc(g.nm) + '</span> <small>' + g.l.length + '</small></button><button type="button" class="ced" data-ce="' + g.id + '" aria-label="Edit ' + esc(g.nm) + '">' + PEN + '</button></div><div class="xg">' + g.l.map((x) => btn(x)).join('') + '</div></div>';
-  $('edbody').innerHTML = mealBtns(c.m) + '<p class="xmh" id="xmh"></p>' + grp(groups[0]) + '<div id="xyd">' + ydHTML(c) + '</div><div id="xai"></div>' + (us.length ? grp(groups[1]) : '') + '<div class="xnw"><label>What was it?<textarea name="xn" rows="1" maxlength="1000" autocomplete="off" enterkeyhint="go" placeholder="' + (ai ? 'Search, or say it: 2 slices of pizza, a beer' : 'Search, or type your own') + '"></textarea></label><button type="button" class="edbtn go xgo" data-ai="1" hidden>Count it for me</button></div><button type="button" class="edbtn own" data-own="1"' + (c.v.xk || c.own ? ' hidden' : '') + '>Type kcal myself</button><div class="pair" id="xown"' + (c.v.xk || c.own ? '' : ' hidden') + '><label>Kcal<input name="xk" type="number" inputmode="numeric" min="0" max="5000"></label><label>Protein, g<input name="xp" type="number" inputmode="numeric" min="0" max="300"></label><label>Carbs, g<input name="xc" type="number" inputmode="numeric" min="0" max="900"></label><label>Fat, g<input name="xf" type="number" inputmode="numeric" min="0" max="500"></label></div><p class="hint" id="xh"></p>' +
+  $('edbody').innerHTML = mealBtns(c.m) + '<p class="xmh" id="xmh"></p>' + grp(groups[0]) + '<div id="xyd">' + ydHTML(c) + '</div><div id="xai"></div>' + (us.length ? grp(groups[1]) : '') + '<div class="xnw"><label>What was it?<textarea name="xn" rows="1" maxlength="1000" autocomplete="off" enterkeyhint="go" placeholder="' + (ai ? 'Search your foods, or say it: 2 slices of pizza, a beer' : 'Search your foods, or type your own') + '"></textarea></label></div><button type="button" class="edbtn go xgo" data-ai="1" hidden><span class="nf" hidden>None of these? </span>Count it for me</button><button type="button" class="edbtn own" data-own="1"' + (c.v.xk || c.own ? ' hidden' : '') + '>Type kcal myself</button><div class="pair" id="xown"' + (c.v.xk || c.own ? '' : ' hidden') + '><label>Kcal<input name="xk" type="number" inputmode="numeric" min="0" max="5000"></label><label>Protein, g<input name="xp" type="number" inputmode="numeric" min="0" max="300"></label><label>Carbs, g<input name="xc" type="number" inputmode="numeric" min="0" max="900"></label><label>Fat, g<input name="xf" type="number" inputmode="numeric" min="0" max="500"></label></div><p class="hint" id="xh"></p>' +
     groups.slice(us.length ? 2 : 1).map(grp).join('') + '<button type="button" class="edbtn" data-ce="new">+ New category</button>';
   const f = $('edf').elements; for (const k in c.v) f[k].value = c.v[k]; if (c.ai.length) aiShow();
   const t = todayNo(), at = dayNo(c.w, c.d), D = []; for (let n = t; n >= Math.max(0, t - 14); n--) D.push(n); if (!D.includes(at)) D.push(at);
@@ -2014,13 +2014,66 @@ function saveLog(c, f) {
   if (m !== c.x.m) { const l = f.la && f.la.checked ? c.mates : []; moveLogs(l, m, put, '✓ ' + MNAME[m] + ': ' + nm + (l.length ? ' + ' + l.length + ' more' : '')); return; }
   foodSet(put, '✓ ' + nm + ' · ' + n0(k) + ' kcal');
 }
-function xShow() { // search. The plate sizes always stay, they take the typed name. A search also looks into folded lists.
-  const q = low($('edf').elements.xn.value.trim()), body = $('edbody'), hit = (b) => low(b.querySelector('b').textContent).includes(q); let found = 0;
-  for (const g of body.querySelectorAll('.xgr[data-g]')) { let n = 0; const us = g.dataset.g === 'U';
-    for (const b of g.querySelectorAll('[data-x]')) { const x = edCtx.L[b.dataset.x][3], see = q ? hit(b) && (us || !edCtx.L.some((y) => y[3] === 'U:' + x)) : !g.classList.contains('shut'); if (see) found++; b.hidden = !see && !edCtx.n[b.dataset.x]; if (!b.hidden) n++; }
-    g.hidden = !!q && !n; }
-  body.classList.toggle('sr', !!q); body.querySelector('.xgo').hidden = !Sync.ai || q.length < 3;
-  $('xh').textContent = q && !found ? (Sync.ai ? 'Not in the list. Press Enter and it is counted for you.' : 'Not in the list. Type the kcal, or tap a size. About is good enough.') : 'Tap what you ate, tap again for 2, then Save.';
+// ---- search in the add window (Dec 29): your own lists, "Eaten before" and the dishes of the plan first. The AI only comes when nothing fits, or with "None of these?".
+// A food is found by its name, its category or its kind ("candy" also finds Korovka), in the plural too, and in Cyrillic. Nothing found = the same again with typos.
+const CYR = { а: 'a', б: 'b', в: 'v', г: 'h', ґ: 'g', д: 'd', е: 'e', є: 'ye', ё: 'yo', ж: 'zh', з: 'z', и: 'y', і: 'i', ї: 'yi', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ь: '', ъ: '', ы: 'y', э: 'e', ю: 'yu', я: 'ya' };
+const wordsOf = (t) => low(t).replace(/[а-яёєіїґ]/g, (x) => CYR[x] ?? x).normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/(\w)&(?=\w)/g, '$1').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const KINDS = [
+  [/\b(cand(y|ies)|korov\w*|romashk\w*|roshen|kara ?kum\w*|bilochk\w*|belochk\w*|mishk\w*|ptas\w* moloko|toff\w*|caramels?|fudge|gumm(y|ies)|jelly beans?|jube\w*|lollipops?|chupa\w*|marshmallows?|zefir|halva|nougat|truffles?|pralines?|marmalad\w*|marmelad\w*|licorice|mints?|ferrero|raffaello|lind(t|or)|kinder|mms?|skittles|snickers|mars|twix|bounty|kit ?kat|reeses?|smarties|haribo|werthers?|starburst|maynards|sour patch|swedish (fish|berries)|jolly rancher\w*)\b|^(dark |milk |white )?chocolates?\b(?!.*\b(cake|cookies?|milk|muffins?|donuts?|croissants?|ice|pudding|shake|yogurt)\b)/, 'candy candies sweets tsukerky tsukerka konfety konfeta'],
+  [/\b(pop|soda|cola|coke|pepsi|sprite|fanta|ginger ale|root beer|7up)\b/, 'pop soda cola coke'], [/\b(beer|lager|ale|cider|wine|vodka|whisk(e)?y|rum|gin|tequila|liqueur|cocktail|strong drink)\b/, 'alcohol'], [/\b(lager|ale)\b/, 'beer'], [/\bstrong drink\b/, 'vodka whisky whiskey rum gin tequila liquor'],
+  [/\b(latte|cappuccino|americano|espresso|mocha|frappuccino)\b/, 'coffee'], [/\bfries\b/, 'french potatoes'], [/\bcookies?\b/, 'biscuit'], [/\bbiscuits?\b/, 'cookie'], [/\bdonuts?\b/, 'doughnut'], [/\bdoughnuts?\b/, 'donut'], [/\bice cream\b/, 'gelato'], [/\bchips\b/, 'crisps'],
+  [/\b(dumplings?|perog\w*|pierog\w*|varen\w*|pelmen\w*)\b/, 'dumplings perogies pierogi varenyky vareniki pelmeni'], [/\b(pasta|noodles?|spaghetti|macaroni|penne|lasagna|bolognese|mein|ramen)\b/, 'pasta noodles spaghetti macaroni'], [/\b(borsc?h\w*|broth|ramen|pho)\b/, 'soup'], [/\bborsc?h\w*/, 'borscht borshch borshch'],
+  [/\b(shawarma|kebabs?|doner|gyros?)\b/, 'shawarma kebab doner gyro'], [/\b(omelettes?|omelets?|shakshuka)\b/, 'omelet eggs'], [/\b(almonds?|walnuts?|cashews?|peanuts?|pistachios?|hazelnuts?)\b/, 'nuts'], [/\b(apples?|bananas?|oranges?|grapes?|mangos?|pears?|peach\w*|plums?|berr(y|ies)|strawberr\w*|blueberr\w*|kiwis?|watermelon|melon|mandarins?|clementines?|pineapple)\b/, 'fruit'], [/\b(steak|patties|meatballs?|burgers?)\b/, 'meat beef']
+];
+const NOCANDY = /\b(cakes?|cheesecakes?|cookies?|biscuits?|pies?|donuts?|doughnuts?|brownies?|muffins?|buns?|croissants?|ice cream|gelato|bars?|honey|jam|waffles?|wafers?|pancakes?|puddings?|yogurt|bread|rolls?|tarts?|pastr(y|ies))\b/;
+const STOPW = new Set('a an the of and or with in on my some i had ate'.split(' ')), UNITW = new Set('piece pieces slice slices glass bowl spoon spoons shot small medium big handful square squares scoop scoops bottle bottles home'.split(' '));
+const formsOf = (q) => { const o = [q]; if (q.length > 3) { if (/[^s]s$/.test(q)) o.push(q.slice(0, -1)); if (/(ch|sh|s|x|z|o)es$/.test(q)) o.push(q.slice(0, -2)); if (/ies$/.test(q)) o.push(q.slice(0, -3) + 'y'); } return o; };
+const wordFit = (fs, w) => { let b = 9; for (const f of fs) { if (w === f) return 0; if (UNITW.has(w)) continue; if (w.startsWith(f)) b = 1; else if (f.length >= 4 && w.includes(f)) b = Math.min(b, 2); } return b; };
+// Letters that sound the same are the same for a typo: "karovka", "corovka", "korowka".
+const soundOf = (w) => w.replace(/ch/g, 'C').replace(/ph/g, 'f').replace(/c(?=[eiy])/g, 's').replace(/[cq]/g, 'k').replace(/x/g, 'ks').replace(/w/g, 'v').replace(/y/g, 'i').replace(/z/g, 's').replace(/(.)\1+/g, '$1');
+function typos(a, b, open) { // letters that are wrong, missing, too many or swapped; open = b may go on (still typing)
+  let p2 = null, p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) { r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (p2 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) r[j] = Math.min(r[j], p2[j - 2] + 1); } p2 = p; p = r; }
+  return open ? Math.min(...p.slice(Math.max(1, a.length - 1))) : p[b.length];
+}
+function nearFit(q, w) { // 9 = something else. Short words need to be nearly right: "beef" is not "beer"
+  if (q.length < 4 || w.length < 3 || /\d/.test(q) || UNITW.has(w)) return 9; const a = soundOf(q), b = soundOf(w), d = b.length < a.length - 2 ? 9 : typos(a, b, q.length > 4);
+  if (q.length === 4) return !d || (d === 1 && a[0] === b[0] && a.at(-1) === b.at(-1) && (a.length !== b.length || a.replace(/[aeiou]/g, '') === b.replace(/[aeiou]/g, '') || [...a].sort().join() === [...b].sort().join())) ? d : 9;
+  return d <= (q.length > 6 && a[0] === b[0] ? 2 : 1) ? d : 9;
+}
+function planFoods(p, L) { // every dish and snack of the plan, one plate for this person. Only the search shows them.
+  const P = plates(), o = [], add = (id, nm, e) => { if (!L.by[low(nm)]) o.push([cut60(nm), Math.round(e[0]), Math.round(e[1]), 'P:' + id, 'meal plan', Math.round(e[2]), Math.round(e[3])]); };
+  for (const k in FOOD) FOOD[k].forEach((v, i) => add(k + i, v[0], k === 'break' ? energy(v[2]) : energy(pot(v, k === 'l' ? LUN : DIN, P)).map((x) => x * P[p] / (k === 'l' ? 1 : 2))));
+  SNACK.forEach((x, i) => add('s_' + i, x[0], SE[i])); return o;
+}
+function xWords(c) { // for every food of the window: the words of its name, and its other words
+  const L = lists(c.p); return c.L.map((x) => {
+    if (isSize(x)) return null; const id = x[3].replace(/^U:/, ''), n = wordsOf(x[0]), s = n.join(' '), it = itemOf(L, id), cat = it && L.C[it.cat], o = new Set();
+    for (const [re, t] of KINDS) if (re.test(s)) for (const w of t.split(' ')) o.add(w); if (it && it.cat === 'S' && !it.orig && !NOCANDY.test(s)) for (const w of KINDS[0][1].split(' ')) o.add(w); // an own sweet with any name
+    if (cat && cat.id !== 'Y') for (const w of wordsOf(cat.nm)) o.add(w); for (const nm of L.names[id] || []) for (const w of wordsOf(nm)) if (!n.includes(w)) o.add(w); return [n, [...o]];
+  });
+}
+function xFind(t) { // {number in c.L: 0 best ... 4}, only what fits every word
+  const c = edCtx, all = wordsOf(t), some = all.filter((w) => !STOPW.has(w)), Q = some.length ? some : all, key = Q.join(' '); if (c.fr && c.fq === key) return c.fr;
+  if (!c.S) c.S = xWords(c); const o = {}; c.fq = key; c.fr = o; c.near = false; if (!Q.length) return o; const F = Q.map(formsOf);
+  c.S.forEach((x, i) => { if (!x) return; let worst = 0; for (const f of F) { let b = 9; for (const w of x[0]) b = Math.min(b, wordFit(f, w)); if (b === 9 && f[0].length > 2) for (const w of x[1]) if (wordFit(f, w) < 2) b = 3; worst = Math.max(worst, b); if (b === 9) return; } o[i] = worst; });
+  if (Object.keys(o).length || Q.length > 4) return o;
+  let best = 99; const d = {}; c.S.forEach((x, i) => { if (!x) return; let sum = 0; for (const f of F) { let b = 9; for (const w of [...x[0], ...x[1]]) b = Math.min(b, wordFit(f, w) < 2 ? 0 : Math.min(...f.map((y) => nearFit(y, w)))); if (b === 9) return; sum += b; } d[i] = sum; best = Math.min(best, sum); });
+  for (const i in d) if (d[i] === best) { o[i] = 4; c.near = true; } return o;
+}
+function xShow() { // The plate sizes always stay, they take the typed name. A search also looks into folded lists; the best fit comes first.
+  const c = edCtx, t = $('edf').elements.xn.value.trim(), q = !!t, F = q ? xFind(t) : {}, body = $('edbody'), pl = body.querySelector('[data-g=P] .xg'); let found = 0;
+  if (pl && !pl.firstChild && Object.keys(F).some((i) => /^P:/.test(c.L[i][3]))) pl.innerHTML = c.fill(c.L.filter((x) => /^P:/.test(x[3])));
+  const inU = new Set(c.L.filter((x) => /^U:/.test(x[3])).map((x) => x[3].slice(2)));
+  for (const g of body.querySelectorAll('.xgr[data-g]')) { let n = 0, top = 9; const us = g.dataset.g === 'U', P = g.dataset.g === 'P';
+    for (const b of g.querySelectorAll('[data-x]')) { const i = b.dataset.x, s = F[i], see = q ? s != null && (us || !inU.has(c.L[i][3])) : !P && !g.classList.contains('shut'); if (see) { found++; if (q) top = Math.min(top, s); } b.style.order = q ? see ? s : 9 : ''; b.hidden = !see && !c.n[i]; if (!b.hidden) n++; }
+    g.hidden = (q || P) && !n; g.style.order = q ? top - 30 : ''; }
+  const go = body.querySelector('.xgo'); body.classList.toggle('sr', q); body.classList.toggle('fd', q && found > 0); go.hidden = !Sync.ai || t.length < 3; go.querySelector('.nf').hidden = !found;
+  $('xh').textContent = q && !found ? (Sync.ai ? 'Not in your lists. Press Enter and it is counted for you.' : 'Not in your lists. Type the kcal, or tap a size. About is good enough.') : 'Tap what you ate, tap again for 2, then Save.';
+}
+function xAsk() { // Enter or Save, but the words fit foods from the lists: first choose there, no AI
+  const t = xLeft(); if (!t || !Object.keys(xFind(t)).length) return false; edCtx.go = 0; xSum(); edCtx.ask = 1;
+  aiShow(edCtx.near ? 'Did you mean this? Tap it.' : 'Tap the one you ate.'); $('edbody').scrollTop = 0; return true;
 }
 // The 5 symbols at the top: a small, normal and big plate, a restaurant plate with fork and knife, a camera.
 const svg = (x) => '<svg viewBox="0 0 32 32" aria-hidden="true">' + x + '</svg>', disc = (r) => '<circle cx="16" cy="16" r="' + r + '"/><circle cx="16" cy="16" r="' + r * .6 + '"/>';
@@ -2057,13 +2110,13 @@ const small = async (file) => { // max 1024 px, drawn again: no place or time of
 // The typed text that nothing has used yet: not the name of a plate, not the name for typed kcal, not a search for something that was tapped.
 function xLeft() {
   const f = $('edf').elements, t = clean(f.xn.value), on = Object.keys(edCtx.n).map((i) => edCtx.L[i]);
-  return !t || parseInt(f.xk.value) >= 0 || (on.length && on.every(isSize)) || on.some((x) => !isSize(x) && low(x[0]).includes(low(t))) ? '' : t;
+  return !t || parseInt(f.xk.value) >= 0 || (on.length && on.every(isSize)) || Object.keys(edCtx.n).some((i) => xFind(t)[i] != null) ? '' : t;
 }
 const needK = () => { $('xh').textContent = 'How much was it? Type the kcal (0 is fine), or tap a size.'; ownKcal(); };
 function xEnter() { // Enter in the text field: a food from the lists is taken, everything else is counted
   const t = xLeft(), f = $('edf').elements; if (!t) return; const i = edCtx.L.findIndex((x) => !isSize(x) && low(x[0]) === low(t));
   if (i >= 0 && !edCtx.busy) { const x = edCtx.L[i]; f.xn.value = ''; grow(f.xn); $('edbody').querySelector('[data-x="' + i + '"]').click(); xShow(); xSum(); aiShow('✓ ' + x[0] + ' · ' + n0(x[1]) + ' kcal, from your list.'); return; }
-  if (Sync.ai) askAI(); else needK();
+  if (xAsk()) return; if (Sync.ai) askAI(); else needK();
 }
 async function askAI(file) {
   const c = edCtx, f = $('edf').elements; if (!c) return; const text = clean(f.xn.value).slice(0, 1000); if (!file && !text) return;
@@ -2076,8 +2129,8 @@ async function askAI(file) {
     if (text && clean(f.xn.value).slice(0, 1000) === text) { f.xn.value = ''; grow(f.xn); }
     if (!l.length) c.go = 0; aiShow(l.length ? 'A guess. Change a number if it looks wrong, then Save.' : text ? 'No calories found, so it is added with 0 kcal. Not right? Type the number, then Save.' : 'No food found in the photo. Type what it was and press Enter.');
   } catch (e) { c.go = 0; if (edCtx === c) aiShow((e.server ? e.message : 'No connection right now.') + ' Tap a size, or type the kcal yourself.'); }
-  c.busy = 0; if (edCtx !== c) return; xShow(); xSum(); if (c.wait && c.wait.length) { const n = c.wait.shift(); if (n || xLeft()) { askAI(n); return; } }
-  if (c.go) { if (xLeft()) { askAI(); return; } const l = xItems(); if (!l.length) { c.go = 0; xSum(); return; } edCtx = null; $('ed').close(); addExtra(c, l); } // Save was pressed before it was counted
+  c.busy = 0; if (edCtx !== c) return; xShow(); xSum(); if (c.wait && c.wait.length) { const n = c.wait.shift(); if (n || (xLeft() && !xAsk())) { askAI(n); return; } }
+  if (c.go) { if (xAsk()) return; if (xLeft()) { askAI(); return; } const l = xItems(); if (!l.length) { c.go = 0; xSum(); return; } edCtx = null; $('ed').close(); addExtra(c, l); } // Save was pressed before it was counted
 }
 function aiShow(msg) {
   $('xai').innerHTML = edCtx.ai.map((x, i) => '<div class="prow xr"><button type="button" class="xrm" data-ax="' + i + '" aria-label="Remove ' + esc(x[0]) + '">✕</button><label class="xk"><input type="number" inputmode="numeric" min="0" max="5000" data-ak="' + i + '" value="' + x[1] + '" aria-label="kcal, ' + esc(x[0]) + '"></label><div><b>' + esc(x[0]) + '</b><small>kcal' + dot(nb(pcf(x[2], x[5] || 0, x[6] || 0))) + '</small></div></div>').join('') + (msg ? '<p class="hint">' + esc(msg) + '</p>' : '');
@@ -2089,7 +2142,7 @@ function xItems() { // what Save would add
   if (k >= 0) { const p = pr > 0 ? Math.min(300, pr) : 0; out.push([nm || 'Something else', Math.min(5000, k), p, '', '', ...cfIn(f.xc.value, f.xf.value, null, Math.min(5000, k), p)]); }
   return out;
 }
-function xSum() { const l_ = xItems(); if (!edCtx.pick) edCtx.m = guessMeal(edCtx, l_); xMeal(); const s = kOf(l_), b = document.querySelector('#ed .pri'); b.textContent = edCtx.go && edCtx.busy ? 'Saving…' : l_.length ? 'Save ' + n0(s) + ' kcal' : 'Save';
+function xSum() { if (edCtx.ask) { edCtx.ask = 0; const m = $('xai').querySelector('.hint'); if (m) m.remove(); } const l_ = xItems(); if (!edCtx.pick) edCtx.m = guessMeal(edCtx, l_); xMeal(); const s = kOf(l_), b = document.querySelector('#ed .pri'); b.textContent = edCtx.go && edCtx.busy ? 'Saving…' : l_.length ? 'Save ' + n0(s) + ' kcal' : 'Save';
   const c = edCtx, T = target(c.p); if (!T) { $('edsub').textContent = s ? n0(s) + ' kcal picked' : ''; return; } // what the day looks like after Save
   const a = ate(c.p, c.w, c.d), l = T - a.k - s + (c.m !== '-' && a.on(c.m) ? (dayPlan(c.p, c.w, c.d)[c.m] || { e: [0] }).e[0] : 0); $('edsub').innerHTML = '<b>' + n10(Math.abs(l)) + ' kcal ' + (l >= 0 ? 'left' : 'over') + '</b>' + (s ? ' after this' : ''); }
 function addExtra(c, items) {
@@ -2650,7 +2703,7 @@ $('edcancel').addEventListener('click', () => leaveEd(1));
 $('edf').addEventListener('submit', (ev) => {
   if (!ev.submitter || ev.submitter.value !== 'ok' || !edCtx) { edCtx = null; return; }
   const f = $('edf').elements, c = edCtx, old = JSON.stringify(edits); edCtx = null;
-  if (c.xtra) { edCtx = c; const l = xItems(); if (c.busy) { ev.preventDefault(); c.go = 1; xSum(); return; } if (xLeft()) { ev.preventDefault(); if (Sync.ai) { c.go = 1; askAI(); xSum(); } else needK(); return; } edCtx = null; addExtra(c, l); return; }
+  if (c.xtra) { edCtx = c; const l = xItems(); if (c.busy) { ev.preventDefault(); c.go = 1; xSum(); return; } if (xLeft()) { ev.preventDefault(); if (xAsk()) return; if (Sync.ai) { c.go = 1; askAI(); xSum(); } else needK(); return; } edCtx = null; addExtra(c, l); return; }
   if (c.tgt) { saveTarget(c); return; }
   if (c.cat) { ev.preventDefault(); edCtx = c; if (saveCat(c)) drawExtra(c.ret); return; }
   if (c.log) { saveLog(c, f); return; }

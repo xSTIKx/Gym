@@ -79,6 +79,7 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 
 .note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--acc-dim);border:1px solid rgba(200,255,46,.25);font-size:14.5px;margin-bottom:12px}
 .note b{color:var(--acc)}
+.roast{margin:0 0 14px;padding:1px 0 1px 11px;border-left:2px solid rgba(200,255,46,.45);color:#b4b4b4;font:italic 500 14.5px/1.4 var(--sans);text-wrap:pretty}
 .sec{font:800 15px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
 .sec::after{content:"";flex:1;height:1px;background:var(--line)}
 
@@ -146,7 +147,7 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wk7 div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .wk7 b{font:800 17px/1 var(--disp);color:var(--ink)}.wk7 small{font:600 11px/1 var(--sans)}.wk7 .no b{color:var(--faint)}.wk7 .cur{border-color:var(--mut)}.wk7 .on{background:#c8ff2e;color:var(--on)}.wk7 .on b{color:var(--on)}.wk7 .on.c{background:#5cc8ff}
 .per{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px}.pk,.pn{display:flex;gap:6px;align-items:center}.pk{margin-bottom:8px}.per .pk{margin:0}
-.pk button,.pn button{min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mut);font:700 13.5px var(--sans)}.pk .on{border-color:var(--acc);color:var(--acc)}
+.pk button,.pn button{min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mut);font:700 13.5px var(--sans)}.pk .on{border-color:var(--acc);color:var(--acc)}.pk:has([data-tp]){flex-wrap:wrap}.pk [data-tp]{flex:none;padding:0 11px}
 .pn button{width:44px;padding:0;color:var(--ink);font-size:20px}.pn button:disabled{opacity:.3}.pn b{margin-left:6px;font:800 19px/1.1 var(--disp)}
 .wk12{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;max-width:420px}
 .wk12>div,.wk12>button{display:grid;grid-template-columns:62px repeat(7,1fr);gap:5px;align-items:center;width:100%;padding:0;border:0;background:none;text-align:left}.wk12>button{min-height:44px}.wk12>button:disabled{opacity:.5}
@@ -163,7 +164,7 @@ button.prow{width:100%;text-align:left;color:var(--ink)}button.prow:disabled{opa
 .shr.in i{border-color:var(--acc)}.shr.on span{opacity:.45;text-decoration:line-through}.shr.on i{background:var(--acc);border-color:var(--acc)}
 .food{cursor:default}
 /* Meal card (Dec 27, 3rd): kcal + protein in one line, then up to 4 small symbols with a short name */
-.mac,.vals{margin-top:3px;color:var(--mut);font:600 13.5px/1.35 var(--sans)}.mac b,.vals b{font:800 18px/1.2 var(--disp);color:var(--ink)}.vals .k{color:var(--pc)}
+.mac,.vals{margin-top:3px;color:var(--mut);font:600 13.5px/1.35 var(--sans)}.nb{white-space:nowrap}#xai .prow{gap:8px}#xai .xk{width:76px}.mac small{display:block;font:inherit}.mac b,.vals b{font:800 18px/1.2 var(--disp);color:var(--ink)}.vals .k{color:var(--pc)}
 .tbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));max-width:272px;margin:6px 0 -4px -12px}
 .tb{min-height:46px;padding:3px 0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font:600 12px/1.1 var(--sans);white-space:nowrap;border-radius:8px}
 .tb svg,.hid svg{width:21px;height:21px;fill:none;stroke:var(--pc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tb .pen{vertical-align:0}.tb:active,.tb[aria-expanded=true]{background:var(--card2);color:var(--ink)}
@@ -171,7 +172,7 @@ button.prow{width:100%;text-align:left;color:var(--ink)}button.prow:disabled{opa
 .food .box{padding:0;background:none;align-self:start;margin-top:2px;position:relative;color:var(--on)}.food button.box::after{content:"";position:absolute;inset:-8px}.food button.box{--hx:-8px}
 .food.done .box{background:var(--pc)}
 .food div.box{border-style:dashed;opacity:.5}
-.mt{margin-top:10px;max-width:420px}.hero .tip{margin-top:10px;color:var(--ink)}.hero .kc{color:var(--acc)}.hero .pc{color:#5cc8ff}
+.mt{margin-top:10px;max-width:420px}.cfl{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:420px;margin-top:10px;color:var(--mut);font:600 13.5px/1.35 var(--sans)}.cfl b{color:var(--ink)}.cfl .mt{margin-top:5px;height:4px}.hero .tip{margin-top:10px;color:var(--ink)}.hero .kc{color:var(--acc)}.hero .pc{color:#5cc8ff}
 .xr{padding:6px 12px 6px 6px}.xr b{display:block;font:700 15.5px/1.25 var(--sans)}.xrm{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mut);font:700 16px/1 var(--sans)}.food.done.ins{opacity:.75}
 .wrs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 12px 4px}.wrs p{margin:8px 0;color:var(--mut);font-size:13.5px}
 .wrw{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;align-items:baseline;width:100%;min-height:44px;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:600 15px/1.25 var(--sans)}.wrw:last-of-type{border-bottom:0}
@@ -219,7 +220,7 @@ details a{color:var(--acc)}
 #ed .edtop{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}#ed .edtop h3{margin-bottom:10px}
 #ed #edday{width:auto;margin:0 0 10px;min-height:44px;padding:0 12px;border-radius:99px;font:700 15px var(--sans)}
 #ed textarea[name=xn]{resize:none;overflow:hidden;line-height:1.35}
-.ecr{display:grid;grid-template-columns:44px minmax(0,1fr) 68px 56px;gap:5px;align-items:center;margin-bottom:6px}.ecr.hd{margin:6px 0 2px;color:var(--mut);font:600 12.5px var(--sans)}.ecr .xrm{border:0;background:none}#ed .ecr input{margin:0;padding:8px}.ecr.gone input{opacity:.3;text-decoration:line-through}
+.ecr{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:5px;align-items:center;margin-bottom:6px}.ecr.hd{margin:6px 0 2px;color:var(--mut);font:600 12.5px var(--sans)}.ecr .xrm{border:0;background:none}#ed .ecr input{margin:0;padding:8px}.ecr>[name=en]{grid-column:2/-1}.ecr.hd>:nth-child(2){display:none}.ecr>[name=ek],.ecr.hd>:nth-child(3){grid-column:2}.ecr.gone input{opacity:.3;text-decoration:line-through}
 .ecb{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#ed .ecb .edbtn{margin:0}.edbtn.warn{border-color:var(--red);color:var(--red)}
 .xeb{flex:1;min-height:44px;padding:0;background:none;border:0;text-align:left}.xeb .pen{color:var(--faint);margin-left:6px}
 .twn{border-color:var(--acc-dim)}.twn b svg{width:16px;height:16px;margin:0 7px -2px 0;fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round}.xmeal.xmul{margin:2px 0 10px}
@@ -378,7 +379,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
   .hero h2{font-size:34px;margin:6px 0 4px}
   .hero p{font-size:14px}
   .prog{margin-top:10px}
-  .note{padding:9px 11px;font-size:13.5px;margin-bottom:8px}
+  .note{padding:9px 11px;font-size:13.5px;margin-bottom:8px}.roast{font-size:13.5px;margin-bottom:10px}
   .sec{margin:16px 0 8px}
   .step{padding:11px;gap:9px;margin-bottom:6px}.grp{margin-bottom:6px}.hs h2{font-size:32px}
   .nm{font-size:16px}
@@ -404,6 +405,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
   .nm,.how,.vals,.prow{padding-right:56px}
   .edbar,.edtools{padding-right:62px}
 }
+@media (max-width:439px){#xai .prow{padding-right:12px}}
 /* Duo open sideways: the clock is at the right end of the card, so + and gear sit left of it */
 @media (min-width:760px) and (max-width:1000px) and (min-height:501px) and (max-height:760px){.hero.fh{padding-right:234px}.hadd,.sv,.hgear.pn{right:96px}.hgear:not(.pn){right:172px;top:auto;bottom:24px}.hsb{margin-right:218px}.hs h2,.hs p{padding-right:84px}.gh .prog,.nxd{margin-right:140px}.xnw,.ecn{margin-right:0}}
 </style>
@@ -467,6 +469,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
   <button class="clear" id="reset">Clear today's ticks</button>
   <button class="clear" id="share">Send my plan changes to the other phone</button>
   <button class="clear" id="owner">Whose phone is this?</button>
+  <button class="clear" id="jokes"></button>
   <button class="clear" id="logout" data-s="out">Log out</button>
   <div class="foot" id="foot"></div></div></details>
   <div id="sync"></div>
@@ -490,7 +493,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261229223000';
+  const BUILD = '20261229235000';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -827,7 +830,7 @@ const waysFor = (p, w, d, slot, nm, L, big) => { const sw = pick(p, w, d, slot, 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---- state
-const st = { p: 'r', w: 1, d: 'Mon', pg: 0, sv: 'f', pr: 'w', po: 0, tp: 'c' }; try { st.sv = localStorage.getItem('gym-sv') || 'f'; st.pr = (localStorage.getItem('gym-pr') || '').match(/^[wmy]$/) ? localStorage.getItem('gym-pr') : 'w'; st.tp = (localStorage.getItem('gym-tp') || '').match(/^[ckp]$/) ? localStorage.getItem('gym-tp') : 'c'; } catch (e) {} // pg: 0 Gym, 2 Meals, 1 Stats. sv: Stats of w = workouts, f = meals. pr: Stats per w = week, m = month, y = year, po = how many of them back. tp: foods by c = how often, k = kcal, p = protein
+const st = { p: 'r', w: 1, d: 'Mon', pg: 0, sv: 'f', pr: 'w', po: 0, tp: 'c' }; try { st.sv = localStorage.getItem('gym-sv') || 'f'; st.pr = (localStorage.getItem('gym-pr') || '').match(/^[wmy]$/) ? localStorage.getItem('gym-pr') : 'w'; st.tp = (localStorage.getItem('gym-tp') || '').match(/^[ckpbf]$/) ? localStorage.getItem('gym-tp') : 'c'; } catch (e) {} // pg: 0 Gym, 2 Meals, 1 Stats. sv: Stats of w = workouts, f = meals. pr: Stats per w = week, m = month, y = year, po = how many of them back. tp: foods by c = how often, k = kcal, p = protein
 let today, dkey, tw, td;
 function setToday() {
   const n = new Date();
@@ -851,7 +854,7 @@ const save = () => {
   for (const k in ticks) if (!tk[k] || tk[k][0] !== ticks[k]) { tk[k] = [ticks[k], now, 1]; ch = true; }
   for (const k in tk) if (tk[k][0] && !ticks[k]) { tk[k] = [0, now, 1]; ch = true; }
   try { localStorage.setItem('gym-who', JSON.stringify({ p: st.p })); localStorage.setItem('gym-ticks', JSON.stringify(ticks)); localStorage.setItem('gym-tk', JSON.stringify(tk)); } catch (e) {}
-  if (ch) setTimeout(() => { Sync.later(1500); advSoon(); }, 0); // Sync is made further down
+  if (ch) setTimeout(() => { Sync.later(1500); advSoon(); cfSoon(5000); }, 0); // Sync is made further down
 };
 // ---- weights that follow you (Dec 25). Ticking an exercise also saves the weight that was shown (key "lb <exercise>"): nothing extra to press.
 // A weight changed by hand (key "set <exercise>") is the truth from then on; the other exercises of that muscle follow halfway.
@@ -1119,7 +1122,7 @@ const Sync = (() => {
     let ch = 0;
     for (const k in o || {}) { const [v, s] = o[k], x = tk[k]; if ((x && x[1] >= s) || tooOld(k)) continue; tk[k] = [v, s]; if ((ticks[k] || 0) !== v) { if (v) ticks[k] = v; else delete ticks[k]; ch++; } }
     save();
-    if (foodDay()) ch++;
+    if (foodDay()) ch++; cfSoon(2500);
     fillLogs();
     if (ch && !editing) render();
   }
@@ -1411,6 +1414,12 @@ const FG = {
   Frozen: { 'frozen spinach': [29, 3.6], 'frozen broccoli': [34, 2.8], 'frozen peas and carrots': [55, 3.3], 'frozen corn': [88, 3], 'frozen berries': [50, .8] },
   'Dry + cans': { rice: [365, 7.1], pasta: [371, 13], couscous: [376, 12.8], buckwheat: [343, 13.3], oats: [389, 16.9], flour: [364, 10], bread: [265, 9, 40, 'slice'], tortillas: [300, 8, 49], pita: [275, 9, 60], 'burger buns': [270, 9, 55], 'light tuna': [116, 25.5, 120, 'can'], 'canned salmon': [140, 21, 150, 'can'], 'canned tomatoes': [24, 1.2, 800, 'big can'], 'light coconut milk': [70, .7, 400, 'can'], 'tomato paste': [82, 4.3], salsa: [29, 1.2], pickles: [12, .5], 'soy sauce': [53, 8], honey: [304, .3], 'peanut butter': [588, 25], nuts: [610, 20], 'dark chocolate': [580, 8], 'popcorn kernels': [375, 11], 'protein powder': [400, 80, 30, 'scoop'], oil: [884, 0] } };
 const FI = Object.assign({}, ...Object.values(FG));
+// Carbs (with fibre, as on Canadian labels) and fat, g per 100 g raw (Dec 29). A new food needs a line here too.
+const FCF = { 'chicken breast': [0, 2.6], 'boneless chicken thighs': [0, 4.1], 'lean ground beef': [0, 10], 'beef round steak': [0, 5], 'sirloin steak': [0, 7], 'stewing beef': [0, 6.5], 'lean ground turkey': [0, 8], 'turkey slices': [4, 2], 'white fish, frozen': [0, .7], 'salmon or trout': [0, 13.4], 'shrimp, frozen': [.9, .6],
+  potatoes: [17.5, .1], 'sweet potatoes': [20, .1], onions: [9.3, .1], carrots: [9.6, .2], cabbage: [5.8, .1], beets: [9.6, .2], 'bell peppers': [6, .3], tomatoes: [3.9, .2], cucumber: [3.6, .1], lettuce: [2.9, .2], lemon: [9.3, .3], avocado: [8.5, 14.7], banana: [22.8, .3], apples: [13.8, .2], oranges: [11.8, .1],
+  eggs: [.7, 9.5], milk: [4.8, 2], 'plain yogurt': [6, 2.8], 'Greek yogurt': [4, 2], 'cottage cheese': [4.5, 2.3], 'sour cream': [5.5, 14], cheddar: [2, 33.5], mozzarella: [3, 20], feta: [4, 21.5], parmesan: [5, 28.5], butter: [.1, 81],
+  'frozen spinach': [4.2, .6], 'frozen broccoli': [6.6, .4], 'frozen peas and carrots': [10, .4], 'frozen corn': [20.7, .8], 'frozen berries': [12, .4],
+  rice: [80, .7], pasta: [75, 1.5], couscous: [77.4, .6], buckwheat: [71.5, 3.4], oats: [66.3, 6.9], flour: [76, 1], bread: [49, 3.2], tortillas: [50, 7.5], pita: [55.7, 1.2], 'burger buns': [49, 4], 'light tuna': [0, .8], 'canned salmon': [0, 6], 'canned tomatoes': [5, .2], 'light coconut milk': [2.5, 6.5], 'tomato paste': [18.9, .5], salsa: [6.5, .2], pickles: [2.4, .3], 'soy sauce': [4.9, .6], honey: [82.4, 0], 'peanut butter': [22, 50], nuts: [21, 53], 'dark chocolate': [46, 42], 'popcorn kernels': [74, 4.5], 'protein powder': [8, 5], oil: [0, 100] };
 // [name, time, what for 4 plates (g or pieces), steps, second time]. NEVER reorder, only add at the end: saved picks point to the position. The order they come in = ROT.
 const DISH = {
   c: ['Chicken', 'w', [
@@ -1528,13 +1537,21 @@ const EXTRA = {
   Drinks: [['Coffee with cream + sugar', 150, 2], ['Latte', 180, 10], ['Iced sweet coffee', 330, 3], ['Hot chocolate', 250, 6], ['Pop, 1 can', 140, 0], ['Juice, 1 glass', 110, 1], ['Smoothie, bought', 300, 4], ['Beer, 1 can', 150, 1], ['Wine, 1 glass', 125, 0], ['Strong drink, 1 shot', 100, 0], ['Protein shake', 120, 24]],
   Meals: [['Burger', 550, 27], ['Fries, medium', 350, 4], ['Pizza, 1 slice', 290, 12], ['Shawarma wrap', 650, 35], ['Sushi, 8 pieces', 350, 12], ['Sandwich or sub', 450, 25], ['Breakfast sandwich', 400, 18], ['Hot dog', 300, 11], ['Chicken nuggets, 10', 450, 24], ['Fried chicken, 2 pieces', 500, 35], ['Poutine', 750, 22], ['Taco, 1', 200, 10], ['Burrito', 800, 35], ['Curry with rice', 800, 40], ['Noodles, takeout', 700, 25], ['Pasta with sauce', 600, 20], ['Dumplings or perogies, 8', 450, 15], ['Soup, 1 bowl', 200, 10], ['Salad with chicken', 400, 30], ['Pancakes with syrup, 3', 500, 10], ['Omelette, 3 eggs', 300, 20]],
   Snacks: [['Banana or apple', 100, 1], ['Handful of nuts', 180, 6], ['Chips, small bag', 220, 3], ['Popcorn, cinema', 600, 8], ['Crackers, 10', 160, 3], ['Bread with butter', 150, 3], ['Toast with peanut butter', 200, 7], ['Slice of cheese', 100, 6], ['Boiled egg', 70, 6], ['Sweet yogurt', 150, 5]] };
+// Carbs and fat of the foods above, in the same order (Dec 29). Alcohol has kcal that are neither.
+const ECF = { 'Any meal, by size': [[40, 17], [65, 27], [90, 43], [115, 57]],
+  Sweets: [[12, 7], [27, 13], [37, 0], [11, 4], [27, 9], [31, 14], [53, 16], [31, 28], [56, 18], [32, 12], [58, 16], [62, 16], [31, 14], [32, 15], [25, 15], [20, 5], [16, 0]],
+  Drinks: [[19, 7], [18, 7], [55, 11], [38, 8], [38, 0], [26, 0], [67, 2], [13, 0], [4, 0], [0, 0], [3, 2]],
+  Meals: [[42, 30], [46, 16], [35, 11], [60, 30], [60, 7], [48, 17], [33, 22], [24, 18], [28, 27], [17, 32], [82, 37], [17, 10], [95, 31], [95, 29], [95, 24], [90, 18], [66, 14], [25, 7], [15, 24], [82, 15], [2, 23]],
+  Snacks: [[26, 0], [6, 15], [22, 14], [62, 36], [26, 5], [16, 8], [18, 11], [1, 8], [1, 5], [23, 4]] };
+for (const g in ECF) ECF[g].forEach((x, i) => { [EXTRA[g][i][5], EXTRA[g][i][6]] = x; });
 // The order they come in: new ones first, and rice / potatoes / pasta / bread change within a week.
 const ROT = { c: [2, 9, 13, 16, 12, 8, 15, 10, 11, 4, 7, 0, 6, 1, 14, 5, 3], b: [4, 12, 9, 13, 7, 0, 8, 6, 11, 5, 10, 1, 3, 2], o: [3, 12, 11, 8, 9, 5, 7, 6, 13, 0, 1, 4, 2, 10], s: [3, 8, 7, 1, 4, 0, 2, 10, 6, 9, 5], l: [4, 15, 11, 2, 13, 18, 0, 12, 19, 8, 1, 14, 5, 3, 7, 16, 6, 17, 10, 9, 20], break: [6, 8, 9, 3, 12, 10, 2, 13, 0, 1, 7, 4, 5, 11] };
 const FOOD = { c: DISH.c[2], b: DISH.b[2], o: DISH.o[2], s: DISH.s[2], l: LUNCH, break: BREAK };
 const COOK = { Mon: 'c', Tue: 'c', Wed: 'b', Thu: 'b', Fri: 'o', Sat: 'o', Sun: 's' }, NTH = { Tue: 1, Thu: 1, Sat: 1 }; // NTH = the second evening of the same pot
 const grams = (n, q) => FI[n][2] ? q * FI[n][2] : q;
-const energy = (b) => Object.entries(b).reduce((s, [n, q]) => [s[0] + grams(n, q) * FI[n][0] / 100, s[1] + grams(n, q) * FI[n][1] / 100], [0, 0]);
-const plus = (...l) => l.reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+// [kcal, protein, carbs, fat]
+const energy = (b) => Object.entries(b).reduce((s, [n, q]) => { const g = grams(n, q) / 100; return [s[0] + g * FI[n][0], s[1] + g * FI[n][1], s[2] + g * FCF[n][0], s[3] + g * FCF[n][1]]; }, [0, 0, 0, 0]);
+const plus = (...l) => l.reduce((a, b) => a.map((x, i) => x + (b[i] || 0)), [0, 0, 0, 0]);
 const amount = (n, q) => {
   const [, , g, pc] = FI[n], half = q % 1 ? '½' : '', num = (Math.floor(q) || '') + half;
   if (g) return pc ? num + ' ' + pc + (q > 1 ? 's' : '') + ' of ' + n.replace('canned ', '') : num + ' ' + (q <= 1 ? n.replace(/^(.*[^s])s$/, '$1') : n.replace(/([^s])$/, '$1s'));
@@ -1567,6 +1584,8 @@ function calc(o) {
   return { kcal: Math.max(low, k), low, thin: bmi < 20 && o.goal > 0, floor: k < low };
 }
 const protein = (p) => { const l = weights(p), kg = l.length ? l[l.length - 1][1] : 0, cm = tget(p, 'cm') / 100; return kg && cm ? Math.round(1.6 * Math.min(kg, 27 * cm * cm) / 5) * 5 : 0; };
+// Carbs and fat have no strict target, only a guide: fat about 30% of the kcal, carbs = what is left after protein and fat.
+const guide = (p) => { const T = target(p), Pr = protein(p); if (!T || !Pr) return null; const f = Math.round(T * .3 / 9 / 5) * 5; return [Math.max(50, Math.round((T - Pr * 4 - f * 9) / 4 / 5) * 5), f]; };
 const lowOf = (p) => { const l = weights(p); return l.length && tget(p, 'cm') ? calc({ sex: tget(p, 'sex'), born: tget(p, 'born'), cm: tget(p, 'cm'), kg: l[l.length - 1][1], goal: 0 }).low : 1500; };
 // The pot is made as big as both targets need, then split: Roman the bigger plate.
 function plates() {
@@ -1600,36 +1619,55 @@ function dayPlan(p, w, d) {
 const MEALS = ['B', 'L', 'D', 'S'], ateKey = (p, w, d) => swKey(p, w, d, 'ate'), eKey = (p, w, d, m) => swKey(p, w, d, 'e ' + m); // e = said by hand (app or widget): 1 eaten, 2 not eaten
 // Food that is not in the plan (Dec 27): one key per thing, "swap x <instead of B L D S or -> <id> <name>", value = kcal x 512 + protein. A thing "instead of" a meal takes that meal's place.
 // 0 kcal is saved as 1, because a 0 means "deleted" in the sync. Shown and counted as 0.
-const enc = (k, p) => Math.max(1, k) * 512 + p, dec = (v) => { const k = Math.floor(v / 512); return k > 1 ? k : 0; };
+// Carbs and fat (Dec 29) stand behind the decimal point of the same number: .045013 = 45 g carbs, 12 g fat (+1, so that .000000 = not known). An older page and the widget still read kcal and protein right.
+const cl_ = (n, top) => Math.min(top, Math.max(0, Math.round(+n || 0)));
+const enc = (k, p, c, f) => { const v = Math.max(1, k) * 512 + p; return c == null || f == null ? v : +(v + (cl_(c, 998) * 1000 + cl_(f, 998) + 1) / 1e6).toFixed(6); }, dec = (v) => { const k = Math.floor(v / 512); return k > 1 ? k : 0; };
+const decP = (v) => Math.floor(v % 512), decCF = (v) => { const n = Math.round(v % 1 * 1e6) - 1; return n < 0 ? null : [Math.floor(n / 1000), n % 1000]; };
+// Food from before Dec 29 has no carbs and fat. From our own list when the name is there, else a rough split of the kcal that are not protein, until the AI has looked it up (fillCF). g = only a rough split.
+let ECFN = null;
+function cfOf(nm, k, p, v) {
+  const s = v && decCF(v); if (s) return { c: s[0], f: s[1] }; if (!k) return { c: 0, f: 0 };
+  if (!ECFN) { ECFN = {}; for (const g in EXTRA) for (const x of EXTRA[g]) ECFN[low(x[0])] = x; }
+  const e = ECFN[low(nm)]; if (e && e[1] && Math.abs(k / e[1] - Math.round(k / e[1] * 4) / 4) < .03) return { c: Math.round(e[5] * k / e[1]), f: Math.round(e[6] * k / e[1]) };
+  const r = Math.max(0, k - 4 * p), dr = isDrink(nm); return { c: Math.round(r * (dr ? .85 : .55) / 4), f: Math.round(r * (dr ? .15 : .45) / 9), g: 1 };
+}
 function others() { // 'r2Tue' -> [{key, m, nm, k, p}]
   if (BC.oth) return BC.oth; const o = {};
-  for (const k in ticks) { const m = ticks[k] > 0 && k.match(/^([rm]\d+[A-Z][a-z]{2})[\d-]+:swap x ([BLDS-]) (\w+) (.+)$/); if (m) (o[m[1]] = o[m[1]] || []).push({ key: k, m: m[2], id: m[3], nm: m[4], k: dec(ticks[k]), p: ticks[k] % 512 }); }
+  for (const k in ticks) { const m = ticks[k] > 0 && k.match(/^([rm]\d+[A-Z][a-z]{2})[\d-]+:swap x ([BLDS-]) (\w+) (.+)$/); if (m) (o[m[1]] = o[m[1]] || []).push({ key: k, m: m[2], id: m[3], nm: m[4], k: dec(ticks[k]), p: decP(ticks[k]), ...cfOf(m[4], dec(ticks[k]), decP(ticks[k]), ticks[k]) }); }
   for (const x in o) o[x].sort((a, b) => a.id < b.id ? -1 : 1);
   return (BC.oth = o);
 }
 function ate(p, w, d) { // xk / xp = extras of the first version, without a name. auto = the plan counts by itself that day
   let v = ticks[ateKey(p, w, d)] || 0; const cut = (n) => { const x = v % n; v = (v - x) / n; return x; };
-  const raw = cut(32), xk = cut(8192), xp = cut(512), it = others()[p + w + d] || [], sum = (l) => l.reduce((n, x) => [n[0] + x.k, n[1] + x.p], [0, 0]), i = sum(it), inst = (m) => it.filter((x) => x.m === m);
-  let mk = cut(8192), mp = v, mask = raw & 15; const n = dayNo(w, d), lv = live(p, n) && n <= todayNo(), auto = lv && byItself(p, n), shut = !!(raw & 16), said = {};
+  const raw = cut(32), xk = cut(8192), xp = cut(512), it = others()[p + w + d] || [], sum = (l) => l.reduce((n, x) => [n[0] + x.k, n[1] + x.p, n[2] + x.c, n[3] + x.f], [0, 0, 0, 0]), i = sum(it), inst = (m) => it.filter((x) => x.m === m);
+  let mk = cut(8192), mp = v, mask = raw & 15, mc = null, mf = 0; const n = dayNo(w, d), lv = live(p, n) && n <= todayNo(), auto = lv && byItself(p, n), shut = !!(raw & 16), said = {};
   if (lv) {
     const pl_ = () => BC['pl' + p + n] || (BC['pl' + p + n] = dayPlan(p, w, d)), at = (m) => new Date(planDate(w, d)).setHours(MEALT[m]) <= Date.now(); let want = 0;
     MEALS.forEach((m, x) => { const e = said[m] = ticks[eKey(p, w, d, m)] || 0; if (inst(m).length || e === 2) return; if (e === 1 ? pl_()[m] : raw & 1 << x || (!shut && auto && at(m) && pl_()[m])) want |= 1 << x; });
     // A closed day (16) keeps its numbers, unless something about it was changed afterwards.
-    if (!shut || want !== mask) { const pl = pl_(), s = plus(...MEALS.filter((m, x) => want & 1 << x && pl[m]).map((m) => pl[m].e)); mk = Math.round(s[0]); mp = Math.round(s[1]); mask = want; } else said.closed = 1;
+    if (!shut || want !== mask) { const pl = pl_(), s = plus(...MEALS.filter((m, x) => want & 1 << x && pl[m]).map((m) => pl[m].e)); mk = Math.round(s[0]); mp = Math.round(s[1]); mc = s[2]; mf = s[3]; mask = want; } else said.closed = 1;
   }
-  return { mask, raw, live: lv, auto, closed: !!said.closed, xk, xp, it, k: xk + mk + i[0], p: xp + mp + i[1], on: (m) => !!(mask & 1 << MEALS.indexOf(m)), self: (m) => auto && said[m] !== 1 && (shut || !(raw & 1 << MEALS.indexOf(m))), inst, sum, own: it.length > 0 || MEALS.some((m) => said[m]) || (!auto && mask > 0) };
+  if (mc == null) [mc, mf] = mealCF(p, w, d, mask, mk);
+  const xr = Math.max(0, xk - 4 * xp); // extras of the first version: only a rough split
+  return { mask, raw, live: lv, auto, closed: !!said.closed, xk, xp, it, k: xk + mk + i[0], p: xp + mp + i[1], c: mc + i[2] + xr * .55 / 4, f: mf + i[3] + xr * .45 / 9, on: (m) => !!(mask & 1 << MEALS.indexOf(m)), self: (m) => auto && said[m] !== 1 && (shut || !(raw & 1 << MEALS.indexOf(m))), inst, sum, own: it.length > 0 || MEALS.some((m) => said[m]) || (!auto && mask > 0) };
+}
+// Carbs and fat of the planned meals of a day that is closed: "swap cf" = mask + 16 x (carbs + 1024 x fat), next to "swap ate", which is full. Not there (days before Dec 29) or for other meals: from the plan, in proportion to the kcal that were counted.
+const cfKey = (p, w, d) => swKey(p, w, d, 'cf'), cfPack = (p, w, d, mask) => { const pl = dayPlan(p, w, d), m = plus(...MEALS.filter((x, i) => mask & 1 << i && pl[x]).map((x) => pl[x].e)); return (mask & 15) + 16 * (cl_(m[2], 1023) + 1024 * cl_(m[3], 1023)); };
+function mealCF(p, w, d, mask, mk) {
+  if (!mask || !mk) return [0, 0]; const v = ticks[cfKey(p, w, d)] || 0; if (v && (v & 15) === mask) { const x = Math.floor(v / 16); return [x % 1024, Math.floor(x / 1024)]; }
+  const id = 'cf' + p + w + d + mask, e = BC[id] || (BC[id] = (() => { const pl = dayPlan(p, w, d); return plus(...MEALS.filter((x, i) => mask & 1 << i && pl[x]).map((x) => pl[x].e)); })()); return e[0] ? [e[2] * mk / e[0], e[3] * mk / e[0]] : [0, 0];
 }
 function pack(p, w, d, mask, xk, xp) {
   const pl = dayPlan(p, w, d), m = plus(...MEALS.filter((x, i) => mask & 1 << i && pl[x]).map((x) => pl[x].e)), cl = (n, top) => Math.min(top, Math.max(0, Math.round(n)));
   return mask + 32 * (cl(xk, 8191) + 8192 * (cl(xp, 511) + 512 * (cl(m[0], 8191) + 8192 * cl(m[1], 511))));
 }
-function setAte(p, w, d, mask, xk, xp) { const v = pack(p, w, d, mask, xk, xp); if (v) ticks[ateKey(p, w, d)] = v; else delete ticks[ateKey(p, w, d)]; }
+function setAte(p, w, d, mask, xk, xp) { const v = pack(p, w, d, mask, xk, xp), k = cfKey(p, w, d); if (v) ticks[ateKey(p, w, d)] = v; else delete ticks[ateKey(p, w, d)]; if (mask & 15) ticks[k] = cfPack(p, w, d, mask); else delete ticks[k]; }
 // Past days are closed once: their numbers stay, whatever the plan does later. Saved with the time of that day, so a real tap from the other phone always wins over this.
 function foodDay() {
   let ch = 0; const put = (k, v, s) => { ticks[k] = v; tk[k] = [v, s, 1]; ch++; }, n = todayNo();
   for (const p of ['r', 'm']) {
     if (!target(p)) continue; if (!tget(p, 'auto')) { put(tKey(p, 'auto'), Math.max(1, n + 1), 1); continue; }
-    for (let i = Math.max(0, tget(p, 'auto') % NOAUTO - 1, n - 30); i < n; i++) { const w = Math.floor(i / 7) + 1, d = DAYS[i % 7], k = ateKey(p, w, d), a = ate(p, w, d); if (a.live && !a.closed) put(k, pack(p, w, d, a.mask | 16, a.xk, a.xp), Math.max((tk[k] || [])[1] || 0, +planDate(w, d)) + 1); }
+    for (let i = Math.max(0, tget(p, 'auto') % NOAUTO - 1, n - 30); i < n; i++) { const w = Math.floor(i / 7) + 1, d = DAYS[i % 7], k = ateKey(p, w, d), a = ate(p, w, d); if (a.live && !a.closed) { const c = cfKey(p, w, d); put(k, pack(p, w, d, a.mask | 16, a.xk, a.xp), Math.max((tk[k] || [])[1] || 0, +planDate(w, d)) + 1); if (a.mask) put(c, cfPack(p, w, d, a.mask), Math.max((tk[c] || [])[1] || 0, +planDate(w, d)) + 1); } }
   }
   if (ch) { save(); setTimeout(() => Sync.later(1500), 0); } return ch;
 }
@@ -1653,6 +1691,8 @@ function checkIn(p) {
   if (Math.abs(to - T) < 50) return { txt, why: goal ? 'The goal is −' + goal + ' kg a week. The target stays.' : 'The target stays.' };
   return { txt, to, why: 'The goal is ' + (goal ? '−' + goal + ' kg a week' : 'to keep the weight') + '. ' + (to > T ? 'Eat a little more: ' : 'A little less: ') + n0(to) + ' kcal a day instead of ' + n0(T) + '.' };
 }
+// "24 g protein · 30 g carbs · 9 g fat", without the ones that are 0
+const pcf = (p, c, f) => [[p, 'protein'], [c, 'carbs'], [f, 'fat']].filter((x) => Math.round(x[0]) > 0).map((x) => Math.round(x[0]) + ' g ' + x[1]).join(' · '), dot = (t) => t ? ' · ' + t : '', nb = (t) => t && t.split(' · ').map((x) => '<span class="nb">' + x + '</span>').join(' · '), xcf = (x) => nb(x.g ? pcf(x.p, 0, 0) : pcf(x.p, x.c, x.f)); // a rough split is not shown as if it was known
 const n0 = (x) => Math.round(x).toLocaleString('en-US'), n10 = (x) => n0(Math.round(x / 10) * 10);
 // ---- Shopping list (Dec 25): one list for both phones and Home Assistant (its Shopping list = Groceries on the iPhone). The Google script joins them; without login the ticks stay on this phone.
 // First tick what is at home, then the button puts only the rest into Groceries. After that a tick here = a tick there.
@@ -1693,6 +1733,8 @@ function applyShop(o, sent) {
   const was = JSON.stringify([shop.w, shop.it]); shop.w = o.w; shop.it = o.it; saveShop(); return was !== JSON.stringify([shop.w, shop.it]);
 }
 const meter = (v, top, c) => '<div class="bar mt"><i style="width:' + Math.min(100, Math.round(v / top * 100)) + '%;background:' + c + '"></i></div>';
+// Carbs and fat of the day: small, next to each other, each with a thin line up to its guide.
+const cfLine = (c, f, G) => '<div class="cfl">' + [['Carbs', c, 0], ['Fat', f, 1]].map(([t, v, i]) => '<div><span><b>' + Math.round(v) + '</b>' + (G ? ' of ' + G[i] : '') + ' g ' + t.toLowerCase() + '</span>' + (G ? meter(v, G[i], 'var(--mut)') : '') + '</div>').join('') + '</div>';
 const over = (k, T) => k > T + 100 ? '#ffad33' : 'var(--acc)'; // more than 100 kcal over the target = orange, on every page
 let foodSig = ''; const foodNow = () => ['r', 'm'].map((p) => ate(p, tw, td).mask).join() + ',' + new Date().getHours(); // what the page shows as eaten
 const foodCan = () => planDate(st.w, st.d) <= today; // a day in the future is only the plan
@@ -1701,10 +1743,10 @@ function foodHTML() { // [the page, what goes to the left column on wide screens
   foodSig = foodNow();
   const p = st.p, w = st.w, d = st.d, pl = dayPlan(p, w, d), a = ate(p, w, d), T = target(p), Pr = protein(p), isT = w === tw && d === td, can = foodCan(), edit = planDate(w, d) >= today;
   const list = ulist;
-  const amounts = (b) => list(Object.keys(b).map((n) => amount(n, b[n]))), P = plates(), mac = (e) => '<div class="mac"><b>' + n10(e[0]) + '</b> kcal · <b>' + Math.round(e[1]) + ' g</b> protein</div>';
+  const amounts = (b) => list(Object.keys(b).map((n) => amount(n, b[n]))), P = plates(), mac = (e) => '<div class="mac"><b>' + n10(e[0]) + '</b> kcal · <b>' + Math.round(e[1]) + ' g</b> protein<small>' + Math.round(e[2]) + ' g carbs · ' + Math.round(e[3]) + ' g fat</small></div>';
   const NM = { B: 'breakfast', L: 'lunch', D: 'dinner', S: 'snack' };
   const card = (m, col, tag, time, nm, sub, e, sw, more) => { const on = a.on(m), ins = a.inst(m);
-    if (ins.length) return '<div class="step food ph-' + col + ' done ins"><button class="box" data-tb="' + m + '" role="checkbox" aria-checked="true" aria-label="Back to the plan">✓</button><div><div class="tag"><span>' + tag + '</span></div>' + (ins.length > 1 ? '<div class="irs">' + ins.map((x) => '<button class="ir" data-xe="' + esc(x.key) + '" aria-label="Change ' + esc(x.nm) + '"><b class="nm">' + esc(x.nm) + PEN + '</b><small>' + n0(x.k) + ' kcal' + (x.p ? ' · ' + x.p + ' g protein' : '') + '</small></button>').join('') + '</div>' : '<div class="nm">' + esc(ins[0].nm) + '</div>') + '<div class="how">Instead of ' + nm + '</div>' + mac(a.sum(ins)) + '<div class="tbs">' + (ins.length > 1 ? '' : tb('data-xe="' + esc(ins[0].key) + '"', PEN, 'Change', 'Change ' + esc(ins[0].nm))) + tb('data-xo="' + m + '"', PLUS, 'Add', 'Add more') + tb('data-tb="' + m + '"', BACK, 'Plan', 'Back to the plan') + '</div></div></div>';
+    if (ins.length) return '<div class="step food ph-' + col + ' done ins"><button class="box" data-tb="' + m + '" role="checkbox" aria-checked="true" aria-label="Back to the plan">✓</button><div><div class="tag"><span>' + tag + '</span></div>' + (ins.length > 1 ? '<div class="irs">' + ins.map((x) => '<button class="ir" data-xe="' + esc(x.key) + '" aria-label="Change ' + esc(x.nm) + '"><b class="nm">' + esc(x.nm) + PEN + '</b><small>' + n0(x.k) + ' kcal' + dot(xcf(x)) + '</small></button>').join('') + '</div>' : '<div class="nm">' + esc(ins[0].nm) + '</div>') + '<div class="how">Instead of ' + nm + '</div>' + mac(a.sum(ins)) + '<div class="tbs">' + (ins.length > 1 ? '' : tb('data-xe="' + esc(ins[0].key) + '"', PEN, 'Change', 'Change ' + esc(ins[0].nm))) + tb('data-xo="' + m + '"', PLUS, 'Add', 'Add more') + tb('data-tb="' + m + '"', BACK, 'Plan', 'Back to the plan') + '</div></div></div>';
     const btns = (!on && edit && sw ? sw : '') + (can && (!on || a.live) ? tb('data-xo="' + m + '"', FORK, 'Ate other', 'Ate other: I ate something else') : '') + (more ? tb('data-rc="' + m + '" aria-expanded="' + !!foodOpen[m] + '"', BOOK, 'Recipe', 'Recipe') : '');
     return '<div class="step food ph-' + col + (on ? ' done' + (a.self(m) ? ' self' : '') : '') + '">' + (can ? '<button class="box" data-ate="' + m + '" role="checkbox" aria-checked="' + on + '" aria-label="Eaten: ' + esc(nm) + '">' + (on ? '✓' : '') + '</button>' : '<div class="box"></div>') + '<div><div class="tag"><span>' + tag + '</span><em>' + (on && a.self(m) ? 'counted by the plan' : time) + '</em></div><div class="nm">' + nm + '</div>' + (sub ? '<div class="how">' + sub + '</div>' : '') + mac(e) + (btns ? '<div class="tbs">' + btns + '</div>' : '') + '</div>' + (more && foodOpen[m] ? '<div class="rcp">' + more + '</div>' : '') + '</div>'; };
   const arrows = (s) => tb('data-fd="' + s.k + '"', SWAP, 'Swap', 'Swap: another dish') + tb('data-all="' + s.k + '"', LISTI, 'All ' + s.n, 'All ' + s.n + ' dishes');
@@ -1714,12 +1756,12 @@ function foodHTML() { // [the page, what goes to the left column on wide screens
   let h = '<div class="hero fh"><div class="eyebrow">' + (p === 'r' ? 'Roman' : 'Mariia') + ' · ' + (isT ? 'Today, ' : '') + dayName + '</div>';
   if (T && can) {
     const l = T - a.k;
-    h += '<h2>' + (l >= 0 ? n10(l) + ' kcal left' : n10(-l) + ' kcal over') + '</h2><p><span class="kc" style="color:' + over(a.k, T) + '">' + n10(a.k) + '</span> of ' + n0(T) + ' kcal eaten' + (Pr ? ' · <span class="pc">' + Math.round(a.p) + '</span> of ' + Pr + ' g protein' : '') + '</p>' + meter(a.k, T, over(a.k, T)) + (Pr ? meter(a.p, Pr, '#5cc8ff') : '');
+    h += '<h2>' + (l >= 0 ? n10(l) + ' kcal left' : n10(-l) + ' kcal over') + '</h2><p><span class="kc" style="color:' + over(a.k, T) + '">' + n10(a.k) + '</span> of ' + n0(T) + ' kcal eaten' + (Pr ? ' · <span class="pc">' + Math.round(a.p) + '</span> of ' + Pr + ' g protein' : '') + '</p>' + meter(a.k, T, over(a.k, T)) + (Pr ? meter(a.p, Pr, '#5cc8ff') : '') + cfLine(a.c, a.f, guide(p));
     const adv = isT ? dayTip(p, w, d, pl, a) : { t: '' }; let tip = adv.t;
     if (isT && !tip && a.auto && todayNo() - tget(p, 'auto') < 2 && !a.own) tip = 'New: planned meals count by themselves at 11 AM, 3 PM, 9 PM and 10 PM. Tap only what was different.';
     if (isT && tip) h += '<p class="tip">' + tip + '</p>' + (adv.set != null ? '<button class="edbtn go tk" data-ss="' + adv.set + '">Take this snack</button>' : '');
     if (isT && adv.t2) h += '<p class="tip">' + adv.t2 + '</p>';
-  } else h += '<h2>Food</h2><p>' + (T ? 'The plan: ' + n10(pl.sum[0]) + ' of ' + n0(T) + ' kcal · ' + Math.round(pl.sum[1]) + ' g protein' : 'A full day that fits your goal. First it needs your target.') + '</p>';
+  } else h += '<h2>Food</h2><p>' + (T ? 'The plan: ' + n10(pl.sum[0]) + ' of ' + n0(T) + ' kcal · ' + pcf(pl.sum[1], pl.sum[2], pl.sum[3]) : 'A full day that fits your goal. First it needs your target.') + '</p>';
   h += (T ? '' : '<button class="edbtn go" data-tg="1">Set my target</button>') + (isT ? '' : '<button class="edbtn" data-tdy="1">↩&#xFE0E; Today</button>') + (T ? '<button class="hgear" data-tg="1" aria-label="Target and weight" title="Target and weight">' + GEAR + '</button>' : '') + (can ? '<button class="hadd" data-xo="-" aria-label="Add food" title="Add food">' + PLUS + '</button>' : '') + '</div>';
   const ci = isT ? checkIn(p) : null;
   if (ci) h += '<div class="note"><span>⚖</span><span><b>' + ci.txt + '.</b> ' + ci.why + '<br>' + (ci.to ? '<button class="edbtn go" data-ci="' + ci.to + '">Use ' + n0(ci.to) + '</button>' : '') + '<button class="edbtn" data-ci="0">' + (ci.to ? 'Keep ' + n0(T) : 'OK') + '</button></span></div>';
@@ -1737,7 +1779,7 @@ function foodHTML() { // [the page, what goes to the left column on wide screens
   h += foldSec('buy', 'Shopping list · ' + (left.length ? left.length + ' left' : 'all done'), '<div class="kbox"><p>' + (togo.length || !Sync.on ? 'Everything for both of you, Monday to Sunday. Tick what you already have.' : 'Same list as Groceries on the iPhone. A tick here is a tick there.') + (Sync.on && togo.length && togo.length < left.length ? ' Green ring = in Groceries.' : '') + '</p><div class="shop">' + groups.map(([g, l]) => '<div class="pm">' + g + '</div>' + l.map(row).join('')).join('') + '</div><p>Also at home: oil, garlic, salt, pepper, paprika, cumin, chili, curry powder, oregano, dill, vinegar, mustard, yeast.</p>' + (Sync.on ? togo.length ? '<button class="edbtn go" data-buy="add">Add ' + togo.length + ' to Groceries</button>' : '' : left.length ? '<button class="edbtn" data-buy="1">Send ' + left.length + ' items</button>' : '') + '</div>');
   return WIDE.matches ? [h + '</div></div>', side] : [h + side + '</div></div>', ''];
 }
-const fold_ = (t, h) => '<details><summary>' + t + '</summary><div>' + h + '</div></details>', foodHelp = () => fold_('How it works', ulist(['<b>Target:</b> from your height, weight, age and goal. The meals and plates are sized to it, the snack fills the rest.', '<b>The plan counts by itself:</b> breakfast at 11 AM, lunch at 3 PM, dinner at 9 PM, the snack at 10 PM. Ate it earlier? Tick it. Did not eat it? Tap the ✓ away. You can turn this off behind the gear ⚙&#xFE0E;.', '<b>Ate something?</b> The big + at the top. Choose the meal: Breakfast, Lunch, Dinner or Snack takes the place of the planned one, Extra goes on top of the plan and shows right under the top card. The app guesses it from the time and from what you tap.', '<b>Breakfast or lunch gone?</b> Not ticked by 11 AM / 3 PM, it moves to "Not ticked" under the meals. Open it there to tick it.', '<b>The tip in the top card</b> is only for the person shown: it looks at the kcal and protein that are left and at the meals still to come.', '<b>Ate the same?</b> What the other one added shows under the top card, one tap adds it for you too. More or less of it? Tap the pencil next to the food, then a size.', '<b>Wrong meal?</b> Tap the pencil next to the food and choose another one.', '<b>Forgot something?</b> Pick the day in the + window, or tap the day under "History". Everything there can still be changed.', '<b>Your own lists:</b> the pencil next to Sweets, Drinks and so on changes names and kcal, deletes and adds. What you eat most comes first. Each of you has your own lists.', '<b>A completely different meal?</b> "Ate other" on that meal, it takes its place. Not in the list: type the name and the kcal, or tap a plate size. Next time it is there under "Eaten before" or "Added by you".', '<b>Every 2 weeks</b> it compares your weight (7-day average) with the goal and suggests a small change. You decide.', '<b>Bored of a dish?</b> "Swap" shows another one, "All" shows all of them. The eye there hides a dish: it never comes again.', '<b>Oil is the hidden part:</b> one spoon is about 120 kcal. Pour it with a spoon, not from the bottle.', '<b>Hungry?</b> More vegetables and lean meat first, they fill you up for few kcal.']) + '<p>All numbers are estimates from raw weights. Protein: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018</a>. Writing down what you eat helps to lose weight: <a href="https://pubmed.ncbi.nlm.nih.gov/21185970/">Burke 2011</a>.</p>') +
+const fold_ = (t, h) => '<details><summary>' + t + '</summary><div>' + h + '</div></details>', foodHelp = () => fold_('How it works', ulist(['<b>Target:</b> from your height, weight, age and goal. The meals and plates are sized to it, the snack fills the rest.', '<b>The plan counts by itself:</b> breakfast at 11 AM, lunch at 3 PM, dinner at 9 PM, the snack at 10 PM. Ate it earlier? Tick it. Did not eat it? Tap the ✓ away. You can turn this off behind the gear ⚙&#xFE0E;.', '<b>Ate something?</b> The big + at the top. Choose the meal: Breakfast, Lunch, Dinner or Snack takes the place of the planned one, Extra goes on top of the plan and shows right under the top card. The app guesses it from the time and from what you tap.', '<b>Breakfast or lunch gone?</b> Not ticked by 11 AM / 3 PM, it moves to "Not ticked" under the meals. Open it there to tick it.', '<b>The tip in the top card</b> is only for the person shown: it looks at the kcal and protein that are left and at the meals still to come.', '<b>Ate the same?</b> What the other one added shows under the top card, one tap adds it for you too. More or less of it? Tap the pencil next to the food, then a size.', '<b>Wrong meal?</b> Tap the pencil next to the food and choose another one.', '<b>Carbs and fat</b> are only a guide: fat about 30% of the kcal, carbs the rest. For your weight the kcal count, for your muscles the protein. More or less carbs than fat is fine.', '<b>Forgot something?</b> Pick the day in the + window, or tap the day under "History". Everything there can still be changed.', '<b>Your own lists:</b> the pencil next to Sweets, Drinks and so on changes names and kcal, deletes and adds. What you eat most comes first. Each of you has your own lists.', '<b>A completely different meal?</b> "Ate other" on that meal, it takes its place. Not in the list: type the name and the kcal, or tap a plate size. Next time it is there under "Eaten before" or "Added by you".', '<b>Every 2 weeks</b> it compares your weight (7-day average) with the goal and suggests a small change. You decide.', '<b>Bored of a dish?</b> "Swap" shows another one, "All" shows all of them. The eye there hides a dish: it never comes again.', '<b>Oil is the hidden part:</b> one spoon is about 120 kcal. Pour it with a spoon, not from the bottle.', '<b>Hungry?</b> More vegetables and lean meat first, they fill you up for few kcal.']) + '<p>All numbers are estimates from raw weights. Protein: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton 2018</a>. Writing down what you eat helps to lose weight: <a href="https://pubmed.ncbi.nlm.nih.gov/21185970/">Burke 2011</a>.</p>') +
     fold_('Cheap, but good', ulist(['Buy the family packs of chicken and ground beef. Freeze them flat in bags, one bag for one dish.', 'Cabbage, carrots, onions, potatoes and frozen vegetables cost little and keep long.', 'Beef round and stewing beef instead of steak.', 'Worth the extra: avocado, good cheddar, fresh garlic, feta.', 'Buy avocados hard, 3-4 at once. Ripe ones go into the fridge.'])) +
     fold_('How long it keeps', ulist(['Into the fridge soon after cooking, in flat boxes.', 'Every pot is eaten by the next day. Something left? Roman up to 4 days (<a href="https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html">Health Canada</a>), or freeze it.', 'Warm it up until it steams.']));
 let foodOpen = {}, foodBuy = [];
@@ -1753,7 +1795,7 @@ const mealBtns = (m) => '<div class="xmeal" role="group" aria-label="Which meal 
 const batchOf = (x) => x.id.slice(0, -2), batches = (l) => { const o = {}; for (const x of l) (o[batchOf(x)] = o[batchOf(x)] || []).push(x); return Object.values(o); };
 const atTime = (x, w, d) => { const t = new Date(parseInt(batchOf(x), 36)); return t.toDateString() === planDate(w, d).toDateString() ? t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''; };
 function alsoHTML(a, w, d) {
-  const row = (x, t) => '<div class="prow xr"><button class="xrm" data-xd="' + esc(x.key) + '" aria-label="Remove ' + esc(x.nm) + '">✕</button><button class="xeb" data-xe="' + esc(x.key) + '" aria-label="Change ' + esc(x.nm) + '"><b>' + esc(x.nm) + PEN + '</b><small>' + (t ? t + ' · ' : '') + n0(x.k) + ' kcal' + (x.p ? ' · ' + x.p + ' g protein' : '') + '</small></button></div>';
+  const row = (x, t) => '<div class="prow xr"><button class="xrm" data-xd="' + esc(x.key) + '" aria-label="Remove ' + esc(x.nm) + '">✕</button><button class="xeb" data-xe="' + esc(x.key) + '" aria-label="Change ' + esc(x.nm) + '"><b>' + esc(x.nm) + PEN + '</b><small>' + (t ? t + ' · ' : '') + n0(x.k) + ' kcal' + dot(xcf(x)) + '</small></button></div>';
   return batches(a.inst('-')).map((l) => { const t = atTime(l[0], w, d); return l.length < 2 && l[0].k < 300 ? row(l[0], t) : '<div class="xgh"><select data-mv="' + esc(l[0].key) + '" aria-label="Which meal was this?">' + MKEYS.map((m) => '<option value="' + m + '"' + (m === '-' ? ' selected' : '') + '>' + (m === '-' ? 'Choose meal' : MNAME[m]) + '</option>').join('') + '</select><span>' + (t ? t + ' · ' : '') + n0(a.sum(l)[0]) + ' kcal</span></div>' + l.map((x) => row(x)).join(''); }).join('') +
     (a.xk ? '<div class="prow xr"><button class="xrm" data-xc="1" aria-label="Remove">✕</button><div><b>Something else</b><small>' + n0(a.xk) + ' kcal</small></div></div>' : '');
 }
@@ -1829,7 +1871,7 @@ function histHTML(p) {
   const T = target(p), n = todayNo(), rows = []; for (let i = n - 1; i >= Math.max(0, n - (foodOpen.hist ? 90 : 7)); i--) {
     const [w, d] = dayAt(i), a = ate(p, w, d);
     if (!a.k && !a.it.length && !foodOpen.empty) { let j = i; while (j - 1 >= Math.max(0, n - (foodOpen.hist ? 90 : 7)) && !(ate(p, ...dayAt(j - 1)).k || ate(p, ...dayAt(j - 1)).it.length)) j--; if (j < i) { const t = (x) => planDate(...dayAt(x)).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }).replace('.', ''); rows.push('<button class="wrw" data-he="1"><b>…</b><span>' + t(j) + ' – ' + t(i) + ' <i>· nothing logged</i> <small>· show</small></span></button>'); i = j; continue; } }
-    rows.push('<button class="wrw' + (w === st.w && d === st.d ? ' on' : '') + '" data-hd="' + w + ',' + d + '"><b>' + d + '</b><span>' + planDate(w, d).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }).replace('.', '') + ' · ' + (a.k || a.it.length ? n10(a.k) + ' kcal' + ' <i>· ' + Math.round(a.p) + ' g protein</i>' : '<i>nothing logged</i>') + (a.k && T ? meter(a.k, T, over(a.k, T)) : '') + dayLines(a, dayPlan(p, w, d)).map(([l, t]) => '<small class="ml"><em>' + l + ':</em> ' + esc(cut60(t, 90)) + '</small>').join('') + '</span></button>');
+    rows.push('<button class="wrw' + (w === st.w && d === st.d ? ' on' : '') + '" data-hd="' + w + ',' + d + '"><b>' + d + '</b><span>' + planDate(w, d).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }).replace('.', '') + ' · ' + (a.k || a.it.length ? n10(a.k) + ' kcal' + ' <i>· ' + nb(pcf(a.p, a.c, a.f)) + '</i>' : '<i>nothing logged</i>') + (a.k && T ? meter(a.k, T, over(a.k, T)) : '') + dayLines(a, dayPlan(p, w, d)).map(([l, t]) => '<small class="ml"><em>' + l + ':</em> ' + esc(cut60(t, 90)) + '</small>').join('') + '</span></button>');
   }
   return rows.length ? foldSec('hist', 'History', '<div class="wrs"><p>Forgot something? Tap the day, then the +.</p>' + rows.join('') + (!foodOpen.hist && n > 7 ? '<button class="edbtn" data-ho="1">Older days</button>' : '') + '</div>') : '';
 }
@@ -1839,30 +1881,30 @@ const CATS = [['S', 'Sweets'], ['D', 'Drinks'], ['N', 'Snacks'], ['M', 'Meals']]
 const hash = (t) => { let h = 5381; for (const c of low(t)) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
 // The same food under two names ("Ham, 2 pieces" / "Ham, 2 slices", from two photos or from the other person) is one line. sameF = the name without the amount.
 const sameF = (t) => low(t).split(',')[0].replace(/\(.*?\)/g, '').replace(/\bsoured\b/g, 'sour').replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(Boolean).map((x) => x.length > 3 ? x.replace(/s$/, '') : x).join(' ');
-function lists(p) { // {cats: [{id, nm, fold, items: [{id, nm, k, p, c: times eaten}], gone: deleted ones}], by: name -> item, off: deleted categories}
+function lists(p) { // {cats: [{id, nm, fold, items: [{id, nm, k, p, c: carbs, f: fat, n: times eaten}], gone: deleted ones}], by: name -> item, off: deleted categories}
   if (BC['ls' + p]) return BC['ls' + p];
   const pre = myKey(p, ''), hid = {}, ren = {}, fold = {}, own = {}, old = {}, cnt = {}, by = {}, names = {}, last = {}, cats = [], off = [];
   for (const k in ticks) {
     if (!(ticks[k] > 0) || !k.startsWith(pre)) continue; const [t, id, ...n] = k.slice(pre.length).split(' '), nm = n.join(' '), at = (tk[k] || [])[1] || 0;
     if (t === 'h') hid[id] = 1; else if (t === 'f') fold[id] = 1; else if (t === 'n') (old[id] = old[id] || []).push(low(nm));
-    else if (t === 'c') { if (!ren[id] || ren[id].at <= at) ren[id] = { at, nm }; } else if (t === 'i') { if (!own[id] || own[id].at <= at) own[id] = { at, nm, k: dec(ticks[k]), p: ticks[k] % 512 }; }
+    else if (t === 'c') { if (!ren[id] || ren[id].at <= at) ren[id] = { at, nm }; } else if (t === 'i') { if (!own[id] || own[id].at <= at) own[id] = { at, nm, k: dec(ticks[k]), p: decP(ticks[k]), ...cfOf(nm, dec(ticks[k]), decP(ticks[k]), ticks[k]) }; }
   }
-  for (const [day, l] of Object.entries(others())) for (const x of l) { const n = low(x.nm), at = parseInt(x.id.slice(0, -2), 36) || 0; const me = day[0] === p; if (me) cnt[n] = (cnt[n] || 0) + 1; const l = last[n]; if (!l || (me && !l.me) || (me === l.me && l.at <= at)) last[n] = { at, me, nm: x.nm, k: x.k, p: x.p }; }
+  for (const [day, l] of Object.entries(others())) for (const x of l) { const n = low(x.nm), at = parseInt(x.id.slice(0, -2), 36) || 0; const me = day[0] === p; if (me) cnt[n] = (cnt[n] || 0) + 1; const l = last[n]; if (!l || (me && !l.me) || (me === l.me && l.at <= at)) last[n] = { at, me, nm: x.nm, k: x.k, p: x.p, c: x.c, f: x.f, g: x.g }; }
   const C = {}, cat = (id, nm) => { const c = C[id] = { id, nm: (ren[id] || {}).nm || nm, fold: !!fold[id], items: [], gone: [] }; if (hid[id]) off.push(c); else cats.push(c); return c; };
-  const add = (c, id, x, orig) => { const l = new Set([low(x.nm), ...(orig ? [low(orig)] : []), ...(old[id] || [])]), it = { id, nm: x.nm, k: x.k, p: x.p, cat: c.id, orig, at: x.at || 0, c: 0 }; for (const n of l) it.c += cnt[n] || 0; const dead = hid[id] || hid[c.id]; (hid[id] ? c.gone : c.items).push(it); names[id] = [...l]; for (const n of l) if (!by[n] || by[n].dead) by[n] = dead ? { dead: 1 } : it; };
-  cat('Y', 'Added by you'); for (const [id, nm] of CATS) { const c = cat(id, nm); EXTRA[nm].forEach((x, i) => add(c, id + '.' + i, own[id + '.' + i] || { nm: x[0], k: x[1], p: x[2] }, x[0])); }
+  const add = (c, id, x, orig) => { const l = new Set([low(x.nm), ...(orig ? [low(orig)] : []), ...(old[id] || [])]), it = { id, nm: x.nm, k: x.k, p: x.p, c: x.c, f: x.f, g: x.g, cat: c.id, orig, at: x.at || 0, n: 0 }; for (const n of l) it.n += cnt[n] || 0; const dead = hid[id] || hid[c.id]; (hid[id] ? c.gone : c.items).push(it); names[id] = [...l]; for (const n of l) if (!by[n] || by[n].dead) by[n] = dead ? { dead: 1 } : it; };
+  cat('Y', 'Added by you'); for (const [id, nm] of CATS) { const c = cat(id, nm); EXTRA[nm].forEach((x, i) => add(c, id + '.' + i, own[id + '.' + i] || { nm: x[0], k: x[1], p: x[2], c: x[5], f: x[6] }, x[0])); }
   for (const id of Object.keys(ren).filter((x) => x[0] === 'c').sort()) cat(id, '');
   for (const id in own) { const c = C[id.split('.')[0]]; if (c && !names[id]) add(c, id, own[id]); }
   for (const n of Object.keys(last).sort((a, b) => last[b].me - last[a].me || last[b].at - last[a].at)) if (!by[n] && !XSZ.has(last[n].nm) && n !== 'something else') { // own ones first, the newest name stays
     const id = 'Y.' + hash(n), z = last[n], f = sameF(z.nm), twin = f && !hid.Y && !hid[id] && C.Y.items.find((x) => sameF(x.nm) === f && (!z.me || Math.abs(x.k - z.k) <= Math.max(10, x.k * .1))); // own: only about the same kcal, 2 or 4 slices stay apart
-    if (twin) { by[n] = twin; names[twin.id].push(n); twin.c += cnt[n] || 0; continue; } if (!hid[id] && !names[id]) add(C.Y, id, last[n]); else by[n] = { dead: 1 }; }
-  for (const c of cats) c.items.sort((a, b) => b.c - a.c || (c.id === 'Y' ? b.at - a.at : 0)); // most eaten first
+    if (twin) { by[n] = twin; names[twin.id].push(n); twin.n += cnt[n] || 0; continue; } if (!hid[id] && !names[id]) add(C.Y, id, last[n]); else by[n] = { dead: 1 }; }
+  for (const c of cats) c.items.sort((a, b) => b.n - a.n || (c.id === 'Y' ? b.at - a.at : 0)); // most eaten first
   return (BC['ls' + p] = { cats, by, off, names, C });
 }
 // ---- the food windows (same window as Edit): all dishes of one kind, something else, target.
 function openAll(k) {
   const s = foodPick(k, st.w, st.d), n = { c: 4, b: 4, o: 4, s: 4, l: 2, break: 1 }[k], P = plates(); edCtx = null; $('edt').textContent = { c: 'Chicken', b: 'Beef', o: 'Fish, eggs, turkey', s: 'Weekend', l: 'Lunch', break: 'Breakfast' }[k];
-  $('edbody').innerHTML = FOOD[k].map((v, i) => { const e = energy(k === 'break' ? v[2] : pot(v, k === 'l' ? LUN : DIN, P)).map((x) => k === 'break' ? x : x * P[st.p] * 2 / n), no = ticks[noKey(k, i)]; return '<div class="arw' + (i === s.i ? ' on' : '') + (no ? ' no' : '') + '"><button type="button" class="hid" data-no="' + k + '.' + i + '" aria-label="' + (no ? 'Show ' : 'Hide ') + v[0] + '">' + (no ? EYEX : EYE) + '</button><button type="button" class="pk" data-pk="' + k + '.' + i + '"><b>' + v[0] + '</b><small>' + v[1] + ' · ' + n10(e[0]) + ' kcal · ' + Math.round(e[1]) + ' g protein</small></button></div>'; }).join('');
+  $('edbody').innerHTML = FOOD[k].map((v, i) => { const e = energy(k === 'break' ? v[2] : pot(v, k === 'l' ? LUN : DIN, P)).map((x) => k === 'break' ? x : x * P[st.p] * 2 / n), no = ticks[noKey(k, i)]; return '<div class="arw' + (i === s.i ? ' on' : '') + (no ? ' no' : '') + '"><button type="button" class="hid" data-no="' + k + '.' + i + '" aria-label="' + (no ? 'Show ' : 'Hide ') + v[0] + '">' + (no ? EYEX : EYE) + '</button><button type="button" class="pk" data-pk="' + k + '.' + i + '"><b>' + v[0] + '</b><small>' + v[1] + ' · ' + n10(e[0]) + ' kcal · ' + nb(pcf(e[1], e[2], e[3])) + '</small></button></div>'; }).join('');
   if (!$('ed').open) showEd(false, 1); $('edsub').textContent = FOOD[k].length + ' dishes. Tap one to take it, the eye hides it.';
 }
 // m = the meal it replaces, '-' = on top of the plan. Tap = 1, tap again = 2, Save adds all. The name field also searches.
@@ -1876,9 +1918,11 @@ function usual(p, m) { // the last one = when it was eaten last
     const g = new Date(t), far = Math.abs(g.getHours() + g.getMinutes() / 60 - h), e = o[it.id] || (o[it.id] = { s: 0, it, n: -1 }), dm = day.match(/^.(\d+)(.+)$/); e.n = Math.max(e.n, dayNo(+dm[1], dm[2]));
     e.s += (x.m === m ? 2 : 1) * (Math.min(far, 24 - far) <= 2.5 ? 2 : 1) / (1 + age / 21);
   }
-  return Object.values(o).sort((a, b) => b.s - a.s).slice(0, 12).sort((a, b) => b.it.c - a.it.c || b.s - a.s).map(({ it, n }) => [it.nm, it.k, it.p, it.id, agoTxt(n)]);
+  return Object.values(o).sort((a, b) => b.s - a.s).slice(0, 12).sort((a, b) => b.it.n - a.it.n || b.s - a.s).map(({ it, n }) => itm(it, it.id, agoTxt(n)));
 }
-const dayBefore = (p, w, d, m) => { const n = dayNo(w, d) - 1; return n < 0 ? [] : (others()[p + (Math.floor(n / 7) + 1) + DAYS[n % 7]] || []).filter((x) => x.m === m).map((x) => [x.nm, x.k, x.p]); };
+// A food as [name, kcal, protein, id, text, carbs, fat]. A rough split is not copied: then the AI looks it up.
+const itm = (x, id, t) => [x.nm, x.k, x.p, id, t, x.g ? null : x.c, x.g ? null : x.f], encX = (x) => enc(x[1], x[2], x[5], x[6]);
+const dayBefore = (p, w, d, m) => { const n = dayNo(w, d) - 1; return n < 0 ? [] : (others()[p + (Math.floor(n / 7) + 1) + DAYS[n % 7]] || []).filter((x) => x.m === m).map((x) => itm(x)); };
 const nameOf = (l) => l.slice(0, 3).map((x) => x[0]).join(' + ') + (l.length > 3 ? ' + ' + (l.length - 3) + ' more' : ''), kOf = (l) => l.reduce((n, x) => n + x[1], 0);
 // The big + guesses the meal from the time, a tap on another one always wins. Sweets, drinks, snacks and small bites go on top of the plan, so they never push out a planned meal.
 // A drink is a drink too when it was typed, counted from a photo or eaten before (Dec 27): on top of the plan, never "dinner". The same goes for a small thing that was under Extra the last time.
@@ -1900,12 +1944,12 @@ const ydHTML = (c) => { c.ydm = c.m; c.yd = dayBefore(c.p, c.w, c.d, c.m); if (!
 function drawExtra(c) { // also after a change in the lists: what was tapped and typed stays
   const ai = Sync.ai, L = lists(c.p), us = usual(c.p, c.m), had = {}; for (const i in c.n) had[c.L[i][3]] = c.n[i];
   const ord = c.m === '-' ? 'YSDNM' : 'YMNSD', inU = new Set(us.map((x) => x[3])), cats = L.cats.map((x) => x.id === 'Y' ? { ...x, items: x.items.filter((y) => !inU.has(y.id)) } : x).sort((a, b) => (ord.indexOf(a.id) + 1 || 9) - (ord.indexOf(b.id) + 1 || 9)).filter((x) => x.id !== 'Y' || x.items.length);
-  const groups = [{ id: 'Z', nm: SIZE, l: EXTRA[SIZE].map((x) => x) }, ...(us.length ? [{ id: 'U', nm: USUAL, fold: !!ticks[myKey(c.p, 'f U')], l: us.map((x) => [x[0], x[1], x[2], 'U:' + x[3], x[4]]) }] : []), ...cats.map((x) => ({ ...x, l: x.items.map((y) => [y.nm, y.k, y.p, y.id]) }))];
+  const groups = [{ id: 'Z', nm: SIZE, l: EXTRA[SIZE].map((x) => x) }, ...(us.length ? [{ id: 'U', nm: USUAL, fold: !!ticks[myKey(c.p, 'f U')], l: us.map((x) => [x[0], x[1], x[2], 'U:' + x[3], x[4], x[5], x[6]]) }] : []), ...cats.map((x) => ({ ...x, l: x.items.map((y) => itm(y, y.id)) }))];
   c.L = groups.flatMap((g) => g.l); c.n = {}; edCtx = c;
   let i = 0; const btn = (x, sz) => { const n = had[x[3]] || (/^U:Y\./.test(x[3]) ? had[x[3].slice(2)] : /^Y\./.test(x[3]) ? had['U:' + x[3]] : 0) || (sz ? had['Z' + x[0]] : 0); if (n) c.n[i] = n; return '<button type="button" data-x="' + i++ + '"' + (n ? ' class="on"' : '') + '>' + (sz ? PLATE[EXTRA[SIZE].indexOf(x)] : '') + '<b>' + esc(x[0]) + '</b><small>' + n0(x[1]) + (sz ? '<i> kcal</i>' : ' kcal' + (x[4] ? ' · ' + x[4] : '')) + '</small><em' + (n ? '' : ' hidden') + '>' + (n ? (sz ? '' : '✓ ') + n : '') + '</em></button>'; };
   const grp = (g) => g.id === 'Z' ? '<div class="xgr xsz"><div class="pm">' + g.nm + '</div><div class="xg">' + g.l.map((x) => btn(x, 1)).join('') + (ai ? '<label class="xph">' + CAM + '<small>Photo</small><input type="file" accept="image/*" data-ph aria-label="Photo of the food"></label>' : '') + '</div></div>'
     : '<div class="xgr' + (g.id === 'U' ? ' xus' : '') + (g.fold ? ' shut' : '') + '" data-g="' + g.id + '"><div class="cath"><button type="button" class="cat" data-cf="' + g.id + '" aria-expanded="' + !g.fold + '">' + CHEV + '<span>' + esc(g.nm) + '</span> <small>' + g.l.length + '</small></button><button type="button" class="ced" data-ce="' + g.id + '" aria-label="Edit ' + esc(g.nm) + '">' + PEN + '</button></div><div class="xg">' + g.l.map((x) => btn(x)).join('') + '</div></div>';
-  $('edbody').innerHTML = mealBtns(c.m) + '<p class="xmh" id="xmh"></p>' + grp(groups[0]) + '<div id="xyd">' + ydHTML(c) + '</div><div id="xai"></div>' + (us.length ? grp(groups[1]) : '') + '<div class="xnw"><label>What was it?<textarea name="xn" rows="1" maxlength="1000" autocomplete="off" enterkeyhint="go" placeholder="' + (ai ? 'Search, or say it: 2 slices of pizza, a beer' : 'Search, or type your own') + '"></textarea></label><button type="button" class="edbtn go xgo" data-ai="1" hidden>Count it for me</button></div><button type="button" class="edbtn own" data-own="1"' + (c.v.xk || c.own ? ' hidden' : '') + '>Type kcal myself</button><div class="pair" id="xown"' + (c.v.xk || c.own ? '' : ' hidden') + '><label>Kcal<input name="xk" type="number" inputmode="numeric" min="0" max="5000"></label><label>Protein, g<input name="xp" type="number" inputmode="numeric" min="0" max="300"></label></div><p class="hint" id="xh"></p>' +
+  $('edbody').innerHTML = mealBtns(c.m) + '<p class="xmh" id="xmh"></p>' + grp(groups[0]) + '<div id="xyd">' + ydHTML(c) + '</div><div id="xai"></div>' + (us.length ? grp(groups[1]) : '') + '<div class="xnw"><label>What was it?<textarea name="xn" rows="1" maxlength="1000" autocomplete="off" enterkeyhint="go" placeholder="' + (ai ? 'Search, or say it: 2 slices of pizza, a beer' : 'Search, or type your own') + '"></textarea></label><button type="button" class="edbtn go xgo" data-ai="1" hidden>Count it for me</button></div><button type="button" class="edbtn own" data-own="1"' + (c.v.xk || c.own ? ' hidden' : '') + '>Type kcal myself</button><div class="pair" id="xown"' + (c.v.xk || c.own ? '' : ' hidden') + '><label>Kcal<input name="xk" type="number" inputmode="numeric" min="0" max="5000"></label><label>Protein, g<input name="xp" type="number" inputmode="numeric" min="0" max="300"></label><label>Carbs, g<input name="xc" type="number" inputmode="numeric" min="0" max="900"></label><label>Fat, g<input name="xf" type="number" inputmode="numeric" min="0" max="500"></label></div><p class="hint" id="xh"></p>' +
     groups.slice(us.length ? 2 : 1).map(grp).join('') + '<button type="button" class="edbtn" data-ce="new">+ New category</button>';
   const f = $('edf').elements; for (const k in c.v) f[k].value = c.v[k]; if (c.ai.length) aiShow();
   const t = todayNo(), at = dayNo(c.w, c.d), D = []; for (let n = t; n >= Math.max(0, t - 14); n--) D.push(n); if (!D.includes(at)) D.push(at);
@@ -1915,36 +1959,37 @@ function drawExtra(c) { // also after a change in the lists: what was tapped and
 const ownKcal = () => { edCtx.own = 1; $('xown').hidden = false; $('edbody').querySelector('.own').hidden = true; $('edf').elements.xk.focus({ preventScroll: true }); };
 const grow = (t) => { t.style.height = 'auto'; t.style.height = Math.max(44, t.scrollHeight + 2) + 'px'; }; // the field grows with a long sentence
 // ---- change a list: names, kcal, protein, delete, add. U = "Eaten before": the same foods, only the ones shown there.
-const ecRow = (x) => '<div class="ecr' + (x && x.back ? ' bk' : '') + '" data-id="' + (x ? x.id : '') + '"><button type="button" class="xrm" data-ecx="1" aria-label="Delete">✕</button><input name="en" maxlength="60" autocomplete="off" aria-label="Name" value="' + (x ? esc(x.nm) : '') + '"><input name="ek" type="number" inputmode="numeric" max="5000" aria-label="kcal" value="' + (x ? x.k : '') + '"><input name="ep" type="number" inputmode="numeric" max="300" aria-label="Protein, g" value="' + (x ? x.p : '') + '"></div>';
+// On the iPhone every button has a hidden switch of its own (.hx, the tick): always ask for input[name], never for plain input.
+const ecRow = (x) => '<div class="ecr' + (x && x.back ? ' bk' : '') + '" data-id="' + (x ? x.id : '') + '"><button type="button" class="xrm" data-ecx="1" aria-label="Delete">✕</button><input name="en" maxlength="60" autocomplete="off" aria-label="Name" value="' + (x ? esc(x.nm) : '') + '"><input name="ek" type="number" inputmode="numeric" max="5000" aria-label="kcal" value="' + (x ? x.k : '') + '"><input name="ep" type="number" inputmode="numeric" max="300" aria-label="Protein, g" value="' + (x ? x.p : '') + '"><input name="ec" type="number" inputmode="numeric" max="900" aria-label="Carbs, g" value="' + (x && !x.g ? x.c : '') + '"><input name="ef" type="number" inputmode="numeric" max="500" aria-label="Fat, g" value="' + (x && !x.g ? x.f : '') + '"></div>';
 const itemOf = (L, id) => { const c = L.C[id.split('.')[0]]; return c && [...c.items, ...c.gone].find((x) => x.id === id); };
 function openCat(id) {
   const c = edCtx, f = $('edf').elements, L = lists(c.p), g = L.C[id], l = id === 'U' ? usual(c.p, c.m).map((x) => itemOf(L, x[3])).filter(Boolean) : g ? g.items : [];
-  c.v = { xn: f.xn.value, xk: f.xk.value, xp: f.xp.value }; c.top = $('edbody').scrollTop; edCtx = { cat: id, p: c.p, ret: c };
+  c.v = { xn: f.xn.value, xk: f.xk.value, xp: f.xp.value, xc: f.xc.value, xf: f.xf.value }; c.top = $('edbody').scrollTop; edCtx = { cat: id, p: c.p, ret: c };
   $('edt').textContent = id === 'new' ? 'New category' : 'Edit: ' + (g ? g.nm : USUAL);
-  $('edbody').innerHTML = (id === 'U' ? '' : '<label class="ecn">Name of the category<input name="cn" maxlength="30" autocomplete="off" value="' + (g ? esc(g.nm) : '') + '"' + (g ? '' : ' placeholder="e.g. Fruit"') + '></label>') + '<p class="hint" id="ech"></p>' +
+  $('edbody').innerHTML = (id === 'U' ? '' : '<label class="ecn">Name of the category<input name="cn" maxlength="30" autocomplete="off" value="' + (g ? esc(g.nm) : '') + '"' + (g ? '' : ' placeholder="e.g. Fruit"') + '></label>') +
     '<div class="ecb">' + (id === 'U' ? '' : '<button type="button" class="edbtn go" data-eca="1">+ Add food</button>') + (g && g.gone.length ? '<button type="button" class="edbtn" data-ecb="1">Bring back ' + g.gone.length + ' deleted</button>' : '') + (id === 'new' ? L.off.map((x) => '<button type="button" class="edbtn" data-ecr="' + x.id + '">Bring back ' + esc(x.nm) + '</button>').join('') : '') + '</div>' +
-    '<div class="ecr hd"><span></span><span>Name</span><span>kcal</span><span>Protein</span></div><div id="ecl">' + (l.length ? l.map(ecRow).join('') : ecRow()) + '</div>' + (g && id !== 'Y' ? '<div class="ecb"><button type="button" class="edbtn" data-ecd="1">Delete this category</button></div>' : '');
+    '<div class="ecr hd"><span></span><span>Name</span><span>kcal</span><span>Protein</span><span>Carbs</span><span>Fat</span></div><div id="ecl">' + (l.length ? l.map(ecRow).join('') : ecRow()) + '</div>' + (g && id !== 'Y' ? '<div class="ecb"><button type="button" class="edbtn" data-ecd="1">Delete this category</button></div>' : '');
   showEd(false, 0, l.length ? l.length + (l.length > 1 ? ' foods' : ' food') : '');
 }
 const dropKeys = (p, s) => { const k0 = myKey(p, s); for (const k in ticks) if (k.startsWith(k0)) delete ticks[k]; };
 function saveCat(c) { // false = something is missing
-  const p = c.p, L = lists(p), g = L.C[c.cat], cn = $('edf').elements.cn ? cut60(clean($('edf').elements.cn.value), 30) : '', out = [], say = (t, el) => { $('ech').textContent = t; el.focus(); return false; };
+  const p = c.p, L = lists(p), g = L.C[c.cat], cn = $('edf').elements.cn ? cut60(clean($('edf').elements.cn.value), 30) : '', out = [], say = (t, el) => { $('edsub').textContent = t; el.focus(); return false; }; // under the title: always in view
   for (const r of $('edbody').querySelectorAll('#ecl .ecr')) {
-    const id = r.dataset.id, [en, ek, ep] = r.querySelectorAll('input'), nm = cut60(clean(en.value)), k = Math.min(5000, parseInt(ek.value)), q = Math.min(300, Math.max(0, parseInt(ep.value) || 0));
+    const id = r.dataset.id, [en, ek, ep, ec, ef] = r.querySelectorAll('input[name]'), nm = cut60(clean(en.value)), k = Math.min(5000, parseInt(ek.value)), q = Math.min(300, Math.max(0, parseInt(ep.value) || 0));
     if (r.classList.contains('gone')) { if (id) out.push({ id, del: 1 }); continue; } if (!id && !nm && !(k >= 0)) continue;
-    if (!nm) return say('Every food needs a name.', en); if (!(k >= 0)) return say('How many kcal has "' + nm + '"?', ek); out.push({ id, nm, k, p: q });
+    if (!nm) return say('Every food needs a name.', en); if (!(k >= 0)) return say('How many kcal has "' + nm + '"?', ek); out.push({ id, nm, k, p: q, cf: cfIn(ec.value, ef.value, id && itemOf(L, id), k, q) });
   }
   if (c.cat !== 'U' && !cn) return say('The category needs a name.', $('edf').elements.cn);
   foodSet(() => {
     let cid = c.cat; const t = Date.now().toString(36), std = CATS.find((x) => x[0] === cid);
     if (cid === 'new') { cid = 'c' + t; ticks[myKey(p, 'c ' + cid + ' ' + cn)] = 1; } else if (g && cn !== g.nm) { dropKeys(p, 'c ' + cid + ' '); if (cn !== (std ? std[1] : cid === 'Y' ? 'Added by you' : '')) ticks[myKey(p, 'c ' + cid + ' ' + cn)] = 1; }
     out.forEach((x, i) => {
-      if (!x.id) { ticks[myKey(p, 'i ' + cid + '.' + t + i.toString(36) + ' ' + x.nm)] = enc(x.k, x.p); return; }
+      if (!x.id) { ticks[myKey(p, 'i ' + cid + '.' + t + i.toString(36) + ' ' + x.nm)] = enc(x.k, x.p, ...x.cf); return; }
       const it = itemOf(L, x.id); if (!it) return;
       if (x.del) { dropKeys(p, 'i ' + x.id + ' '); if (it.orig || x.id.startsWith('Y.')) ticks[myKey(p, 'h ' + x.id)] = 1; if (!it.orig) for (const n of L.names[x.id]) ticks[myKey(p, 'h Y.' + hash(n))] = 1; return; } // eaten before: it must not come back under "Added by you"
-      delete ticks[myKey(p, 'h ' + x.id)]; if (x.nm === it.nm && x.k === it.k && x.p === it.p) return;
+      delete ticks[myKey(p, 'h ' + x.id)]; const same = it.g ? !x.cf.length : x.cf[0] === it.c && x.cf[1] === it.f; if (x.nm === it.nm && x.k === it.k && x.p === it.p && same) return;
       dropKeys(p, 'i ' + x.id + ' '); const e = it.orig && EXTRA[CATS.find((y) => y[0] === it.cat)[1]][x.id.split('.')[1]];
-      if (!e || e[0] !== x.nm || e[1] !== x.k || e[2] !== x.p) ticks[myKey(p, 'i ' + x.id + ' ' + x.nm)] = enc(x.k, x.p);
+      if (!e || e[0] !== x.nm || e[1] !== x.k || e[2] !== x.p || e[5] !== x.cf[0] || e[6] !== x.cf[1]) ticks[myKey(p, 'i ' + x.id + ' ' + x.nm)] = enc(x.k, x.p, ...x.cf);
       for (const n of new Set([low(it.nm), ...L.names[x.id]])) if (n !== low(x.nm) && n !== low(it.orig || '')) ticks[myKey(p, 'n ' + x.id + ' ' + n)] = 1;
     });
   }, 'List saved');
@@ -1955,11 +2000,17 @@ function delCat(c) { const p = c.p, std = CATS.some((x) => x[0] === c.cat), nm =
 function openLog(key) {
   const m = key.match(/^([rm]\d+[A-Z][a-z]{2})/), x = m && (others()[m[1]] || []).find((y) => y.key === key); if (!x) return;
   edCtx = { log: key, x, mates: (others()[m[1]] || []).filter((y) => y !== x && y.m === x.m && batchOf(y) === batchOf(x)).map((y) => y.key) }; $('edt').textContent = 'Change';
-  $('edbody').innerHTML = '<label>Name<input name="ln" maxlength="60" autocomplete="off" value="' + esc(x.nm) + '" required></label><div class="pair"><label>kcal<input name="lk" type="number" inputmode="numeric" min="0" max="5000" value="' + x.k + '" required></label><label>Protein, g<input name="lp" type="number" inputmode="numeric" min="0" max="300" value="' + x.p + '"></label></div><div class="xmeal xmul" role="group" aria-label="How much of it?">' + SZS.map(([n, t]) => '<button type="button" data-lz="' + n + '"' + (n === 1 ? ' class="on"' : '') + ' aria-pressed="' + (n === 1) + '">' + t + '</button>').join('') + '</div>' + mealBtns(x.m) + '<input type="hidden" name="lm" value="' + x.m + '">' + (edCtx.mates.length ? '<label class="xall" hidden><input type="checkbox" name="la" checked>Move the other ' + (edCtx.mates.length > 1 ? edCtx.mates.length + ' foods' : 'food') + ' added with it too</label>' : '') + '<div class="ecb" style="margin-top:10px"><button type="button" class="edbtn" data-ld="1">Delete</button></div>';
+  $('edbody').innerHTML = '<label>Name<input name="ln" maxlength="60" autocomplete="off" value="' + esc(x.nm) + '" required></label><div class="pair"><label>kcal<input name="lk" type="number" inputmode="numeric" min="0" max="5000" value="' + x.k + '" required></label><label>Protein, g<input name="lp" type="number" inputmode="numeric" min="0" max="300" value="' + x.p + '"></label><label>Carbs, g<input name="lc" type="number" inputmode="numeric" min="0" max="900" value="' + (x.g ? '' : x.c) + '"></label><label>Fat, g<input name="lf" type="number" inputmode="numeric" min="0" max="500" value="' + (x.g ? '' : x.f) + '"></label></div><div class="xmeal xmul" role="group" aria-label="How much of it?">' + SZS.map(([n, t]) => '<button type="button" data-lz="' + n + '"' + (n === 1 ? ' class="on"' : '') + ' aria-pressed="' + (n === 1) + '">' + t + '</button>').join('') + '</div>' + mealBtns(x.m) + '<input type="hidden" name="lm" value="' + x.m + '">' + (edCtx.mates.length ? '<label class="xall" hidden><input type="checkbox" name="la" checked>Move the other ' + (edCtx.mates.length > 1 ? edCtx.mates.length + ' foods' : 'food') + ' added with it too</label>' : '') + '<div class="ecb" style="margin-top:10px"><button type="button" class="edbtn" data-ld="1">Delete</button></div>';
   showEd(false, 0, (x.m === '-' ? 'On top of the plan' : MNAME[x.m]) + ', ' + dateTxt(st.w, st.d));
 }
+// Typed carbs and fat. Nothing typed = not known, the AI looks it up. Only the kcal was changed = they go along with it.
+const gr = (t, top) => { const n = parseInt(t); return n >= 0 ? Math.min(top, n) : null; };
+function cfIn(tc, tf, x, k, p) {
+  let c = gr(tc, 900), f = gr(tf, 500); if (c == null && f == null) return []; if (x && !x.g && c === x.c && f === x.f && p === x.p && x.k && k !== x.k) { c = Math.round(c * k / x.k); f = Math.round(f * k / x.k); }
+  return [c == null ? cl_((k - 4 * p - 9 * f) / 4, 900) : c, f == null ? cl_((k - 4 * p - 4 * c) / 9, 500) : f]; // one of them is missing = what the kcal leave for it
+}
 function saveLog(c, f) {
-  const nm = cut60(clean(f.ln.value)) || c.x.nm, kv = parseInt(f.lk.value), k = kv >= 0 ? Math.min(5000, kv) : c.x.k, p = Math.min(300, Math.max(0, parseInt(f.lp.value) || 0)), m = f.lm.value, nk = mealKey(c.log.slice(0, c.log.length - c.x.nm.length) + nm, m), put = () => { if (nk !== c.log) delete ticks[c.log]; ticks[nk] = enc(k, p); };
+  const nm = cut60(clean(f.ln.value)) || c.x.nm, kv = parseInt(f.lk.value), k = kv >= 0 ? Math.min(5000, kv) : c.x.k, p = Math.min(300, Math.max(0, parseInt(f.lp.value) || 0)), m = f.lm.value, q = cfIn(f.lc.value, f.lf.value, c.x, k, p), nk = mealKey(c.log.slice(0, c.log.length - c.x.nm.length) + nm, m), put = () => { if (nk !== c.log) delete ticks[c.log]; ticks[nk] = enc(k, p, ...q); };
   if (m !== c.x.m) { const l = f.la && f.la.checked ? c.mates : []; moveLogs(l, m, put, '✓ ' + MNAME[m] + ': ' + nm + (l.length ? ' + ' + l.length + ' more' : '')); return; }
   foodSet(put, '✓ ' + nm + ' · ' + n0(k) + ' kcal');
 }
@@ -1976,6 +2027,29 @@ const svg = (x) => '<svg viewBox="0 0 32 32" aria-hidden="true">' + x + '</svg>'
 const PLATE = [disc(7.5), disc(10.5), disc(13.5), disc(7.5) + '<path d="M2 5v5a2.2 2.2 0 0 0 4.4 0V5M4.2 5v22M28 27V5c-2.4 1.6-3.2 5-3.2 8.5V17H28"/>'].map(svg), CAM = svg('<path d="M4 10.5a2 2 0 0 1 2-2h4L12 5.5h8l2 3h4a2 2 0 0 1 2 2V24a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="17" r="5"/>');
 const SIZE = 'Any meal, by size', USUAL = 'Eaten before', XSZ = new Set(EXTRA[SIZE].map((x) => x[0])), isSize = (x) => EXTRA[SIZE].includes(x);
 EXTRA[SIZE].forEach((x) => { x[3] = 'Z' + x[0]; });
+// Carbs and fat that can be true: with the protein they give about the kcal of the food. Only a drink may have clearly fewer (alcohol).
+const cfOK = (k, p, c, f, nm) => c != null && f != null && +c >= 0 && +f >= 0 && +c <= 900 && +f <= 500 && 4 * (p || 0) + 4 * c + 9 * f <= k * 1.3 + 25 && (4 * (p || 0) + 4 * c + 9 * f >= k * .6 - 25 || isDrink(nm || ''));
+// Food that has only a rough split (from before Dec 29, or typed by hand): the AI looks up carbs and fat once, for both of you. Only names, kcal and protein go out. Google busy = later again, nothing is lost.
+let cfT = 0, cfBusy = false, cfAt = 0, cfMiss = 0, cfMem = {}; try { cfMem = JSON.parse(localStorage.getItem('gym-cf') || '{}') || {}; } catch (e) {}
+const cfSoon = (ms) => { clearTimeout(cfT); cfT = setTimeout(fillCF, ms || 3000); };
+function cfOpen() { // what is missing: 'name|kcal|protein' -> keys
+  const o = {}; for (const k in ticks) { const v = ticks[k], m = v > 0 && k.includes(':swap ') && k.match(/:swap (?:x [BLDS-] \w+|my i \S+) (.+)$/); if (!m || decCF(v)) continue; const n = dec(v), p = decP(v); if (n && cfOf(m[1], n, p, v).g) (o[m[1] + '|' + n + '|' + p] = o[m[1] + '|' + n + '|' + p] || []).push(k); }
+  return o;
+}
+function cfPut(o) { // the time of the food + 1: a real change on the other phone always wins
+  let n = 0; for (const s in o) { const x = cfMem[s]; if (!x) continue; for (const k of o[s]) { const v = enc(dec(ticks[k]) || 1, decP(ticks[k]), x[0], x[1]); ticks[k] = v; tk[k] = [v, ((tk[k] || [])[1] || 0) + 1, 1]; n++; } }
+  if (n) { save(); Sync.later(1500); if (st.pg && !editing && !$('ed').open) { const y = window.scrollY; render(); window.scrollTo(0, y); } } return n;
+}
+async function fillCF() {
+  if (cfBusy || !Sync.ai || document.hidden || $('ed').open || Sync.state !== 'ok') return; let o = cfOpen(); if (cfPut(o)) o = cfOpen();
+  const l = Object.keys(o).filter((s) => cfMem[s] == null).slice(0, 25); if (!l.length || Date.now() < cfAt) return; cfBusy = true;
+  try {
+    const L = l.map((s) => { const [, n, k, p] = s.match(/^(.*)\|(\d+)\|(\d+)$/); return [n, +k, +p]; }), r = (await Sync.food({ list: L }, 'macros')).cf; if (!Array.isArray(r) || r.length !== l.length) throw new Error('no list');
+    l.forEach((s, i) => { const x = r[i], ok = Array.isArray(x) && cfOK(L[i][1], L[i][2], x[0], x[1], L[i][0]); cfMem[s] = ok ? [Math.round(x[0]), Math.round(x[1])] : 0; }); // 0 = makes no sense, not asked again
+    for (const s of Object.keys(cfMem).slice(0, -400)) delete cfMem[s]; try { localStorage.setItem('gym-cf', JSON.stringify(cfMem)); } catch (e) {} cfMiss = 0; cfAt = Date.now() + 5000; if (!$('ed').open) cfPut(cfOpen()); cfSoon(6000);
+  } catch (e) { cfAt = Date.now() + ADV_WAIT[Math.min(cfMiss++, ADV_WAIT.length - 1)] * 6e4; }
+  cfBusy = false;
+}
 // Photo or a sentence: a small script in Gym's own Google account asks the AI. Only the picture or the words go out. The answer is a guess, so every number can be changed before Save.
 const small = async (file) => { // max 1024 px, drawn again: no place or time of the photo inside
   const u = URL.createObjectURL(file); try { const i = new Image(); i.src = u; await i.decode(); const f = Math.min(1, 1024 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * f); c.height = Math.round(i.naturalHeight * f); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .7).split(',')[1]; } finally { URL.revokeObjectURL(u); }
@@ -1997,7 +2071,7 @@ async function askAI(file) {
   c.busy = 1; aiShow('Counting…');
   try {
     const img = file ? await small(file) : '', j = await Sync.food({ text, img }), l = (j.items || []).slice(0, 12); if (edCtx !== c) return;
-    c.ai.push(...l.map((x) => [String(x.n || 'Food').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Food', Math.min(5000, Math.max(0, Math.round(+x.k) || 0)), Math.min(300, Math.max(0, Math.round(+x.p) || 0))]));
+    c.ai.push(...l.map((x) => [String(x.n || 'Food').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Food', Math.min(5000, Math.max(0, Math.round(+x.k) || 0)), Math.min(300, Math.max(0, Math.round(+x.p) || 0)), '', '', ...(cfOK(+x.k, +x.p, x.c, x.f, String(x.n || '')) ? [Math.round(+x.c), Math.round(+x.f)] : [])]));
     if (!l.length && text) c.ai.push([cut60(text), 0, 0]); // no calories found, like a zero pop: it can still be added
     if (text && clean(f.xn.value).slice(0, 1000) === text) { f.xn.value = ''; grow(f.xn); }
     if (!l.length) c.go = 0; aiShow(l.length ? 'A guess. Change a number if it looks wrong, then Save.' : text ? 'No calories found, so it is added with 0 kcal. Not right? Type the number, then Save.' : 'No food found in the photo. Type what it was and press Enter.');
@@ -2006,13 +2080,13 @@ async function askAI(file) {
   if (c.go) { if (xLeft()) { askAI(); return; } const l = xItems(); if (!l.length) { c.go = 0; xSum(); return; } edCtx = null; $('ed').close(); addExtra(c, l); } // Save was pressed before it was counted
 }
 function aiShow(msg) {
-  $('xai').innerHTML = edCtx.ai.map((x, i) => '<div class="prow xr"><button type="button" class="xrm" data-ax="' + i + '" aria-label="Remove ' + esc(x[0]) + '">✕</button><label class="xk"><input type="number" inputmode="numeric" min="0" max="5000" data-ak="' + i + '" value="' + x[1] + '" aria-label="kcal, ' + esc(x[0]) + '"></label><div><b>' + esc(x[0]) + '</b><small>kcal' + (x[2] ? ' · ' + x[2] + ' g protein' : '') + '</small></div></div>').join('') + (msg ? '<p class="hint">' + esc(msg) + '</p>' : '');
+  $('xai').innerHTML = edCtx.ai.map((x, i) => '<div class="prow xr"><button type="button" class="xrm" data-ax="' + i + '" aria-label="Remove ' + esc(x[0]) + '">✕</button><label class="xk"><input type="number" inputmode="numeric" min="0" max="5000" data-ak="' + i + '" value="' + x[1] + '" aria-label="kcal, ' + esc(x[0]) + '"></label><div><b>' + esc(x[0]) + '</b><small>kcal' + dot(nb(pcf(x[2], x[5] || 0, x[6] || 0))) + '</small></div></div>').join('') + (msg ? '<p class="hint">' + esc(msg) + '</p>' : '');
 }
 function xItems() { // what Save would add
   const f = $('edf').elements, nm = cut60(clean(f.xn.value)), k = parseInt(f.xk.value), pr = parseInt(f.xp.value), out = edCtx.ai.map((x) => [...x]);
   const named = nm && !(k >= 0) && Object.keys(edCtx.n).every((i) => isSize(edCtx.L[i])); // the typed name belongs to the plate
-  for (const i in edCtx.n) for (let c = 0; c < edCtx.n[i]; c++) { const x = edCtx.L[i]; out.push(named && isSize(x) ? [nm, x[1], x[2]] : x); }
-  if (k >= 0) out.push([nm || 'Something else', Math.min(5000, k), pr > 0 ? Math.min(300, pr) : 0]);
+  for (const i in edCtx.n) for (let c = 0; c < edCtx.n[i]; c++) { const x = edCtx.L[i]; out.push(named && isSize(x) ? [nm, x[1], x[2], '', '', x[5], x[6]] : x); }
+  if (k >= 0) { const p = pr > 0 ? Math.min(300, pr) : 0; out.push([nm || 'Something else', Math.min(5000, k), p, '', '', ...cfIn(f.xc.value, f.xf.value, null, Math.min(5000, k), p)]); }
   return out;
 }
 function xSum() { const l_ = xItems(); if (!edCtx.pick) edCtx.m = guessMeal(edCtx, l_); xMeal(); const s = kOf(l_), b = document.querySelector('#ed .pri'); b.textContent = edCtx.go && edCtx.busy ? 'Saving…' : l_.length ? 'Save ' + n0(s) + ' kcal' : 'Save';
@@ -2022,7 +2096,7 @@ function addExtra(c, items) {
   if (!items.length) return; if (c.m === '-') setOpen('extra', true); const a = ate(c.p, c.w, c.d), t = Date.now().toString(36), nm = items[0][0] + (items.length > 1 ? ' + ' + (items.length - 1) + ' more' : '');
   foodSet(() => {
     for (const x of items) delete ticks[myKey(c.p, 'h Y.' + hash(x[0]))]; // typed again = wanted again
-    items.forEach((x, i) => { ticks[swKey(c.p, c.w, c.d, 'x ' + c.m + ' ' + t + i.toString(36).padStart(2, '0') + ' ' + x[0])] = enc(x[1], x[2]); });
+    items.forEach((x, i) => { ticks[swKey(c.p, c.w, c.d, 'x ' + c.m + ' ' + t + i.toString(36).padStart(2, '0') + ' ' + x[0])] = encX(x); });
     if (c.m !== '-') takeMeal(c.p, c.w, c.d, c.m, a);
   }, '✓ ' + MNAME[c.m] + ': ' + nm + ' · ' + n0(items.reduce((n, x) => n + x[1], 0)) + ' kcal' + (c.w === tw && c.d === td ? '' : ' · ' + dateTxt(c.w, c.d)));
 }
@@ -2054,7 +2128,7 @@ function foodClick(e) { // true = it was a food button
   if ((b = q('[data-ss]'))) { const s = dayPlan(st.p, st.w, st.d).S, n = +b.dataset.ss; if (s) foodSet(() => { ticks[s.key] = 9 + n; }, '✓ Snack: ' + cut60(snName(SETS[n]), 30)); return true; }
   if ((b = q('[data-all]'))) { openAll(b.dataset.all); return true; }
   if ((b = q('[data-xo]'))) { openExtra(b.dataset.xo); return true; }
-  if ((b = q('[data-tw]'))) { const x = twins(st.p, st.w, st.d).find((y) => y.id === b.dataset.tw); if (x) addExtra({ p: st.p, w: st.w, d: st.d, m: x.m }, x.l.map((y) => [y.nm, y.k, y.p])); return true; }
+  if ((b = q('[data-tw]'))) { const x = twins(st.p, st.w, st.d).find((y) => y.id === b.dataset.tw); if (x) addExtra({ p: st.p, w: st.w, d: st.d, m: x.m }, x.l.map((y) => itm(y))); return true; }
   if ((b = q('[data-tx]'))) { const id = b.dataset.tx, put = () => { try { localStorage.setItem('gym-twoff', JSON.stringify(twOff)); } catch (e) {} render(); }; twOff = [...twOff, id].slice(-60); put(); toast('Hidden. It is still in the + window.', () => { twOff = twOff.filter((x) => x !== id); put(); }); return true; }
   if ((b = q('[data-xd]'))) { const k = b.dataset.xd; foodSet(() => { delete ticks[k]; }, 'Removed'); return true; }
   if ((b = q('[data-tb]'))) { const l = ate(st.p, st.w, st.d).inst(b.dataset.tb); foodSet(() => { for (const x of l) delete ticks[x.key]; if (planDate(st.w, st.d) < today && ate(st.p, st.w, st.d).live) ticks[eKey(st.p, st.w, st.d, b.dataset.tb)] = 1; }, 'Back to the plan'); return true; }
@@ -2077,12 +2151,12 @@ function foodClick(e) { // true = it was a food button
   return false;
 }
 // ---- Statistics of the meals (Dec 27). Only finished days, today would look too low. pl = only the plan counted, nothing was tapped by hand.
-function foodDays(p, a, e) { const o = []; for (let i = Math.max(0, a); i <= e; i++) { const [w, d] = dayAt(i), a = ate(p, w, d); o.push({ i, w, d, k: a.k, p: a.p, it: a.it, pl: a.k > 0 && a.auto && !a.own }); } return o; }
+function foodDays(p, a, e) { const o = []; for (let i = Math.max(0, a); i <= e; i++) { const [w, d] = dayAt(i), a = ate(p, w, d); o.push({ i, w, d, k: a.k, p: a.p, c: a.c, f: a.f, it: a.it, pl: a.k > 0 && a.auto && !a.own }); } return o; }
 function foodSum(p, P = per()) {
   const T = target(p), Pr = protein(p), all = foodDays(p, P.a, Math.min(P.b, todayNo() - 1)), D = all.filter((x) => x.k > 0), n = D.length, mean = (l, f) => l.length ? l.reduce((s, x) => s + f(x), 0) / l.length : 0, by = lists(p).by, C = lists(p).C, cat = {}, top = {};
-  for (const x of D) for (const y of x.it) { const it = by[low(y.nm)], g = y.m !== '-' ? 'Instead of a planned meal' : XSZ.has(y.nm) ? 'Extra plates' : it && !it.dead ? C[it.cat].nm : 'Other'; cat[g] = (cat[g] || 0) + y.k; if (!XSZ.has(y.nm)) { const t = top[low(y.nm)] = top[low(y.nm)] || { nm: y.nm, c: 0, k: 0, p: 0 }; t.c++; t.k += y.k; t.p += y.p; } }
+  for (const x of D) for (const y of x.it) { const it = by[low(y.nm)], g = y.m !== '-' ? 'Instead of a planned meal' : XSZ.has(y.nm) ? 'Extra plates' : it && !it.dead ? C[it.cat].nm : 'Other'; cat[g] = (cat[g] || 0) + y.k; if (!XSZ.has(y.nm)) { const t = top[low(y.nm)] = top[low(y.nm)] || { nm: y.nm, c: 0, k: 0, p: 0, cb: 0, ft: 0 }; t.c++; t.k += y.k; t.p += y.p; t.cb += y.c; t.ft += y.f; } }
   const we = (x) => x.d === 'Sat' || x.d === 'Sun', W = D.filter(we), M = D.filter((x) => !we(x)), sum = (id) => D.reduce((s, x) => s + x.it.reduce((a, y) => { const it = by[low(y.nm)]; return a + (y.m === '-' && it && it.cat === id ? y.k : 0); }, 0), 0) / (n || 1);
-  return { T, Pr, all, D, n, k: mean(D, (x) => x.k), p: mean(D, (x) => x.p), good: D.filter((x) => x.k <= T + 100 && x.k >= T * .75).length, pl: D.filter((x) => x.pl).length, we: W.length && M.length > 1 ? mean(W, (x) => x.k) - mean(M, (x) => x.k) : 0, S: sum('S'), Dr: sum('D'),
+  return { T, Pr, all, D, n, k: mean(D, (x) => x.k), p: mean(D, (x) => x.p), c: mean(D, (x) => x.c), f: mean(D, (x) => x.f), good: D.filter((x) => x.k <= T + 100 && x.k >= T * .75).length, pl: D.filter((x) => x.pl).length, we: W.length && M.length > 1 ? mean(W, (x) => x.k) - mean(M, (x) => x.k) : 0, S: sum('S'), Dr: sum('D'),
     cat: Object.entries(cat).map(([g, k]) => [g, k / (n || 1)]).sort((a, b) => b[1] - a[1]), top: Object.values(top) };
 }
 function foodSee(s) { // what stands out, the most useful first, 4 at most
@@ -2091,6 +2165,7 @@ function foodSee(s) { // what stands out, the most useful first, 4 at most
   if (s.k > T + 100) o.push(['↑', 'About ' + n10(s.k - T) + ' kcal a day over the target.' + (s.cat.length ? ' The biggest part on top: ' + esc(s.cat[0][0]) + ', ' + n10(s.cat[0][1]) + ' kcal a day.' : '')]);
   else if (s.k < T * .8) o.push(['↓', 'A lot under the target: ' + n10(s.k) + ' of ' + n0(T) + ' kcal. Too little makes you hungry later and costs muscle. Eat the whole plan.']);
   if (s.Pr && s.p < s.Pr * .85) o.push(['P', 'Protein is low: ' + Math.round(s.p) + ' of ' + s.Pr + ' g a day. A protein shake or 200 g of Greek yogurt adds about 20 g.']);
+  if (s.k && s.f * 9 > s.k * .42) o.push(['F', 'Fat is ' + Math.round(s.f * 9 / s.k * 100) + '% of the kcal, about 30% is usual. It hides in oil, cheese, nuts, sauces and fried food.']);
   if (s.we > 250) o.push(['↑', 'Weekends are ' + n10(s.we) + ' kcal a day higher than the other days. That can eat up most of the week.']);
   if (s.Dr > 120) o.push(['↑', 'Drinks add ' + n10(s.Dr) + ' kcal a day. Water, black coffee or diet pop is the easiest saving.']);
   if (s.S > T * .1) o.push(['↑', 'Sweets are ' + Math.round(s.S / T * 100) + '% of the day. Up to about 10% fits well.']);
@@ -2139,21 +2214,22 @@ function weightHTML(p, P = per()) {
   const { a, txt, sp } = kgIn(p, P), goal = GOALS[tget(p, 'goal') - 1] || 0;
   return a ? '<div class="sec">Weight and goal</div><div class="prow"><div><b>' + a.toFixed(1) + ' kg</b><small>' + txt + ' · goal ' + (goal ? '−' + goal + ' a week' : 'keep it') + '</small></div>' + spark(sp) + '</div>' : target(p) && !P.o ? '<div class="sec">Weight and goal</div><div class="prow"><div><b>' + (goal ? '−' + goal + ' kg a week' : 'Keep the weight') + '</b><small>your goal</small></div><button class="edbtn" data-tg="1" style="margin:0">Add my weight</button></div>' : '';
 }
-const TOPS = { c: ['Most often', (x) => x.c, (x) => x.c + ' × · ' + n0(x.k) + ' kcal together'], k: ['Most calories', (x) => x.k, (x) => n0(x.k) + ' kcal together · ' + x.c + ' ×'], p: ['Most protein', (x) => x.p, (x) => n0(x.p) + ' g protein together · ' + n0(x.k) + ' kcal'] };
+const TOPS = { c: ['Most often', (x) => x.c, (x) => x.c + ' × · ' + n0(x.k) + ' kcal together'], k: ['Most calories', (x) => x.k, (x) => n0(x.k) + ' kcal together · ' + x.c + ' ×'], p: ['Most protein', (x) => x.p, (x) => n0(x.p) + ' g protein together · ' + n0(x.k) + ' kcal'], b: ['Most carbs', (x) => x.cb, (x) => n0(x.cb) + ' g carbs together · ' + n0(x.k) + ' kcal'], f: ['Most fat', (x) => x.ft, (x) => n0(x.ft) + ' g fat together · ' + n0(x.k) + ' kcal'] };
 const topBy = (s, k) => s.top.filter((x) => TOPS[k][1](x) > 0).sort((a, b) => TOPS[k][1](b) - TOPS[k][1](a) || b.k - a.k);
+const cfTxt = (x) => '<br>' + Math.round(x.c) + ' g carbs · ' + Math.round(x.f) + ' g fat';
 function foodStats(p) {
   const P = per(), s = foodSum(p, P), { T, D, n, Pr } = s, hero = who(p) + ' · Meals'; if (!T) return [statHero(hero, 'No target yet', 'Set it once, then this page can compare.', '<div><button class="edbtn go" data-tg="1">Set my target</button></div>') + (WIDE.matches ? '' : weightHTML(p, P)), WIDE.matches ? weightHTML(p, P) : ''];
   const bars = (k, g) => meter(k, T, over(k, T)) + (Pr ? meter(g, Pr, '#5cc8ff') : ''), nums = (k, g) => '<span class="kc" style="color:' + over(k, T) + '">' + n10(k) + '</span> of ' + n0(T) + ' kcal' + (Pr ? ' · <span class="pc">' + Math.round(g) + '</span> of ' + Pr + ' g protein' : ''), W = weightHTML(p, P);
   if (!n) { // no finished day yet
     const a = ate(p, tw, td), wait = P.o ? 'Nothing was logged in ' + P.nm + '.' : 'Tomorrow the first full day of ' + P.word + ' shows up here. The days before: tap ‹ or Month.';
-    return [(P.o ? statHero(hero, 'Nothing logged', 'No meals in ' + P.nm + '.', '') : statHero(hero + ', today so far', n10(a.k) + ' kcal', nums(a.k, a.p), bars(a.k, a.p))) + perHTML(P) + '<div class="pgrid">' + (WIDE.matches || !W ? '' : '<div>' + W + '</div>') + '<div>' + (P.o ? '' : '<div class="sec">What comes next</div><div class="kbox">' + wait + '</div>' + aiHTML(p, 'f', P, false, 'After the first full day of ' + P.word + ' your advice shows up here by itself.')) + '</div></div>', WIDE.matches ? W : ''];
+    return [(P.o ? statHero(hero, 'Nothing logged', 'No meals in ' + P.nm + '.', '') : statHero(hero + ', today so far', n10(a.k) + ' kcal', nums(a.k, a.p) + cfTxt(a), bars(a.k, a.p))) + perHTML(P) + '<div class="pgrid">' + (WIDE.matches || !W ? '' : '<div>' + W + '</div>') + '<div>' + (P.o ? '' : '<div class="sec">What comes next</div><div class="kbox">' + wait + '</div>' + aiHTML(p, 'f', P, false, 'After the first full day of ' + P.word + ' your advice shows up here by itself.')) + '</div></div>', WIDE.matches ? W : ''];
   }
-  const see = foodSee(s), pt = parts(P).map((q) => { const l = D.filter((x) => x.i >= q.a && x.i <= q.b), m = (f) => l.reduce((a, x) => a + f(x), 0) / l.length; return { ...q, c: l.length, k: l.length ? m((x) => x.k) : 0, p: l.length ? m((x) => x.p) : 0, pl: l.length > 0 && l.every((x) => x.pl) }; }), top = Math.max(T * 1.25, ...pt.map((x) => x.k)) * 1.02, one = P.k === 'w';
+  const see = foodSee(s), pt = parts(P).map((q) => { const l = D.filter((x) => x.i >= q.a && x.i <= q.b), m = (f) => l.reduce((a, x) => a + f(x), 0) / l.length; return { ...q, c: l.length, k: l.length ? m((x) => x.k) : 0, p: l.length ? m((x) => x.p) : 0, c: l.length ? m((x) => x.c) : 0, f: l.length ? m((x) => x.f) : 0, pl: l.length > 0 && l.every((x) => x.pl) }; }), top = Math.max(T * 1.25, ...pt.map((x) => x.k)) * 1.02, one = P.k === 'w';
   const cats = !s.cat.length ? '' : '<div class="sec">Not from the plan, a day</div><div class="kbox">' + s.cat.map(([g, k]) => '<div class="fst">' + esc(g) + ' <small>· ' + n10(k) + ' kcal</small>' + meter(k, Math.max(s.cat[0][1], T * .25), 'var(--acc)') + '</div>').join('') + '</div>';
   const first = '<div class="sec">What stands out</div>' + (see.length ? '<div class="kbox"><ul class="see">' + see.map((x) => '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>').join('') + '</ul></div>' : '<div class="kbox">' + (n < 3 ? 'From 3 full days on, the page tells you here what helps and what gets in the way.' : 'Nothing special. The days are close to the target.') + '</div>');
   const ai = aiHTML(p, 'f', P, true, ''), L = topBy(s, st.tp).slice(0, 8);
-  let h = statHero(hero, n10(s.k) + ' kcal a day', s.good + ' of ' + many(n, 'day') + ' on target · target ' + n0(T) + ' kcal' + (Pr ? ' · <span class="pc">' + Math.round(s.p) + '</span> of ' + Pr + ' g protein' : ''), bars(s.k, s.p)) + perHTML(P) + '<div class="pgrid"><div>';
-  h += (WIDE.matches ? '' : first) + '<div class="sec">' + (one ? 'Day by day, kcal' : (P.k === 'm' ? 'Week by week' : 'Month by month') + ', kcal a day') + '</div><div class="kbox"><div class="kch">' + pt.map((x) => { const t = x.t + ': ' + (x.c ? n10(x.k) + ' kcal' + (one ? '' : ' a day') + ', ' + Math.round(x.p) + ' g protein' + (x.pl ? ', only the plan' : '') : one && x.a === todayNo() ? 'today is not finished' : 'nothing logged'); return '<button class="' + (!x.c ? 'no' : (x.k > T + 100 ? 'ov' : '') + (x.pl ? ' pl' : '')) + '" ' + x.at + (x.a > todayNo() ? ' disabled' : '') + ' title="' + t + '" aria-label="' + t + '"><i style="height:' + (x.k / top * 100).toFixed(1) + '%"></i></button>'; }).join('') + '<div class="ktl" style="bottom:' + (T / top * 100 * .96).toFixed(1) + '%"></div></div><div class="kdy">' + pt.map((x) => '<span>' + x.l + '</span>').join('') + '</div><div class="kleg"><span><i></i>on target</span>' + (pt.some((x) => x.pl) ? '<span class="pl"><i></i>only the plan</span>' : '') + (pt.some((x) => x.k > T + 100) ? '<span class="ov"><i></i>over</span>' : '') + '<span class="tl"><i></i>target ' + n0(T) + '</span><span>Tap a ' + (one ? 'day' : P.k === 'm' ? 'week' : 'month') + ' to open it</span></div></div>' + (WIDE.matches ? cats : W) + '</div><div>' + ai + (WIDE.matches ? '' : cats);
+  let h = statHero(hero, n10(s.k) + ' kcal a day', s.good + ' of ' + many(n, 'day') + ' on target · target ' + n0(T) + ' kcal' + (Pr ? ' · <span class="pc">' + Math.round(s.p) + '</span> of ' + Pr + ' g protein' : '') + cfTxt(s), bars(s.k, s.p)) + perHTML(P) + '<div class="pgrid"><div>';
+  h += (WIDE.matches ? '' : first) + '<div class="sec">' + (one ? 'Day by day, kcal' : (P.k === 'm' ? 'Week by week' : 'Month by month') + ', kcal a day') + '</div><div class="kbox"><div class="kch">' + pt.map((x) => { const t = x.t + ': ' + (x.c ? n10(x.k) + ' kcal' + (one ? '' : ' a day') + ', ' + pcf(x.p, x.c, x.f) + (x.pl ? ', only the plan' : '') : one && x.a === todayNo() ? 'today is not finished' : 'nothing logged'); return '<button class="' + (!x.c ? 'no' : (x.k > T + 100 ? 'ov' : '') + (x.pl ? ' pl' : '')) + '" ' + x.at + (x.a > todayNo() ? ' disabled' : '') + ' title="' + t + '" aria-label="' + t + '"><i style="height:' + (x.k / top * 100).toFixed(1) + '%"></i></button>'; }).join('') + '<div class="ktl" style="bottom:' + (T / top * 100 * .96).toFixed(1) + '%"></div></div><div class="kdy">' + pt.map((x) => '<span>' + x.l + '</span>').join('') + '</div><div class="kleg"><span><i></i>on target</span>' + (pt.some((x) => x.pl) ? '<span class="pl"><i></i>only the plan</span>' : '') + (pt.some((x) => x.k > T + 100) ? '<span class="ov"><i></i>over</span>' : '') + '<span class="tl"><i></i>target ' + n0(T) + '</span><span>Tap a ' + (one ? 'day' : P.k === 'm' ? 'week' : 'month') + ' to open it</span></div></div>' + (WIDE.matches ? cats : W) + '</div><div>' + ai + (WIDE.matches ? '' : cats);
   h += '<div class="sec">Foods you added</div>' + pills('tp', Object.entries(TOPS).map(([k, x]) => [k, x[0]]), st.tp) + '<div class="kbox">' + (L.length ? L.map((x) => '<div class="fst">' + esc(x.nm) + ' <small>· ' + TOPS[st.tp][2](x) + '</small></div>').join('') : 'Only meals from the plan ' + P.word + '.') + '</div>';
   return [h + '</div></div>', WIDE.matches ? first + W : ''];
 }
@@ -2161,7 +2237,7 @@ function foodStats(p) {
 function adviceData(p, P = per()) {
   const s = foodSum(p, P), pc = (x) => Math.round(x / s.T * 100), f = (x) => [cut60(x.nm, 40), x.c, pc(x.k / x.c)], mean = (l) => l.reduce((a, x) => a + x.k, 0) / l.length;
   const days = P.k === 'y' ? parts(P).map((q) => [q.t, s.D.filter((x) => x.i >= q.a && x.i <= q.b)]).filter((x) => x[1].length).map(([t, l]) => [t, pc(mean(l)), many(l.length, 'day')]) : s.D.map((x) => [x.d, pc(x.k), x.pl ? 'only the plan' : 'logged']);
-  return { period: PERS[P.k], running: !P.o, count: s.n, goal: (GOALS[tget(p, 'goal') - 1] || 0) ? 'lose weight slowly' : 'keep the weight', days, protein: s.Pr ? Math.round(s.p / s.Pr * 100) : null, extra: s.cat.map(([g, k]) => [cut60(g, 40), pc(k)]), often: topBy(s, 'c').slice(0, 8).map(f), biggest: topBy(s, 'k').slice(0, 8).map(f) };
+  return { period: PERS[P.k], running: !P.o, count: s.n, goal: (GOALS[tget(p, 'goal') - 1] || 0) ? 'lose weight slowly' : 'keep the weight', days, protein: s.Pr ? Math.round(s.p / s.Pr * 100) : null, carbs: Math.round(s.c * 400 / (s.k || 1)), fat: Math.round(s.f * 900 / (s.k || 1)), extra: s.cat.map(([g, k]) => [cut60(g, 40), pc(k)]), often: topBy(s, 'c').slice(0, 8).map(f), biggest: topBy(s, 'k').slice(0, 8).map(f) };
 }
 // Workouts: what was done and percents, never pounds, body weight or names.
 function gymData(p, P = per()) {
@@ -2223,6 +2299,7 @@ function render() {
   const nowI = real.find((i) => !tk(i)), soon = !real.length && !editing && planDate(st.w, st.d) >= today ? nextDay(st.p, st.w, st.d) : null; // a rest day shows what comes next
     let h = '<div class="hero gh"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + planDate(st.w, st.d).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') + ' · Week ' + st.w + (pin || (isToday && now) ? ' · Today' : now ? '' : ' · Done ' + dayTxt(date)) + '</div><h2>' + esc(titleOf(r.h)) + '</h2><p>' + esc(r.s) + '</p>' +
     (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + (editing ? '<button class="edbtn on" id="edbtn">✓ Done editing</button>' : '<button class="hgear pn" id="edbtn" aria-label="Edit this day" title="Edit this day">' + PEN + '</button>') + (soon ? '<button class="nxd" data-nd="' + soon.w + ',' + soon.d + '"><small>' + soon.t + '</small><b>' + esc(soon.h) + '</b></button>' : '') + (!editing && real.length && !pin && !(isToday && now) && !(now && doneN) ? '<button class="edbtn go" id="gobtn">▶&#xFE0E; ' + (now ? 'Do it today' : 'Do it again today') + '</button>' : '') + (!editing && !isToday && (pin || (now && all.some(tk))) ? '<button class="edbtn" id="nobtn">↩&#xFE0E; Not today</button>' : '') + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
+  if (!editing) h += Roast.html();
   const ms = isToday && !editing ? missed(st.p) : null;
   if (ms) h += '<div class="note"><span>↺</span><span><b>' + esc(titleOf((st.p === 'r' ? roman : mariia)(...ms).h)) + '</b> from ' + ms[1] + ' is not done.<br><button class="edbtn go" data-go="' + ms.join() + '">▶&#xFE0E; Do it today</button></span></div>';
   if (editing) h += '<div class="edtools"><p>Changes count for every ' + (titleOf(KN[r0.k] || '') || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks. A new name shows everywhere, for both of you.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo names + every-day</button>' : '') + '</div>';
@@ -2285,6 +2362,67 @@ ${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>'
 <li>Sauna max 15-20 min, water after (<a href="https://www.harvardhealth.org/healthy-aging-and-longevity/saunas-and-your-health">Harvard Health</a>). Hydromassage max 15 min (<a href="https://dahlc.mayoclinic.org/?p=2784">Mayo Clinic</a>).</li></ul></div></details>`;
 
 const statHelp = () => fold_('Help', ulist(['<b>⚡ or fork and knife:</b> workouts or meals.', '<b>Week, Month, Year:</b> ‹ and › go back and forward. Tap a week or a month in the lists and charts to open it.', '<b>Foods you added:</b> everything that was not from the plan, by how often, calories or protein.', '<b>AI advice:</b> comes by itself after a change, for the period you picked. It is a guess by Google\'s AI, not a doctor. The AI only gets which workouts were done, foods and percents. No name, weight, pulse or target.', '<b>Meals:</b> only finished days count, today would look too low. Orange = more than 100 kcal over the target. Tap a bar to open that day.', '<b>Pale green = only the plan:</b> nothing was tapped by hand that day.', '<b>Workouts:</b> a day counts when most of its exercises are ticked, on the date it was really done. Filled = done, gray frame = today. Wednesday is a bonus.', '<b>Pulse and runs:</b> the real numbers from the Apple Watch. Blue = under 120, green = 120 to 155 (easy run), orange = up to 170, red = over 170. Tap a run to open that day.', '<b>The arrow at the top</b> goes from Gym to Meals to Stats. Swipe right = back.']));
+// ---- Roast (Dec 29, Roman): one rude line under the big card, another one each time the app is opened, never the same twice.
+// The AI script writes them in advance and remembers every joke it ever sent. A few wait on the phone, so the line is there at once and also without internet.
+// First start or nothing in stock: the starter lines below, each only once. All used up and no internet: no line. Only on the own page of the phone's owner; Mariia's phone starts with it off.
+const Roast = (() => {
+  const DAY_ = { w: 'weights', c: 'cardio', r: 'rest', a: 'any' }, START_ = `w|You lift like the bar owes you an apology. Pick the damn thing up.
+w|The dumbbells came here to be lifted, not to be fucking babysat.
+w|Nice grunt. Shame the weight didn't move, you dramatic bastard.
+w|That warm-up set had more ambition than your whole damn life.
+w|Grandmas carry heavier groceries, and they bitch about it less.
+w|The machine asked if you need help or just an ambulance.
+c|Run like your browser history just went public, you sweaty meatball.
+c|The treadmill has seen roadkill with better form. Move your ass.
+c|The Grim Reaper is jogging behind you, and he is barely breathing hard.
+c|Snails are overtaking you and giving you the damn finger.
+c|Your lungs sound like a haunted accordion. Keep going, it's hilarious.
+c|You are not running. You are falling forward very fucking slowly.
+r|Rest day. Finally something you are fucking qualified for.
+r|Your couch has a dent shaped like failure. Go sit in it, champ.
+r|Even your muscles are confused: rest from what, exactly?
+r|Lie down and don't move. Perfect, the coroner will love you.
+r|Day off. Your deodorant needed it more than you, you swamp.
+a|Oh shit, you came back. The defibrillator just got nervous.
+a|Your abs are in witness protection, and nobody is fucking looking.
+a|Good news: a beautiful corpse. Bad news: the coffin has a weight limit.
+a|Your body is a temple. Abandoned, haunted and full of raccoons.
+a|Somewhere a salad is crying because you called it decoration, you animal.
+a|The mirror asked for a raise and a damn therapist.
+a|You look like a raisin that gave up on its dreams. Drink some water.`.split('\n').map((x) => [DAY_[x[0]], x.slice(2)]);
+  let S = {}, now = '', busy = false, miss = 0, at = 0; try { S = JSON.parse(localStorage.getItem('gym-roast') || '{}') || {}; } catch (e) {}
+  if (!Array.isArray(S.l)) S.l = []; if (!Array.isArray(S.s)) S.s = [];
+  const keep = () => { try { localStorage.setItem('gym-roast', JSON.stringify(S)); } catch (e) {} };
+  const on = () => !!owner && (S.on == null ? owner === 'r' : !!S.on), show = () => on() && st.p === owner;
+  const kind = () => { const [w, d] = nowDay(), k = String(dayOf(owner, w, d).r0.k || ''); return isAB(k) ? 'weights' : /^(run|walk|fri)$/.test(k) ? 'cardio' : 'rest'; };
+  const fits = (l, k) => l.filter((x) => (x[0] === k || x[0] === 'any') && !S.s.includes(advSig(x[1])));
+  function next() { // a new opening = a new line; used at once, so it can never come back
+    if (!on()) { now = ''; return; }
+    const k = kind(), l = fits(S.l, k), b = l.length ? l : fits(START_, k), own = b.filter((x) => x[0] === k), c = own.length && Math.random() < .75 ? own : b, x = c[Math.floor(Math.random() * c.length)];
+    now = x ? x[1] : ''; if (x) { S.l = S.l.filter((y) => y[1] !== x[1]); S.s.push(advSig(x[1])); S.s = S.s.slice(-6000); keep(); }
+    setTimeout(fill, 4000);
+  }
+  async function fill() { // stock low: ask for more. Google busy or no internet: later again, without a word
+    if (!on() || !Sync.ai || busy || document.hidden || Date.now() < at) return; const k = kind(); if (fits(S.l, k).length > 5) return;
+    if (S.d !== dkey) { S.d = dkey; S.n = 0; } if (S.n >= 15) return; busy = true; S.n++; keep();
+    try {
+      const l = ((await Sync.food({ day: k }, 'roast')).lines || []).filter((x) => Array.isArray(x) && Object.values(DAY_).includes(x[0]) && typeof x[1] === 'string' && x[1].length > 14 && x[1].length < 141 && !/https?:/i.test(x[1])); if (!l.length) throw new Error('no lines');
+      for (const x of l) if (!S.s.includes(advSig(x[1])) && !S.l.some((y) => y[1] === x[1])) S.l.push([x[0], x[1]]); S.l = S.l.slice(-80); keep(); miss = 0;
+      if (!now) { next(); put(); }
+    } catch (e) { at = Date.now() + ADV_WAIT[Math.min(miss++, ADV_WAIT.length - 1)] * 6e4; }
+    busy = false;
+  }
+  const html = () => show() && now ? '<p class="roast" id="roast">' + esc(now) + '</p>' : '';
+  function put() { // only the line changes; what is on the screen below it stays in its place
+    const o = $('roast'), a = o ? o.getBoundingClientRect() : null; if (!o || !html()) { if (!st.pg && !editing && !$('ed').open && !!o !== !!html()) render(); return; }
+    const R = document.documentElement.style; R.overflowAnchor = 'none'; // some browsers move the page by themselves: not twice
+    o.textContent = now; if (a.bottom < 0) window.scrollBy(0, o.getBoundingClientRect().height - a.height); setTimeout(() => { R.overflowAnchor = ''; }, 300);
+  }
+  const label = () => { $('jokes').hidden = !owner; $('jokes').textContent = 'Rude jokes on the Gym page: ' + (on() ? 'on · Turn off' : 'off · Turn on'); };
+  const flip = () => { S.on = on() ? 0 : 1; keep(); next(); label(); render(); toast(on() ? 'Rude jokes are on. You asked for it.' : 'Rude jokes are off on this phone'); };
+  return { html, next, put, fill, label, flip };
+})();
+
 // ---- toast
 let toastT;
 function toast(msg, undo, label) { // over an open window it has to be inside of it
@@ -2438,7 +2576,7 @@ $('edbody').addEventListener('click', (ev) => { const b = ev.target.closest('[da
 $('edbody').addEventListener('input', (ev) => { if (ev.target.name === 'lb' && edCtx && edCtx.wt) $('wkg').textContent = +ev.target.value ? kgText(LIB[edCtx.wt], +ev.target.value) : ''; });
 // ---- closing a window (Dec 27): Cancel, a tap beside it, a swipe down (its fields at the top) or a swipe to the right. Something was typed or tapped: "Open again" brings it back.
 let edSig = '';
-const edState = () => JSON.stringify([...$('edbody').querySelectorAll('input,textarea,select')].map((x) => x.type === 'checkbox' ? x.checked : x.value)) + $('edbody').querySelectorAll('.gone').length;
+const edState = () => JSON.stringify([...$('edbody').querySelectorAll('input:not(.hx input),textarea,select')].map((x) => x.type === 'checkbox' ? x.checked : x.value)) + $('edbody').querySelectorAll('.gone').length;
 function leaveEd(quiet) {
   const c = edCtx, dirty = c && !quiet && (c.xtra ? xItems().length > 0 || !!$('edf').elements.xn.value.trim() : edState() !== edSig), k = dirty && { c, sig: edSig, t: $('edt').textContent, top: $('edbody').scrollTop, sub: $('edsub').textContent, nodes: [...$('edbody').childNodes] };
   if (c && c.ret) drawExtra(c.ret); else { edCtx = null; $('ed').close(); }
@@ -2467,18 +2605,18 @@ function sheet(dl, body, shut) {
   dl.addEventListener('close', () => { if (dl.contains($('toast'))) document.body.appendChild($('toast')); });
 }
 sheet($('ed'), $('edbody'), () => leaveEd()); sheet($('login'), null, () => $('login').close()); sheet($('relog'), null, () => $('relog').close('later')); sheet($('mine'), null, () => $('mine').close(''));
-foodHook = () => { if ($('ed').open && edCtx && edCtx.xtra) { const f = $('edf').elements; edCtx.v = { xn: f.xn.value, xk: f.xk.value, xp: f.xp.value }; edCtx.top = $('edbody').scrollTop; drawExtra(edCtx); } };
+foodHook = () => { if ($('ed').open && edCtx && edCtx.xtra) { const f = $('edf').elements; edCtx.v = { xn: f.xn.value, xk: f.xk.value, xp: f.xp.value, xc: f.xc.value, xf: f.xf.value }; edCtx.top = $('edbody').scrollTop; drawExtra(edCtx); } };
 $('edday').addEventListener('change', () => { const c = edCtx; if (!c || !c.xtra) return; [c.w, c.d] = dayAt(+$('edday').value); if (!c.pick) c.m = guessMeal(c, xItems()); $('xyd').innerHTML = ydHTML(c); xSum(); });
 $('edbody').addEventListener('click', (ev) => { // own food lists + one logged food
   const q = (s) => ev.target.closest(s), c = edCtx; let b; if (!c) return;
   if (c.xtra && (b = q('[data-cf]'))) { const g = b.closest('.xgr'), shut = g.classList.toggle('shut'), k = myKey(c.p, 'f ' + b.dataset.cf); b.setAttribute('aria-expanded', !shut); if (shut) ticks[k] = 1; else delete ticks[k]; save(); xShow(); }
   else if (c.xtra && (b = q('[data-ce]'))) openCat(b.dataset.ce);
-  else if (c.cat && (b = q('[data-ecx]'))) { const r = b.closest('.ecr'); if (!r.dataset.id) { r.remove(); return; } const g = r.classList.toggle('gone'); b.textContent = g ? '↩' : '✕'; b.setAttribute('aria-label', g ? 'Keep it' : 'Delete'); for (const i of r.querySelectorAll('input')) i.disabled = g; }
-  else if (c.cat && q('[data-eca]')) { $('ecl').insertAdjacentHTML('afterbegin', ecRow()); $('ecl').querySelector('input').focus({ preventScroll: true }); }
+  else if (c.cat && (b = q('[data-ecx]'))) { const r = b.closest('.ecr'); if (!r.dataset.id) { r.remove(); return; } const g = r.classList.toggle('gone'); b.textContent = g ? '↩' : '✕'; b.setAttribute('aria-label', g ? 'Keep it' : 'Delete'); for (const i of r.querySelectorAll('input[name]')) i.disabled = g; }
+  else if (c.cat && q('[data-eca]')) { $('ecl').insertAdjacentHTML('afterbegin', ecRow()); $('ecl').querySelector('input[name]').focus({ preventScroll: true }); }
   else if (c.cat && (b = q('[data-ecb]'))) { $('ecl').insertAdjacentHTML('afterbegin', lists(c.p).C[c.cat].gone.map((x) => ecRow({ ...x, back: 1 })).join('')); b.remove(); }
   else if (c.cat && (b = q('[data-ecr]'))) { const id = b.dataset.ecr; foodSet(() => { delete ticks[myKey(c.p, 'h ' + id)]; }, 'It is back'); drawExtra(c.ret); }
   else if (c.cat && (b = q('[data-ecd]'))) confirm2(b, 'Sure? Delete it', () => { delCat(c); drawExtra(c.ret); });
-  else if (b = q('[data-lz]')) { const f = +b.dataset.lz, e = $('edf').elements; e.ln.value = sizeNm(c.x.nm, f).slice(0, 60); e.lk.value = Math.min(5000, Math.round(c.x.k * f)); e.lp.value = Math.min(300, Math.round(c.x.p * f)); for (const y of $('edbody').querySelectorAll('[data-lz]')) { y.classList.toggle('on', y === b); y.setAttribute('aria-pressed', y === b); } }
+  else if (b = q('[data-lz]')) { const f = +b.dataset.lz, e = $('edf').elements; e.ln.value = sizeNm(c.x.nm, f).slice(0, 60); e.lk.value = Math.min(5000, Math.round(c.x.k * f)); e.lp.value = Math.min(300, Math.round(c.x.p * f)); if (!c.x.g) { e.lc.value = Math.min(900, Math.round(c.x.c * f)); e.lf.value = Math.min(500, Math.round(c.x.f * f)); } for (const y of $('edbody').querySelectorAll('[data-lz]')) { y.classList.toggle('on', y === b); y.setAttribute('aria-pressed', y === b); } }
   else if (b = q('[data-xm]')) { const m = b.dataset.xm; if (c.xtra) { c.m = m; c.pick = true; $('xyd').innerHTML = ydHTML(c); xSum(); } else { $('edf').elements.lm.value = m; for (const x of $('edbody').querySelectorAll('[data-xm]')) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); } const al = $('edbody').querySelector('.xall'); if (al) al.hidden = m === c.x.m; } }
   else if (c.log && (b = q('[data-ld]'))) { edCtx = null; $('ed').close(); foodSet(() => { delete ticks[c.log]; }, 'Removed'); }
 });
@@ -2547,13 +2685,13 @@ $('edf').addEventListener('submit', (ev) => {
 $('lgf').addEventListener('submit', (e) => { e.preventDefault(); Sync.submitLogin(); });
 $('lgcancel').addEventListener('click', () => $('login').close());
 const askOwner = () => { $('mine').returnValue = ''; $('mine').showModal(); };
-$('owner').addEventListener('click', askOwner);
+$('owner').addEventListener('click', askOwner); $('jokes').addEventListener('click', Roast.flip);
 $('mine').addEventListener('close', () => {
   const v = $('mine').returnValue;
-  if (v === 'r' || v === 'm') { owner = v; try { localStorage.setItem('gym-me', v); } catch (e) {} toOwner(); toast('This phone now opens on ' + (v === 'r' ? 'Roman' : 'Mariia')); }
+  if (v === 'r' || v === 'm') { owner = v; try { localStorage.setItem('gym-me', v); } catch (e) {} toOwner(); Roast.next(); render(); toast('This phone now opens on ' + (v === 'r' ? 'Roman' : 'Mariia')); }
   if (!Sync.on) Sync.askLogin();
 });
-const ownLabel = () => { $('owner').textContent = owner ? 'This phone opens on ' + (owner === 'r' ? 'Roman' : 'Mariia') + ' · Change' : 'Whose phone is this?'; };
+const ownLabel = () => { Roast.label(); $('owner').textContent = owner ? 'This phone opens on ' + (owner === 'r' ? 'Roman' : 'Mariia') + ' · Change' : 'Whose phone is this?'; };
 function toOwner() { ownLabel(); if (!owner || st.p === owner) return; st.p = owner; BC = {}; trail = []; [st.w, st.d] = nowDay(); save(); render(); window.scrollTo(0, 0); }
 $('relog').addEventListener('close', () => { if ($('relog').returnValue === 'in') Sync.login(); else sessionStorage.setItem('gym-relog-skip', '1'); });
 $('syncchip').addEventListener('click', () => { if (!Sync.on) { Sync.login(); return; } syncNow(); });
@@ -2561,7 +2699,7 @@ const syncNow = () => Sync.pull().then(() => { Sync.paint(); toast(document.quer
 for (const box of ['sync', 'app']) $(box).addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const a = b.dataset.s;
   if (a === 'in') Sync.login(); else if (a === 'out') confirm2(b, 'Sure? Log out', Sync.logout); else { b.textContent = 'Syncing…'; syncNow(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { Sync.pull(); advSoon(); } });
-setInterval(advSoon, 60000, 1000); window.addEventListener('online', () => advSoon()); // a change from the other phone, or Google was busy: looked at every minute while the app is open
+setInterval(advSoon, 60000, 1000); window.addEventListener('online', () => advSoon()); setInterval(Roast.fill, 60000); setInterval(fillCF, 60000); // a change from the other phone, or Google was busy: looked at every minute while the app is open
 $('share').addEventListener('click', async () => {
   if (!Object.keys(edits).some((k) => k !== '_v')) { toast('No changes to send'); return; }
   const url = location.origin + location.pathname + '#e=' + btoa(unescape(encodeURIComponent(JSON.stringify(edits))));
@@ -2637,7 +2775,7 @@ document.addEventListener('visibilitychange', () => {
 });
 // ---- away for a minute or more = opened again: back to the owner of the phone. Shorter (a message, the camera), an open window or edit: stay.
 let leftAt = 0;
-document.addEventListener('visibilitychange', () => { if (document.hidden) { leftAt = Date.now(); return; } if (leftAt && Date.now() - leftAt >= 6e4 && !editing && !document.querySelector('dialog[open]')) toOwner(); leftAt = 0; });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { leftAt = Date.now(); return; } if (leftAt && Date.now() - leftAt >= 6e4 && !editing && !document.querySelector('dialog[open]')) { toOwner(); Roast.next(); Roast.put(); } leftAt = 0; });
 
 // ---- swipe to the right anywhere = back (the dates keep their own swipe). In Safari the left edge belongs to Safari.
 (function () {
@@ -2686,7 +2824,7 @@ window.__keep = () => { try { sessionStorage.setItem('gym-view', JSON.stringify(
 let kept = null; try { kept = JSON.parse(sessionStorage.getItem('gym-view') || 'null'); sessionStorage.removeItem('gym-view'); } catch (e) {}
 if (kept && Date.now() - kept.t < 6e4 && kept.p) st.p = kept.p;
 [st.w, st.d] = home(st.p); if (kept && Date.now() - kept.t < 6e4) { st.pg = kept.pg; st.w = kept.w; st.d = kept.d; } else kept = null;
-render(); if (kept) window.scrollTo(0, kept.y);
+Roast.next(); render(); if (kept) window.scrollTo(0, kept.y);
 Sync.paint();
 ownLabel(); if (!owner) askOwner();
 Sync.ready.then(() => { Sync.paint(); if (!Sync.on) Sync.askLogin(); return Sync.pull(); });

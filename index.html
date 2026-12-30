@@ -511,7 +511,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261230000500';
+  const BUILD = '20261230154500';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -622,7 +622,7 @@ function roman(w, d) {
   if (k === 'walk') return { k, h: 'Easy walk', s: 'Optional. About ' + (walkMin(w) + 10 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), SAUNA('r', w, d)] };
   return rest(k, w);
 }
-// Mariia: same days and same exercises as Roman, her own weights, in the same order as lists A and B.
+// Mariia: same days and nearly the same exercises as Roman (her two machines in Weights B: MPLACE), her own weights, in the same order as lists A and B.
 // Weights checked against her own log from Dec 20 (hip adduction 22-33 lb, pulldown about 44 lb, abduction about 66 lb).
 const MA = ['~70 lb · 32 kg', '~30 lb · 14 kg', '~30 lb · 14 kg', '~20 lb · 9 kg', '~40 lb · 18 kg', '~15 lb · 7 kg', '~50 lb · 23 kg', '~20 lb · 9 kg'];
 const MB = ['10 lb · 4.5 kg', '2 x 10 lb · 2 x 4.5 kg', '~30 lb · 14 kg', 'body', '~15 lb/arm · 7 kg/arm', '~20 lb · 9 kg', '~10 lb/arm · 4.5 kg/arm', '~15 lb · 7 kg'];
@@ -805,6 +805,9 @@ const PLACE = {
   A: [['Leg Press', 'legs', [0, 4, 3, 12]], ['Leg Extension', 'quad', [0, 1, 3, 2]], ['Seated Leg Curl', 'ham', [0, 6, 1]], ['Chest Press', 'chest', [0, 1, 3, 2]], ['Lat Pulldown', 'lat', [0, 1, 5, 2]], ['Shoulder Press', 'shoulder', [0, 2, 1, 8]], ['Hip Abduction', 'abd', [0, 3, 1, 2]], ['Abdominal Crunch', 'abs', [0, 2, 1, 4]]],
   B: [['Goblet Squat', 'legs', [1, 7, 5, 6]], ['Dumbbell Romanian Deadlift', 'hinge', [0, 1, 3, 2]], ['Hip Adduction', 'add', [0, 4, 1, 6]], ['Dead bug', 'core', [0, 2, 1, 4]], ['Seated Row (Diverging Low Row)', 'row', [0, 1, 3, 2]], ['Pec Fly', 'fly', [0, 2, 6, 1]], ['Biceps Curl', 'biceps', [0, 1, 2, 3]], ['Triceps Pushdown', 'triceps', [0, 2, 4, 1]]]
 };
+// Mariia learns the machines first (Roman, Dec 30, 2026): her Weights B from week 2 on has two machines in place of the goblet squat and the dumbbell deadlift. Own saved ids, so an old pick never points into another list.
+const MPLACE = { 'Goblet Squat': ['Leg Press', 'legs', [0, 4, 3, 12]], 'Dumbbell Romanian Deadlift': ['Seated Leg Curl', 'ham', [0, 6, 1]] };
+const placeOf = (p, w, day) => p === 'm' && day === 'B' && w > 1 ? PLACE.B.map((x) => MPLACE[x[0]] || x) : PLACE[day];
 const LIB = {}; // name -> everything about it
 for (const m in POOL) POOL[m].L.forEach((e, i) => { LIB[e[0]] = { nm: e[0], how: e[1], reps: e[2], rest: e[3], kind: e[4], g: e[5], r: e[6], per: e[7] || '', m, i, num: /^(m|c|a|d1|d2)$/.test(e[4]) }; });
 const REF = {}; for (const n in LIB) if (LIB[n].r === 1 && !REF[LIB[n].g]) REF[LIB[n].g] = n;
@@ -825,7 +828,7 @@ function arrowOrder(m, def) {
 const setsOf = (w, big) => (w <= 3 || easyW(w) || !big) ? 2 : 3; // from week 4: 3 sets of the big moves, 2 of the small ones
 const rotAt = (w, day, rot) => w === 2 && day === 'A' ? 1 % rot.length : 0;
 function lifts(p, w, d, day) {
-  return PLACE[day].map(([slot, m, rot]) => {
+  return placeOf(p, w, day).map(([slot, m, rot]) => {
     const def = rot[rotAt(w, day, rot)], sw = pick(p, w, d, slot, POOL[m].L.length, def, arrowOrder(m, def)), e = LIB[POOL[m].L[sw.i][0]];
     const start = e.num ? startText(p, e) : { b: 'body', bd: 'light band', h: 'body', x: 'your help' }[e.kind];
     return { ...S(e.nm, (p === 'm' && MCUE[e.nm]) || e.how, [[setsOf(w, POOL[m].big) + ' x ' + e.reps.replace(' steps', ''), (e.kind === 'h' ? 'sets x time' : /steps/.test(e.reps) ? 'sets x steps' : 'sets x reps') + (e.per ? ', ' + e.per : '')], start.push ? start : [start, 'weight'], [e.rest, 'rest']]), lift: 1, sw, slot: slot + '#1' };
@@ -2422,7 +2425,7 @@ const gymHelp = () => `
 <li><b>"~" = a careful guess</b> for an exercise you have not done yet. Your machine has no such plate? Take the lighter one.</li>
 <li><b>Sets:</b> 2 of everything. From week 4 the big moves get 3 (not in an easy week).</li></ul></div></details>
 <details><summary>How the week works · both</summary><div><ul>
-<li><b>Mon + Thu: weights together.</b> Same exercises, same order, your own weights. Two full rest days from weights between Mon and Thu, three before Mon.</li>
+<li><b>Mon + Thu: weights together.</b> The same order, your own weights. On Thu Mariia has two machines of her own: Leg Press and Seated Leg Curl. Two full rest days from weights between Mon and Thu, three before Mon.</li>
 <li><b>Tue: cardio together.</b> Roman runs, Mariia walks on an incline next to him. Then the same core.</li>
 <li><b>Wed: optional.</b> Roman a short easy run, Mariia an easy walk. Tired? Skip this one first.</li>
 <li><b>Fri: cardio.</b> Roman runs from week 2, Mariia joins from week 5.</li>

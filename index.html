@@ -134,9 +134,14 @@ button,.step,summary{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));column-gap:16px;align-items:start}
 /* Apple Watch (Dec 29) */
 .wcard{padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.wh{margin:0 0 8px;color:var(--mut);font:600 14px/1.35 var(--sans)}.wh b{font:800 20px/1 var(--disp);color:var(--ink)}
-.pch{position:relative;height:108px;margin-bottom:10px}.pch svg{display:block;width:100%;height:100%;border-radius:8px;background:var(--card2)}.pch path{fill:none;vector-effect:non-scaling-stroke}.pch .ln{stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}.pch .lim{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4}.pch small{position:absolute;left:5px;transform:translateY(-105%);font:700 11px/1 var(--sans);color:var(--ink)}
-.zn{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden}.zn i{min-width:3px}.zl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;color:var(--mut);font:600 13px/1.35 var(--sans)}.zl b{color:var(--ink)}.zl i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
-.prow.wr{border-left:5px solid var(--pc)}.wcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px;margin-bottom:8px}.wcmp .prow{margin:0}.wfold p{margin:0 0 8px}.wfold small{color:var(--mut)}
+.cy{--c:#ffe14d}.cb{--c:#5cc8ff}.cr{--c:#ff5b6e}.cp{--c:#ff5fa8}
+.mx{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px 14px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.mx small{display:block;color:var(--mut);font:600 12.5px/1.3 var(--sans)}.mx small:first-child{color:var(--ink)}.mx b{display:block;color:var(--c);font:800 30px/1.1 var(--disp);font-variant-numeric:tabular-nums}.mx b i{font:700 16px/1 var(--disp);margin-left:3px}
+.hrc{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none}.hrp{position:relative;height:150px;margin-left:30px}.hrp em{position:absolute;left:-30px;right:0;border-top:1px solid var(--line);height:0}.hrp em b{position:absolute;left:0;top:0;transform:translateY(-50%);background:var(--card);padding-right:4px;font:600 12px/1 var(--sans);color:var(--mut)}.hrp em.lim{border-top:1px dashed var(--acc);opacity:.75}.hrp em.lim b{color:var(--acc)}
+.hrb{position:absolute;inset:0;cursor:crosshair}.hrb svg{display:block;width:100%;height:100%;overflow:visible}.hrb rect{fill:#ff5b6e}.hrb s{position:absolute;transform:translate(-50%,-125%);text-decoration:none;font:800 13px/1 var(--disp);color:var(--ink);background:var(--card);padding:0 3px;border-radius:3px}.hrb u{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid var(--ink)}
+.hrt{position:relative;height:18px;margin:6px 0 0 30px;font:600 12px/18px var(--sans);color:var(--mut)}.hrt span{position:absolute;transform:translateX(-50%);white-space:nowrap}.hrg{position:relative;height:22px;margin:4px 0 0 30px;font:600 12px/1.2 var(--sans);color:var(--ink)}.hrg span{position:absolute;top:0;padding-right:2px;box-sizing:border-box;white-space:nowrap;overflow:hidden}.hrg i{display:block;height:4px;border-radius:2px;margin-bottom:4px}
+.zs p{display:grid;grid-template-columns:52px 50px 64px minmax(0,1fr);gap:8px;align-items:center;margin:0;padding:5px 0;font:600 14px/1.2 var(--sans);font-variant-numeric:tabular-nums}.zs b{font-weight:700}.zs small{color:var(--mut);font-size:12.5px;white-space:nowrap}.zs i{height:10px;border-radius:5px;background:var(--card2);overflow:hidden}.zs u{display:block;height:100%;border-radius:5px}
+.pvy small{display:block;font-size:13px;color:inherit}.pvy p{display:grid;grid-template-columns:92px 80px minmax(0,1fr);gap:8px;margin:0;padding:7px 0;border-top:1px solid var(--line);font:600 13px/1.3 var(--sans);color:var(--mut)}.pvy p:first-child{border:0;padding-top:0}.pvy span:first-child,.pvy .u,.pvy .u b,.px b{color:var(--ink)}.pvy.px p{grid-template-columns:minmax(0,170px) 64px 64px}.laps .cy,.laps .cb,.laps .cr{color:var(--c)}.laps span small{font-size:12px;color:inherit;opacity:.75}
+.prow.wr{border-left:5px solid var(--pc)}.wcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px;margin-bottom:8px}.wcmp .prow{margin:0}.laps{font:600 14px/1.3 var(--sans)}.laps p{display:grid;grid-template-columns:34px 50px 70px minmax(0,1fr);gap:4px 8px;margin:0;padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}.laps p:first-child{border:0;padding-top:0}.laps p:first-child b{color:var(--mut);font-weight:600;font-size:12.5px}.wfold p{margin:0 0 8px}.wfold small{color:var(--mut)}
 /* this week, large */
 .wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wk7 div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .wk7 b{font:800 17px/1 var(--disp);color:var(--ink)}.wk7 small{font:600 11px/1 var(--sans)}.wk7 .no b{color:var(--faint)}.wk7 .cur{border-color:var(--mut)}.wk7 .on{background:#c8ff2e;color:var(--on)}.wk7 .on b{color:var(--on)}.wk7 .on.c{background:#5cc8ff}
@@ -485,7 +490,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261229190000';
+  const BUILD = '20261229223000';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -515,7 +520,7 @@ const cool = [T(3, 5.0, 0, 'Walk: cool-down'), T(2, 4.0, 0, 'Slow walk: cool-dow
 // Recovery: the first one is the plan's own (key = its old name, so saved ticks and edits still fit), the others are behind the arrow.
 const recov = (p, w, d, slot, L) => { const who = p === 'm' ? 'Roman' : 'Mariia', id = slot + ' (with ' + who + ')', sw = pick(p, w, d, slot, L.length, 0), v = L[sw.i]; return { ...(sw.i ? {} : { key: id }), ...S(v[0], v[1], [[v[2], v[3]]]), pz: 'r', sw, slot: id + '#1' }; };
 const SAUNA = (p, w, d) => recov(p, w, d, 'Sauna', [['Sauna', 'Leave watch and phone in the locker. Lower bench is cooler. Dizzy or too hot? Come out early. Water after.', sauna(w) + ' min', 'max'], ['Steam room', 'Feels hotter than the sauna, so shorter. Leave watch and phone in the locker. Water after.', '10 min', 'max'], ['Cool shower', 'Lukewarm to cool, no shock. When there is no time for the sauna.', '3 min', 'time']]);
-// Stretches (Dec 22, Roman's trial): 2 per workout, for the muscles of that day, about 2 min. None on the Wednesday walk or at lunch.
+// Stretches (Dec 22, Roman's trial): 2 per workout, for the muscles of that day, about 2 min. None on Wednesday or at lunch.
 // Each one has a few ways to do it: [how, label]. The next week shows the next way by itself; the arrow shows another one.
 const STR = {
   'front thigh': [['Stand, hold a machine, pull one heel to your butt. Knees together.', 'per leg'], ['Lie on your side, pull the top heel to your butt. Easier to balance.', 'per leg'], ['Kneel on one knee on a mat, hold the back foot and pull it up. The strongest one.', 'per leg']],
@@ -550,9 +555,8 @@ const blk = (w) => w <= 12 ? -1 : (w - 13) % 6, easyW = (w) => w === 8 || blk(w)
 const tueRun = (w) => w <= 12 ? TUE[w] : [[21, 24, 27, 30, 30, 30][blk(w)], blk(w) ? pace(w) : 6.2]; // after week 12 never more than 3 min up in a week
 const fast = (w) => ({ 9: 4, 10: 5, 11: 6 }[w] || { 1: 4, 2: 5, 3: 6 }[blk(w)] || 0); // rounds of fast minutes on Friday
 const TUE = [null,[12,6.0],[12,6.0],[14,6.0],[15,6.0],[17,6.2],[20,6.2],[20,6.5],[12,6.0],[22,6.3],[25,6.3],[27,6.5],[30,6.5]];
-function friMain(w) {
-  if (w <= 4) return null; // from week 5 (Dec 25): not in the same week as the 3rd set
-  if (w <= 6) return [T(w === 5 ? 10 : 12, w === 6 ? 6.2 : 6.0, 1, 'Easy run'), T(10, 5.0, w === 6 ? 7 : 6, 'Incline walk')];
+function friMain(w) { // Roman from week 2 (Dec 29: at least 2 runs a week), Mariia from week 5
+  if (w <= 6) return [T({ 2: 10, 4: 10 }[w] || 12, w === 6 ? 6.2 : 6.0, 1, 'Easy run'), T(10, 5.0, w === 6 ? 7 : 6, 'Incline walk')]; // week 4 a bit shorter: the 3rd set starts
   if (w === 7) return [T(15, 6.2, 1, 'Easy run')];
   if (easyW(w)) return [T(10, 6.0, 1, 'Easy run')];
   if (w === 12) return [T(15, 6.3, 1, 'Easy run')];
@@ -561,10 +565,11 @@ function friMain(w) {
   const n = fast(w), f = +({ 4: 7.0, 5: 7.2, 6: 7.5 }[n] + (w > 12 ? pace(w) - 6.5 : 0)).toFixed(1);
   return [{ t: 1, nm: 'Intervals: ' + n + ' rounds', min: n * 3, k: f, inc: 1, how: '1 min faster at this speed, then 2 min easy at ' + mph(6.0) + ' mph (6.0 km/h). Repeat ' + n + ' times.' }];
 }
-// Plan v3 (Dec 22, 2026): both train together in the evening. Mon Weights A, Tue cardio, Wed optional walk, Thu Weights B, Fri cardio from week 5.
+// Plan v3 (Dec 22, 2026): both train together in the evening. Mon Weights A, Tue cardio, Wed optional, Thu Weights B, Fri cardio.
+// Dec 29, Roman: no easy walks, 2 weights + at least 2 runs a week. So he runs on Fridays from week 2, and his optional Wednesday is a short easy run (from week 2). Mariia's days stay: Wednesday walk, Friday from week 5.
 // Only week 1 is different: Weights A on Tue Dec 22, Weights B on Sat Dec 26 (Christmas Eve was missed).
 // Every day returns k = which workout it is. Edits are saved per person + workout (not weekday), so they follow the workout to its new day.
-const KN = { A: 'Weights A', B: 'Weights B', run: 'Tuesday cardio day', walk: 'Wednesday walk', fri: 'Friday cardio day' };
+const KN = { A: 'Weights A', B: 'Weights B', run: 'Tuesday cardio day', walk: 'Wednesday cardio day', fri: 'Friday cardio day' };
 const REST = (k, h, s) => ({ k, h, s, steps: [] });
 const TURNS = 'Take turns on each machine: one lifts, the other rests. Move the pin to your own weight every time.';
 const wsum = (w) => 'About ' + (setsOf(w, 1) === 2 ? '1 hour' : '1 h 15 min') + ', then stretch, hydromassage and sauna (about 30 min). ' + (setsOf(w, 1) === 2 ? '2 sets of each.' : '3 sets of the big ones, 2 of the small ones.') + ' ' + (w === 1 ? 'First weights since you were sick: finish every set feeling you could do 3 more.' : easyW(w) ? 'Easy week on purpose: stop with about 3 good reps left.' : 'The last 2 reps should be hard but clean.');
@@ -574,9 +579,10 @@ const mins = (a) => a.reduce((n, x) => n + x.min, 0);
 const tueMain = (w) => { const [m, k] = tueRun(w); return [T(m, k, 1, 'Easy run'), ...(m <= 17 ? [T(20 - m, 5.0, 3, 'Incline walk')] : [])]; };
 const walkInc = (w) => w <= 3 ? 4 : w <= 7 ? 5 : easyW(w) ? 3 : 6;
 const walkMin = (w) => w <= 3 || easyW(w) ? 20 : 25;
-function week(w, d) { // which workout is on this day
+const wedRun = (w) => T(easyW(w) || w <= 4 ? 10 : w <= 8 ? 12 : 15, w <= 12 ? 6.0 : 6.2, 1, 'Easy run'); // Roman's optional third run: short, the day before weights
+function week(w, d, p) { // which workout is on this day for this person
   if (w === 1) return { Mon: 'moved', Tue: 'A', Wed: 'walk', Thu: 'movedB', Fri: 'FriRest', Sat: 'B' }[d] || d;
-  return { Mon: 'A', Tue: 'run', Wed: 'walk', Thu: 'B', Fri: w <= 4 ? 'FriRest' : 'fri' }[d] || d;
+  return { Mon: 'A', Tue: 'run', Wed: 'walk', Thu: 'B', Fri: w <= 4 && p !== 'r' ? 'FriRest' : 'fri' }[d] || d;
 }
 function rest(k, w) {
   if (k === 'moved') return REST(k, 'Moved to Tuesday', 'No gym this Monday, so Weights A is on Tuesday. From next week it is Monday again.');
@@ -585,12 +591,13 @@ function rest(k, w) {
   return REST(k, 'Rest day', 'Weekend off. A walk outside is a bonus.');
 }
 function roman(w, d) {
-  const k = week(w, d);
+  const k = week(w, d, 'r');
   if (k === 'A' || k === 'B') { const L = lifts('r', w, d, k); return { k, h: 'Weights ' + k, s: wsum(w), steps: [...warm, dynFor('r', w, d), wsetFor(L[0], k), ...L, ...finish(w, 'r', d, k)] }; }
   if (k === 'run' || k === 'fri') {
     const main = k === 'run' ? tueMain(w) : friMain(w);
     return { k, h: 'Run', s: 'About ' + (22 + mins(main) + sauna(w)) + ' min including sauna. Easy pace: you can say short sentences. ' + (k === 'fri' && fast(w) ? 'Fast minutes: heart rate up to 170.' : 'Heart rate under 155.'), steps: [...warmC, ...main, ...cool, coreFor('r', w, d), ...finishR(w, 'r', d)] };
   }
+  if (k === 'walk' && w > 1) return { k, h: 'Run', s: 'Optional, your third run. About ' + (mins([wedRun(w)]) + 10 + sauna(w)) + ' min including sauna. Short and easy, heart rate under 155: weights are tomorrow. Heavy or sore legs? Skip this one.', steps: [...warmC, wedRun(w), ...cool, SAUNA('r', w, d)] };
   if (k === 'walk') return { k, h: 'Easy walk', s: 'Optional. About ' + (walkMin(w) + 10 + sauna(w)) + ' min including sauna. You should be able to chat the whole time.', steps: [T(5, 4.5, 0, 'Walk: warm-up'), T(walkMin(w), 4.8, walkInc(w), 'Incline walk'), T(5, 4.0, 0, 'Slow walk: cool-down'), SAUNA('r', w, d)] };
   return rest(k, w);
 }
@@ -610,7 +617,7 @@ const lwalk = { ...T(20, 4.8, 3, 'Lunch: easy walk (or bike)'), how: 'Easy. You 
 const LUNCH_EASY = (w, d) => opt([lwalk, waysFor('m', w, d, 'lunch mobility', 'Lunch: mobility on a mat', mobL, [['8 min', 'time']])]);
 const LUNCH_FRI = (w, d) => opt([lwalk, waysFor('m', w, d, 'lunch glutes', 'Lunch: glutes and core on a mat', gluL, [['10 min', 'time']])]);
 function mariia(w, d) {
-  const k = week(w, d);
+  const k = week(w, d, 'm');
   if (k === 'A' || k === 'B') { const L = lifts('m', w, d, k); return { k, h: 'Weights ' + k, s: wsum(w).replace('since you were sick', 'of the new plan') + ' No lunch gym today.', steps: [...warm, dynFor('m', w, d), wsetFor(L[0], k), ...L, ...finish(w, 'm', d, k)] }; }
   if (k === 'run' || k === 'fri') {
     const m = mins(k === 'run' ? tueMain(w) : friMain(w)), inc = walkInc(w);
@@ -844,7 +851,7 @@ const save = () => {
   for (const k in ticks) if (!tk[k] || tk[k][0] !== ticks[k]) { tk[k] = [ticks[k], now, 1]; ch = true; }
   for (const k in tk) if (tk[k][0] && !ticks[k]) { tk[k] = [0, now, 1]; ch = true; }
   try { localStorage.setItem('gym-who', JSON.stringify({ p: st.p })); localStorage.setItem('gym-ticks', JSON.stringify(ticks)); localStorage.setItem('gym-tk', JSON.stringify(tk)); } catch (e) {}
-  if (ch) setTimeout(() => Sync.later(1500), 0); // Sync is made further down
+  if (ch) setTimeout(() => { Sync.later(1500); advSoon(); }, 0); // Sync is made further down
 };
 // ---- weights that follow you (Dec 25). Ticking an exercise also saves the weight that was shown (key "lb <exercise>"): nothing extra to press.
 // A weight changed by hand (key "set <exercise>") is the truth from then on; the other exercises of that muscle follow halfway.
@@ -940,7 +947,7 @@ function dateFor(p, w, d) {
   const o = doneIdx()[p + w + d] || {}; if (pinned(p, w, d) || o[dkey]) return dkey;
   const l = Object.keys(o).sort((a, b) => ymd(b) - ymd(a))[0]; return l && (o[l] > 1 || !(w === tw && d === td)) ? l : dkey;
 }
-const wasDone = (p, w, d) => { const o = doneIdx()[p + w + d] || {}, need = /^[AB]$/.test(week(w, d)) ? 4 : 2; return Object.keys(o).filter((x) => o[x] >= need).sort((a, b) => ymd(b) - ymd(a))[0] || ''; };
+const wasDone = (p, w, d) => { const o = doneIdx()[p + w + d] || {}, need = /^[AB]$/.test(week(w, d, p)) ? 4 : 2; return Object.keys(o).filter((x) => o[x] >= need).sort((a, b) => ymd(b) - ymd(a))[0] || ''; };
 const planDate = (w, d) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + DAYS.indexOf(d));
 // The app opens on what you do today: a day picked with "Do it today", or one with ticks from today.
 const pins = (p) => Object.keys(ticks).filter((k) => (!p || k[0] === p) && k.endsWith(ND + ':today'));
@@ -1248,24 +1255,55 @@ function matchWatch(t, steps, key) {
   steps.forEach((x, i) => { if (x.sec || x.opt || J.includes(i) || /^(sauna|hydromassage)/i.test(x.id)) return; const e = Math.round(tick(x)); if (e > T || e <= prev) return; if (e - prev <= 25 && !steps.some((y) => y !== x && !y.sec && Math.abs(tick(y) - tick(x)) < .25)) out.push({ i, ...partOf(t, prev, e) }); prev = e; });
   return out;
 }
-const Z = [[0, 'under 120', '#5cc8ff'], [120, '120 to 155', '#c8ff2e'], [156, '156 to 170', '#ffad33'], [171, 'over 170', '#ff4d4d']]; // the limits of the running plan
-const zones = (L) => { const o = [0, 0, 0, 0]; for (const t of L) for (const b of t.a) if (b) o[b >= 171 ? 3 : b >= 156 ? 2 : b >= 120 ? 1 : 0] += .25; return o; };
-const zoneHTML = (o) => { const n = o.reduce((a, b) => a + b, 0) || 1; return '<div class="zn" aria-hidden="true">' + o.map((m, i) => m ? '<i style="flex:' + (m / n).toFixed(3) + ';background:' + Z[i][2] + '"></i>' : '').join('') + '</div><p class="zl">' + o.map((m, i) => m ? '<span><i style="background:' + Z[i][2] + '"></i>' + Z[i][1] + ' <b>' + (m < 1 ? 'under 1' : Math.round(m)) + ' min</b></span>' : '').join('') + '</p>'; };
-function pulseChart(t, L, steps, cardio) { // the highest pulse of every 15 seconds, behind it the steps in their colors
-  const n = t.m.length, seen = t.m.filter(Boolean), lo = Math.min(90, ...seen) - 3, hi = Math.max(cardio ? 160 : 0, ...seen) + 5, y = (v) => ((hi - v) / (hi - lo) * 100).toFixed(1), C = { w: '#ffad33', m: '#c8ff2e', r: '#5cc8ff' };
-  let d = '', gap = 9; t.m.forEach((v, i) => { if (!v) { gap++; return; } d += (gap > 8 ? 'M' : 'L') + i + ' ' + y(v); gap = 0; });
-  return '<div class="pch"><svg viewBox="0 0 ' + n + ' 100" preserveAspectRatio="none" role="img" aria-label="Pulse during the visit, ' + t.x[0] + ' to ' + t.x[2] + '">' + L.map((g) => '<rect x="' + g.a * 4 + '" y="0" width="' + (g.b - g.a) * 4 + '" height="100" fill="' + C[ph(steps[g.i])] + '" opacity="' + (g.i % 2 ? .13 : .2) + '"/>').join('') + (cardio ? '<path d="M0 ' + y(155) + 'H' + n + '" class="lim"/>' : '') + '<path d="' + d + '" class="ln"/></svg>' + (cardio ? '<small style="top:' + y(155) + '%">155</small>' : '') + '</div>';
+// Five zones like on the watch. The limits come with the private data (hz), they are not in this public page.
+const ZC = ['#5cc8ff', '#3fe0b0', '#c8ff2e', '#ffad33', '#ff4d6a'], hz = () => gym.hz && gym.hz.length === 4 ? gym.hz : [120, 140, 156, 171];
+const zones = (L, a = 0, b = 1e4) => { const o = [0, 0, 0, 0, 0], h = hz(); for (const t of L) for (const x of t.a.slice(a * 4, b * 4)) if (x) o[h.filter((l) => x >= l).length] += .25; return o; };
+const mmss = (min) => { const s = Math.round(min * 60), h = Math.floor(s / 3600); return (h ? h + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(s % 60).padStart(2, '0'); };
+const zoneHTML = (o) => { const h = hz(), top = Math.max(...o, .1); return '<div class="zs">' + [4, 3, 2, 1, 0].map((i) => '<p><b style="color:' + ZC[i] + '">Zone ' + (i + 1) + '</b><span>' + mmss(o[i]) + '</span><small>' + (i === 0 ? 'under ' + h[0] : i === 4 ? 'over ' + (h[3] - 1) : h[i - 1] + '–' + (h[i] - 1)) + '</small><i><u style="width:' + (o[i] / top * 100).toFixed(1) + '%;background:' + ZC[i] + '"></u></i></p>').join('') + '</div>'; };
+// The pulse like in Apple's Fitness app: a red bar from the lowest to the highest value, the real time below, the parts of the workout under it. Touch it to read a moment.
+let hrSee = null; const tOf = (t, m) => fmt((t.s + m * 60) * 1000);
+function pulseChart(t, L, steps, a, b, limit) {
+  const q = b - a <= 45 ? 2 : b - a <= 90 ? 4 : 8, B = []; for (let i = a * 4; i < b * 4; i += q) { const l = t.a.slice(i, i + q).filter(Boolean); B.push(l.length ? [Math.min(...l), Math.max(...t.m.slice(i, i + q), ...l)] : null); }
+  const seen = B.filter(Boolean); if (seen.length < 3) return '';
+  const lo = Math.floor((Math.min(...seen.map((x) => x[0])) - 4) / 10) * 10, hi = Math.ceil((Math.max(...seen.map((x) => x[1]), limit) + 2) / 10) * 10, y = (v) => (hi - v) / (hi - lo) * 100, n = B.length, NM = { w: 'Warm-up', r: 'Cool-down' };
+  const G = []; for (const g of L) { if (g.a >= b) continue; const x = steps[g.i], nm = !x.t ? 'Exercises' : isRun(x) ? 'Run' : NM[ph(x)] || 'Incline walk', c = !x.t ? 'var(--line2)' : isRun(x) ? 'var(--acc)' : ph(x) === 'r' ? '#5cc8ff' : ph(x) === 'w' ? '#ffad33' : '#8fb82a', l = G[G.length - 1]; if (l && l.nm === nm && (!x.t || g.a === l.b)) l.b = g.b; else G.push({ nm, c, a: g.a, b: Math.min(b, g.b) }); }
+  const f = (m) => ((m - a) / (b - a) * 100).toFixed(2), every = [5, 10, 15, 20, 30, 60].find((x) => (b - a) / x <= 4.5) || 60, first = Math.ceil((t.s / 60 + a) / every) * every - t.s / 60, T = []; for (let m = first; m < b - every * .25; m += every) T.push(m);
+  const mx = Math.max(...seen.map((x) => x[1])), at = B.findIndex((x) => x && x[1] === mx), grid = [hi - 5, (hi + lo) / 2, lo + 5].map((v) => Math.round(v / 10) * 10).filter((v, i, l) => l.indexOf(v) === i && v < hi && v > lo && (!limit || Math.abs(v - limit) > (hi - lo) * .12));
+  hrSee = { t, a, B, G, q }; const line = (v, c, tx) => '<em class="' + c + '" style="top:' + y(v).toFixed(1) + '%"><b>' + tx + '</b></em>';
+  return '<div class="hrc" data-hr="1"><div class="hrp">' + grid.map((v) => line(v, '', v)).join('') + (limit ? line(limit, 'lim', limit) : '') + '<div class="hrb" role="img" aria-label="Pulse from ' + tOf(t, a) + ' to ' + tOf(t, b) + ', highest ' + mx + '"><svg viewBox="0 0 ' + n * 10 + ' 100" preserveAspectRatio="none">' + B.map((x, i) => { if (!x) return ''; const u = y(x[1]), d = Math.max(3.5, y(x[0]) - u); return '<rect x="' + (i * 10 + 2) + '" y="' + Math.min(u, 100 - d).toFixed(1) + '" width="6" height="' + d.toFixed(1) + '" rx="3"/>'; }).join('') + '</svg><s style="left:' + ((at + .5) / n * 100).toFixed(1) + '%;top:' + y(mx).toFixed(1) + '%">' + mx + '</s><u hidden></u></div></div>' +
+    '<div class="hrt">' + T.map((m) => '<span style="left:' + f(m) + '%">' + tOf(t, m).replace(/ [AP]M/, '') + '</span>').join('') + '</div>' + (G.length > 1 ? '<div class="hrg">' + G.map((g) => '<span style="left:' + f(g.a) + '%;width:' + ((g.b - g.a) / (b - a) * 100).toFixed(2) + '%"><i style="background:' + g.c + '"></i>' + ((g.b - g.a) / (b - a) > .1 ? { 'Warm-up': 'Walk', 'Incline walk': 'Incline', 'Cool-down': 'Cool' }[g.nm] || g.nm : '') + '</span>').join('') + '</div>' : '') + '</div>';
+}
+function hrTouch(e) { // finger or mouse on the pulse chart: that moment in words
+  const box = e.target.closest && e.target.closest('.hrb'); if (!box || !hrSee) return; const r = box.getBoundingClientRect(), { t, a, B, G, q } = hrSee, i = Math.max(0, Math.min(B.length - 1, Math.floor((e.clientX - r.left) / r.width * B.length))), x = B[i], m = a + i * q / 4, g = G.find((g) => m >= g.a && m < g.b), u = box.querySelector('u'), o = $('hrr'); if (!o) return;
+  u.hidden = false; u.style.left = (i + .5) / B.length * 100 + '%'; o.innerHTML = '<b>' + tOf(t, m) + '</b> · ' + (x ? '<b>' + (x[0] === x[1] ? x[0] : x[0] + '–' + x[1]) + '</b> BPM' : 'no reading') + (g ? ' · ' + g.nm : '');
+}
+// Laps of 1 km, counted from the meters of every minute (Shortcuts can't read the laps of the Fitness app itself). The last one is what was left.
+function laps(t, a, b) {
+  const o = []; let from = a, left = 1000; const add = (to, km) => { const l = t.a.slice(Math.floor(from * 4), Math.max(Math.ceil(to * 4), Math.floor(from * 4) + 1)).filter(Boolean); o.push({ km, min: to - from, v: km / (to - from) * 60, hr: l.length ? Math.round(l.reduce((n, x) => n + x, 0) / l.length) : 0 }); from = to; left = 1000; };
+  for (let m = a; m < b; m++) { let g = t.k[m], at = m; while (g >= left) { at += left / t.k[m]; g -= left; add(at, 1); } left -= g; }
+  if (left < 950) add(b, (1000 - left) / 1000); return o;
+}
+const lapsHTML = (l) => l.length ? '<div class="laps"><p><b>km</b><b>Time</b><b>Speed</b><b>Pulse</b></p>' + l.map((x, i) => '<p><b>' + (x.km === 1 ? i + 1 : x.km.toFixed(2)) + '</b><span class="cy">' + mmss(x.min) + '</span><span class="cb">' + mph(x.v) + '<small> mph</small></span><span class="cr">' + (x.hr || '–') + '<small> bpm</small></span></p>').join('') + '</div>' : '';
+// What the run really was: steady speed and pulse without the fast minutes at the end, and the speed that would have kept it easy.
+function runFacts(t, ran) {
+  const M = ran.flatMap((g) => [...Array(g.b - g.a)].map((_, i) => ({ m: g.a + i, v: t.k[g.a + i] * .06, hr: partOf(t, g.a + i, g.a + i + 1).hr }))); if (!M.length) return null;
+  const v = M.map((x) => x.v).sort((a, b) => a - b)[Math.floor(M.length / 2)], S = M.filter((x) => x.v <= v * 1.25), H = S.filter((x) => x.hr), hr = H.length ? Math.round(H.reduce((n, x) => n + x.hr, 0) / H.length) : 0, end = Math.max(...ran.map((g) => g.b)), at = (m) => { const l = t.a.slice(Math.round(m * 4) - 1, Math.round(m * 4) + 1).filter(Boolean); return l.length ? Math.round(l.reduce((a, b) => a + b, 0) / l.length) : 0; };
+  const peak = Math.max(0, ...t.m.slice(end * 4 - 4, end * 4 + 2)), later = at(end + 2);
+  return { v, hr, fast: M.length - S.length, top: Math.max(...M.map((x) => x.v)), drop: peak && later ? peak - later : 0, easy: hr > 150 ? v - (hr - 148) / 10 * .8 : v }; // about 8 beats per 0.8 km/h around an easy run
 }
 function watchTips(t, L, steps, w, fri) { // plain words from the real numbers, the most important first
   const o = [], runs = L.filter((g) => isRun(steps[g.i])), min = (m) => m < 1 ? 'less than a minute' : many(Math.round(m), 'minute'), hot = fri && fast(w);
   if (runs.length) {
-    const k = Math.min(...runs.map((g) => steps[g.i].k)), a = Math.min(...runs.map((g) => g.a)), b = Math.max(...runs.map((g) => g.b)), bins = t.m.slice(a * 4, b * 4).filter(Boolean), mx = Math.max(0, ...bins), top = Math.max(...runs.map((g) => g.top)), o155 = bins.filter((x) => x > 155).length / 4, o170 = bins.filter((x) => x > 170).length / 4, sprint = !hot && top > k * 1.35;
-    if (o170) o.push('Your pulse was over 170 for ' + min(o170) + ', the highest was ' + mx + '. ' + (sprint ? 'That was the fast part. ' : '') + 'Next time walk as soon as it is over 170, until it is under 150.');
-    else if (o155 > (b - a) / 4 && !hot) o.push('Your pulse was over 155 for ' + min(o155) + ' of the run. Next time run 0.3 mph slower or walk 1 minute.');
-    else if (bins.length && !hot) o.push('Good: the run stayed easy, ' + (mx > 155 ? 'almost all of it under 155.' : 'always under 155.'));
-    if (sprint) { const nf = [...Array(12)].map((_, i) => w + i).find((x) => x > w && fast(x)); o.push('This run is meant to be easy, ' + mph(k) + ' mph. Legs and tendons need longer than the heart to get used to running, so a sprint is a risk now.' + (nf ? ' Fast minutes come on Friday in week ' + nf + '.' : '')); }
+    const k = Math.min(...runs.map((g) => steps[g.i].k)), a = Math.min(...runs.map((g) => g.a)), b = Math.max(...runs.map((g) => g.b)), bins = t.m.slice(a * 4, b * 4).filter(Boolean), mx = Math.max(0, ...bins), o155 = bins.filter((x) => x > 155).length / 4, o170 = bins.filter((x) => x > 170).length / 4, F = runFacts(t, runs), sprint = !hot && F.fast > 0 && F.top > k * 1.35;
+    if (!hot && bins.length) {
+      if (F.hr > 155 && F.v > k * 1.15) o.push('<b>This was a hard run, not an easy one.</b> ' + mph(F.v) + ' mph most of the time (plan ' + mph(k) + '), pulse ' + F.hr + '. For an easy run try about ' + mph(Math.max(k, F.easy)) + ' mph, so you stay under 155.');
+      else if (o155 > (b - a) / 4) o.push('<b>A bit too hard for an easy run.</b> Your pulse was over 155 for ' + min(o155) + '. Next time run 0.3 mph slower or walk 1 minute.');
+      else if (!o170) o.push('<b>Good, a real easy run.</b> ' + (mx > 155 ? 'Almost all of it under 155.' : 'Always under 155.'));
+    }
+    if (sprint) { const nf = [...Array(12)].map((_, i) => w + i).find((x) => x > w && fast(x)); o.push('<b>Fast finish:</b> about ' + mph(F.top) + ' mph by the watch, pulse up to ' + Math.max(mx, ...t.m.slice(b * 4, b * 4 + 2)) + '. Strong, but tendons get used to running slower than the heart.' + (nf ? ' Fast minutes are planned on Fridays from week ' + nf + '.' : '')); }
+    else if (o170) o.push('<b>Over 170 for ' + min(o170) + '</b>, the highest was ' + mx + '. Next time walk as soon as it is over 170, until it is under 150.');
   }
-  const c = L.filter((g) => steps[g.i].t && ph(steps[g.i]) === 'r').pop(); if (c) { const l = t.a.slice(c.b * 4 - 4, c.b * 4).filter(Boolean), e = l.length ? l[l.length - 1] : 0; if (e > 125) o.push('At the end of the cool-down your pulse was still ' + e + '. Walk slowly for 2 or 3 minutes more.'); }
+  const c = L.filter((g) => steps[g.i].t && ph(steps[g.i]) === 'r').pop(); if (c) { const l = t.a.slice(c.b * 4 - 4, c.b * 4).filter(Boolean), e = l.length ? l[l.length - 1] : 0; if (e > 125) o.push('<b>Cool down longer:</b> your pulse was still ' + e + ' at the end. Walk slowly for 2 or 3 minutes more.'); }
   return o;
 }
 function dayDone(date) { // which workout was really done on this date (also one that was moved): the one with the most ticks
@@ -1273,23 +1311,33 @@ function dayDone(date) { // which workout was really done on this date (also one
   for (const i of [n, ...[...Array(20)].map((_, j) => n - 13 + j)]) { if (i < 0 || c > 3) continue; const [w, d] = dayAt(i), x = dayOf('r', w, d); if (pad(x.date) !== date) continue; const k = x.steps.filter((y) => !y.sec && ticks[x.key + y.id] > 1).length + (i === n ? .5 : 0); if (k > c) { c = k; best = { w, d, ...x }; } }
   return best;
 }
+// The workout on the Gym page, like the summary in Apple's Fitness app: numbers, pulse, laps, zones, then the plan next to it.
 function watchHTML(t, r, w) {
-  const S = r.steps, L = matchWatch(t, S, r.key), cardio = S.some(isRun), run = L.filter((g) => S[g.i].t), oth = L.filter((g) => !S[g.i].t);
-  const beat = (g) => g.hr ? 'pulse ' + g.hr + ', highest ' + g.mx : 'no pulse', tips = watchTips(t, L, S, w, r.r0.k === 'fri');
-  const row = (g) => { const x = S[g.i]; return '<div class="prow wr ph-' + ph(x) + '"><div><b>' + g.min + ' min' + (g.v > .5 ? ' · ' + mph(g.v) + ' mph' : '') + '</b><small>' + esc(x.nm) + ' · ' + beat(g) + (isRun(x) && g.top > g.v * 1.2 ? '. Fastest minute ' + mph(g.top) + ' mph' : '') + '</small><small class="pl">Plan: ' + x.min + ' min · ' + mph(x.k) + ' mph</small></div></div>'; };
-  return '<div class="sec">Apple Watch</div><div class="wcard"><p class="wh"><b>Pulse ' + t.x[1] + '</b> on average, highest <b>' + t.x[2] + '</b></p>' + pulseChart(t, L, S, cardio) + zoneHTML(zones([t])) + '</div>' + (tips.length ? '<div class="note wt3"><span>♥&#xFE0E;</span><span>' + tips.join('<br>') + '</span></div>' : '') +
-    (run.length ? '<div class="pm">Plan and what you did</div><div class="wcmp">' + run.map(row).join('') + '</div>' : '') +
-    (oth.length ? '<details class="wfold"><summary>Pulse per exercise</summary><div>' + oth.map((g) => '<p>' + esc(S[g.i].nm) + '<br><small>' + g.min + ' min · ' + beat(g) + '</small></p>').join('') + '</div></details>' : '');
+  const S = r.steps, L = matchWatch(t, S, r.key), run = L.filter((g) => S[g.i].t), oth = L.filter((g) => !S[g.i].t), ran = run.filter((g) => isRun(S[g.i])), cardio = S.some(isRun), v = visitOn(t.d) || {};
+  let last = t.a.length; while (last > 4 && !t.a[last - 1]) last--; const T = Math.ceil(last / 4), all = cardio && run.length ? partOf(t, run[0].a, run[run.length - 1].b) : null, A = all || partOf(t, 0, T), F = ran.length ? runFacts(t, ran) : null, sum = (l, f) => l.reduce((n, g) => n + g[f], 0), rm = sum(ran, 'min'), rk = sum(ran, 'km');
+  const wide = all ? Math.min(T, all.b + 3) : T, tips = watchTips(t, L, S, w, r.r0.k === 'fri'), M = [], put = (nm, x, u, c, sub) => M.push('<div class="' + c + '"><small>' + nm + '</small><b>' + x + (u ? '<i>' + u + '</i>' : '') + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>');
+  put(all ? 'Treadmill time' : 'At the gym', mmss(all ? all.min : (t.e - t.s) / 60), '', 'cy'); if (all && all.km > .1) put('Distance', all.km.toFixed(2), 'km', 'cb');
+  if (rm) { put('Running', mmss(rm), '', 'cy', rk > .1 ? rk.toFixed(2) + ' km' : ''); if (rk > .1) put('Running speed', mph(rk / rm * 60), 'mph', 'cb', 'fastest minute about ' + mph(F.top)); }
+  put('Average pulse', A.hr, 'bpm', 'cr', rm ? sumHr(t, ran) + ' while running' : ''); put('Highest pulse', Math.max(A.mx, ...t.m.slice(A.b * 4, A.b * 4 + 2)), 'bpm', 'cr'); if (F && F.drop > 0) put('Recovery', '−' + F.drop, 'bpm', 'cr', '2 minutes after the run');
+  if (v.kcal) put('Calories', v.kcal, 'kcal', 'cp', all ? 'whole visit' : '');
+  const G = []; for (const g of run) { const x = S[g.i], nm = isRun(x) ? 'Run' : { w: 'Warm-up', r: 'Cool-down' }[ph(x)] || 'Incline walk', l = G.find((y) => y.nm === nm) || (G.push({ nm, m: 0, km: 0, pm: 0, pk: 0 }), G[G.length - 1]); l.m += g.min; l.km += g.km; } // step by step is only a guess between two walks, so the walks before and after count together
+  for (const x of S) if (x.t) { const nm = isRun(x) ? 'Run' : { w: 'Warm-up', r: 'Cool-down' }[ph(x)] || 'Incline walk', l = G.find((y) => y.nm === nm) || (G.push({ nm, m: 0, km: 0, pm: 0, pk: 0 }), G[G.length - 1]); l.pm += x.min; l.pk += x.min * x.k / 60; }
+  const chart = pulseChart(t, L, S, A.a, wide, cardio ? 155 : 0), lp = all ? laps(t, all.a, all.b) : [], cell = (m, km) => m ? '<b>' + m + ' min</b>' + (km / m * 60 > .5 ? '<small>' + mph(km / m * 60) + ' mph</small>' : '') : '<b>–</b>';
+  return foldSec('watch', (all ? rm ? 'Indoor run' : 'Indoor walk' : 'Workout') + ' · ' + tOf(t, A.a), '<div class="mx">' + M.join('') + '</div>' + (tips.length ? '<div class="note wt3"><span>♥&#xFE0E;</span><span>' + tips.join('<br>') + '</span></div>' : '') + '<div class="pgrid"><div>' +
+    (chart ? '<div class="pm">Pulse</div><div class="wcard"><p class="wh" id="hrr">Touch the chart to see a moment</p>' + chart + '</div>' : '') + (lp.length ? foldSec('w-lap', 'Laps', '<div class="wcard">' + lapsHTML(lp) + '</div>') : '') + '</div><div>' + foldSec('w-zone', 'Pulse zones', '<div class="wcard">' + zoneHTML(zones([t], A.a, A.b)) + '</div>') +
+    (run.length && cardio ? foldSec('w-plan', 'Plan and you', '<div class="wcard"><div class="pvy"><p><b></b><b>Plan</b><b>You</b></p>' + G.map((g) => '<p><span>' + g.nm + '</span><span>' + cell(g.pm, g.pk) + '</span><span class="u">' + cell(g.m, g.km) + '</span></p>').join('') + '</div></div>') : '') +
+    (oth.length ? foldSec('w-ex', 'Pulse per exercise', '<div class="wcard"><div class="pvy px"><p><b></b><b>Average</b><b>Highest</b></p>' + oth.map((g) => '<p><span>' + esc(S[g.i].nm) + '</span><span><b>' + (g.hr || '–') + '</b></span><span><b>' + (g.mx || '–') + '</b></span></p>').join('') + '</div></div>') : '') + '</div></div>');
 }
+const sumHr = (t, ran) => { const l = ran.flatMap((g) => t.a.slice(g.a * 4, g.b * 4)).filter(Boolean); return l.length ? Math.round(l.reduce((a, b) => a + b, 0) / l.length) : 0; };
 function pulseStats(P) { // Stats: time in each pulse zone and all runs of the period
   const V = (gym.pulse || []).filter((t) => { const n = dnum(new Date(dateMs(t.d))); return n >= P.a && n <= P.b; }); if (!V.length) return '';
-  const R = V.map((t) => { const r = dayDone(t.d); if (!r) return null; const g = matchWatch(t, r.steps, r.key).filter((x) => isRun(r.steps[x.i])); return g.length ? { t, g: partOf(t, g[0].a, g[g.length - 1].b), w: r.w, d: r.d } : null; }).filter(Boolean), hi = Math.max(...V.map((t) => t.x[2]));
-  return '<div class="sec">Pulse</div><div class="wcard"><p class="wh">Highest <b>' + hi + '</b> in ' + many(V.length, 'visit') + '</p>' + zoneHTML(zones(V)) + '</div>' +
-    (R.length ? '<div class="sec">Runs</div>' + (R.length > 1 ? '<div class="prow"><div><b>' + R.reduce((n, x) => n + x.g.km, 0).toFixed(1) + ' km</b><small>' + many(R.length, 'run') + ', average pulse of each run</small></div>' + spark(R.slice(-20).map((x) => x.g.hr)) + '</div>' : '') + R.slice(-8).reverse().map((x) => '<button class="prow" data-nd="' + x.w + ',' + x.d + '"><div><b>' + x.g.min + ' min · ' + mph(x.g.v) + ' mph</b><small>' + dayTxt(x.t.d) + ' · ' + x.g.km.toFixed(2) + ' km · pulse ' + x.g.hr + ', highest ' + x.g.mx + '</small></div></button>').join('') : '');
+  const R = V.map((t) => { const r = dayDone(t.d); if (!r) return null; const M = matchWatch(t, r.steps, r.key).filter((x) => r.steps[x.i].t), g = M.filter((x) => isRun(r.steps[x.i])); return g.length ? { t, g: partOf(t, g[0].a, g[g.length - 1].b), all: partOf(t, M[0].a, M[M.length - 1].b), w: r.w, d: r.d } : null; }).filter(Boolean), hi = Math.max(...V.map((t) => t.x[2]));
+  return foldSec('s-pulse', 'Pulse · max ' + hi, '<div class="wcard"><p class="wh">Highest <b>' + hi + '</b> in ' + many(V.length, 'visit') + '</p>' + zoneHTML(zones(V)) + '</div>') +
+    (R.length ? foldSec('s-runs', 'Runs · ' + R.reduce((n, x) => n + x.g.km, 0).toFixed(1) + ' km', (R.length > 1 ? '<div class="prow"><div><b>' + R.reduce((n, x) => n + x.g.km, 0).toFixed(1) + ' km</b><small>' + many(R.length, 'run') + ', average pulse of each run</small></div>' + spark(R.slice(-20).map((x) => x.g.hr)) + '</div>' : '') + R.slice(-8).reverse().map((x) => '<button class="prow" data-nd="' + x.w + ',' + x.d + '"><div><b>' + x.g.min + ' min · ' + mph(x.g.v) + ' mph</b><small>' + dayTxt(x.t.d) + ' · ' + x.g.km.toFixed(2) + ' km · pulse ' + x.g.hr + ', highest ' + x.g.mx + (x.all ? '. Whole treadmill ' + x.all.min + ' min, ' + x.all.km.toFixed(2) + ' km' : '') + '</small></div></button>').join('')) : '');
 }
 // ---- Stats per week, month or year, and the ones before (Dec 29). Days are numbers here, 0 = Mon Dec 21, 2026.
 const dnum = (t) => Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - START) / 864e5), dday = (n) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + n);
-const PERS = { w: 'week', m: 'month', y: 'year' }, isAB = (k) => /^[AB]$/.test(k), planned = (k) => /^(A|B|run|fri)$/.test(k); // the easy Wednesday walk is optional
+const PERS = { w: 'week', m: 'month', y: 'year' }, isAB = (k) => /^[AB]$/.test(k), planned = (k) => /^(A|B|run|fri)$/.test(k); // Wednesday is optional
 const span = (a, b) => { const x = dday(a), y = dday(b), m = (t) => t.toLocaleDateString('en-CA', { month: 'short' }).replace('.', ''); return m(x) + ' ' + x.getDate() + (a === b ? '' : ' – ' + (m(x) === m(y) ? '' : m(y) + ' ') + y.getDate()); };
 function per(k = st.pr, o = st.po) { // a..b = first and last day, e = the last one that is not in the future
   const Y = today.getFullYear(), M = today.getMonth(), x = k === 'm' ? new Date(Y, M - o, 1) : new Date(Y - o, 0, 1);
@@ -1307,12 +1355,12 @@ const perHTML = (P) => '<div class="per">' + pills('pr', [['w', 'Week'], ['m', '
 // What was really done on a date, whichever day's card was used: a workout done early or late counts on the day it was done, never on the day it was planned for.
 function doneDays(p) {
   const id = 'dn' + p; if (BC[id]) return BC[id]; const o = {}, x = doneIdx();
-  for (const c in x) { if (c[0] !== p) continue; const w = +c.slice(1, -3), k = week(w, c.slice(-3)); for (const t in x[c]) if (x[c][t] >= (isAB(k) ? 4 : 2)) { const n = dnum(new Date(dateMs(t))); if (!o[n] || !isAB(o[n])) o[n] = k; } }
+  for (const c in x) { if (c[0] !== p) continue; const w = +c.slice(1, -3), k = week(w, c.slice(-3), p); for (const t in x[c]) if (x[c][t] >= (isAB(k) ? 4 : 2)) { const n = dnum(new Date(dateMs(t))); if (!o[n] || !isAB(o[n])) o[n] = k; } }
   return (BC[id] = o);
 }
 function trainDays(p, a, b) { // on = done that day, due = planned and not done on another day of the same week
   const D = doneDays(p), o = [];
-  for (let n = a; n <= b; n++) { const [w, d] = dayAt(n), k = week(w, d), t = D[n] ? '' : wasDone(p, w, d), m = t ? dnum(new Date(dateMs(t))) : -1; o.push({ n, d, k: D[n] || k, on: !!D[n], due: !D[n] && planned(k) && !(m >= 0 && Math.floor(m / 7) === w - 1), moved: m >= 0 && Math.floor(m / 7) === w - 1 }); }
+  for (let n = a; n <= b; n++) { const [w, d] = dayAt(n), k = week(w, d, p), t = D[n] ? '' : wasDone(p, w, d), m = t ? dnum(new Date(dateMs(t))) : -1; o.push({ n, d, k: D[n] || k, on: !!D[n], due: !D[n] && planned(k) && !(m >= 0 && Math.floor(m / 7) === w - 1), moved: m >= 0 && Math.floor(m / 7) === w - 1 }); }
   return o;
 }
 function trainSum(p, a, b, all) { // all = also the days still to come (the running week)
@@ -1333,22 +1381,23 @@ function kgIn(p, P) { // 7-day averages: at the end of the period, and just befo
 }
 function progressHTML(p) {
   const P = per(), s = trainSum(p, P.a, P.b, P.k === 'w'), by = liftsIn(p, P), n1 = todayNo(), avg = s.vs.length ? Math.round(s.min / s.vs.length) : 0;
-  const nm = (x) => isAB(x.k) ? x.k : x.k === 'walk' || (p === 'm' && planned(x.k)) ? 'Walk' : planned(x.k) ? 'Run' : x.on ? '✓' : '–', cls = (x) => isAB(x.k) ? 'l' : planned(x.k) || x.k === 'walk' || x.on ? 'c' : 'no';
+  const nm = (x) => isAB(x.k) ? x.k : (x.k === 'walk' && (p === 'm' || x.n < 7)) || (p === 'm' && planned(x.k)) ? 'Walk' : planned(x.k) || x.k === 'walk' ? 'Run' : x.on ? '✓' : '–', cls = (x) => isAB(x.k) ? 'l' : planned(x.k) || x.k === 'walk' || x.on ? 'c' : 'no';
   let left = '';
   if (P.k === 'w') left = '<div class="sec">Day by day</div><div class="wk7">' + s.L.map((x) => '<div class="' + (x.on ? 'on ' : '') + (x.moved ? 'no' : cls(x)) + (x.n === n1 ? ' cur' : '') + '"><small>' + (x.n === n1 ? 'Today' : x.d) + '</small><b>' + (x.moved ? '–' : nm(x)) + '</b></div>').join('') + '</div>';
   else if (P.k === 'm') left = '<div class="sec">Week by week</div><div class="wk12"><div class="hd"><b></b>' + DAYS.map((d) => '<span>' + d[0] + '</span>').join('') + '</div>' + parts(P).map((q) => '<button ' + q.at + (q.a > n1 ? ' disabled' : '') + ' aria-label="Open the week ' + q.t + '"><b>' + q.l + '</b>' + DAYS.map((_, i) => { const x = s.L.find((y) => y.n === (q.w - 1) * 7 + i); return '<i class="' + (!x ? '' : x.on ? 'on ' + (isAB(x.k) ? 'l' : 'c') : x.due ? 'p' : '') + '"></i>'; }).join('') + '</button>').join('') + '<p><i class="on l"></i> weights <i class="on c"></i> cardio <i class="p"></i> planned</p></div>';
   else left = '<div class="sec">Month by month</div>' + parts(P).filter((q) => q.a <= n1).reverse().map((q) => { const y = trainSum(p, q.a, q.b); return '<button class="prow" ' + q.at + '><div><b>' + q.t + '</b><small>' + (y.did ? y.did + ' of ' + y.of + ' done · ' + wtca(y) : 'No workouts') + '</small></div></button>'; }).join('');
   let h = statHero(who(p) + ' · Workouts', s.did || s.of ? s.did + ' of ' + s.of + ' done' : 'No workouts', s.did ? wtca(s) + (avg ? ' · ' + avg + ' min per visit' : '') : P.o ? 'Nothing was ticked in ' + P.nm + '.' : 'Tick your exercises, the day then counts by itself.', meter(s.did, s.of || 1, 'var(--acc)')) + perHTML(P) + '<div class="pgrid"><div>';
   if (!WIDE.matches) h += left;
-  h += aiHTML(p, 'w', P, s.did > 0, 'After the first workout of this ' + PERS[P.k] + ' you can ask here.');
-  const g = p === 'r' ? kgIn(p, P) : { a: 0 }; if (g.a) h += '<div class="sec">Body weight</div><div class="prow"><div><b>' + g.a.toFixed(1) + ' kg</b><small>' + g.txt + '</small></div>' + spark(g.sp) + '</div>';
+  h += aiHTML(p, 'w', P, s.did > 0, 'After the first workout of this ' + PERS[P.k] + ' your advice shows up here by itself.');
+  const g = p === 'r' ? kgIn(p, P) : { a: 0 }; if (g.a) h += foldSec('s-kg', 'Body weight · ' + g.a.toFixed(1) + ' kg', '<div class="prow"><div><b>' + g.a.toFixed(1) + ' kg</b><small>' + g.txt + '</small></div>' + spark(g.sp) + '</div>');
   if (p === 'r') h += pulseStats(P);
-  if (s.vs.length && P.k !== 'y') h += '<div class="sec">Gym visits</div>' + s.vs.slice().reverse().map((v) => { const t = p === 'r' && pulseOn(v.d); return t ? { ...v, hr: t.x } : v; }).map((v) => '<div class="prow"><div><b>' + Math.round((v.e - v.s) / 60) + ' min</b><small>' + dayTxt(v.d) + ' · ' + fmt(v.s * 1000) + ' – ' + fmt(v.e * 1000) + (p === 'r' && v.kcal ? ' · ' + v.kcal + ' kcal' : '') + (p === 'r' && v.hr && v.hr[2] ? ' · heart ' + (v.hr[1] ? v.hr[1] + ', max ' : 'max ') + v.hr[2] : '') + '</small></div></div>').join('');
-  else if (s.vs.length) h += '<div class="sec">Gym visits</div><div class="prow"><div><b>' + n0(s.min / 60) + ' hours</b><small>' + many(s.vs.length, 'visit') + ' · ' + avg + ' min each</small></div></div>';
-  h += '</div><div><div class="sec">Weights</div>';
+  if (s.vs.length && P.k !== 'y') h += foldSec('s-vis', 'Gym visits · ' + s.vs.length, s.vs.slice().reverse().map((v) => { const t = p === 'r' && pulseOn(v.d); return t ? { ...v, hr: t.x } : v; }).map((v) => '<div class="prow"><div><b>' + Math.round((v.e - v.s) / 60) + ' min</b><small>' + dayTxt(v.d) + ' · ' + fmt(v.s * 1000) + ' – ' + fmt(v.e * 1000) + (p === 'r' && v.kcal ? ' · ' + v.kcal + ' kcal' : '') + (p === 'r' && v.hr && v.hr[2] ? ' · heart ' + (v.hr[1] ? v.hr[1] + ', max ' : 'max ') + v.hr[2] : '') + '</small></div></div>').join(''));
+  else if (s.vs.length) h += foldSec('s-vis', 'Gym visits · ' + s.vs.length, '<div class="prow"><div><b>' + n0(s.min / 60) + ' hours</b><small>' + many(s.vs.length, 'visit') + ' · ' + avg + ' min each</small></div></div>');
+  h += '</div><div>'; let wt = '';
   const G = Object.entries(POOL).map(([m, o]) => [o.nm, o.L.map((e) => e[0]).filter((n) => by[n])]).filter((x) => x[1].length);
-  if (!G.length) h += '<div class="rest"><b>Nothing yet</b>' + (P.o ? 'No weights were logged in ' + P.nm + '.' : 'Tick your exercises. The weights show up here by themselves.') + '</div>';
-  for (const [t, L] of G) h += '<div class="pm">' + t + '</div>' + L.map((n) => { const { S, l, z, was } = by[n]; return '<div class="prow"><div><b>' + lbText(LIB[n], z) + '</b><small>' + esc(n) + ' · ' + (!was ? 'first time' : (z > was ? '+' + (z - was) + ' lb' : z < was ? '−' + (was - z) + ' lb' : 'same weight') + ' · ' + many(l.length, 'time')) + '</small></div>' + spark(S.slice(-20).map((x) => x[1])) + '</div>'; }).join('');
+  if (!G.length) wt += '<div class="rest"><b>Nothing yet</b>' + (P.o ? 'No weights were logged in ' + P.nm + '.' : 'Tick your exercises. The weights show up here by themselves.') + '</div>';
+  for (const [t, L] of G) wt += '<div class="pm">' + t + '</div>' + L.map((n) => { const { S, l, z, was } = by[n]; return '<div class="prow"><div><b>' + lbText(LIB[n], z) + '</b><small>' + esc(n) + ' · ' + (!was ? 'first time' : (z > was ? '+' + (z - was) + ' lb' : z < was ? '−' + (was - z) + ' lb' : 'same weight') + ' · ' + many(l.length, 'time')) + '</small></div>' + spark(S.slice(-20).map((x) => x[1])) + '</div>'; }).join('');
+  h += foldSec('s-lift', 'Weights' + (G.length ? ' · ' + many(G.reduce((n, x) => n + x[1].length, 0), 'exercise') : ''), wt);
   return [(h + '</div></div>').replace('<div class="pgrid"><div></div>', '<div class="pgrid">'), WIDE.matches ? left : ''];
 }
 // ---- Food (Dec 27, new): a full day for each person (breakfast, lunch, dinner, snack) that adds up to a daily target, a tick = eaten, extras, a check every 2 weeks from the body weight.
@@ -1694,7 +1743,7 @@ const fold_ = (t, h) => '<details><summary>' + t + '</summary><div>' + h + '</di
 let foodOpen = {}, foodBuy = [];
 // Sections that fold (Dec 27): remembered on this phone. The wide screens have their own memory, so a list folded on the phone leaves no empty column there.
 let folds = {}; try { folds = JSON.parse(localStorage.getItem('gym-fold') || '{}') || {}; } catch (e) {}
-const foKey = (k) => (WIDE.matches ? 'w ' : '') + k, missNow = () => st.p + st.w + st.d, isOpen = (k) => { if (k === 'miss') return foodOpen.miss === missNow(); const v = folds[foKey(k)]; return v == null ? k !== 'buy' : !!v; }, setOpen = (k, on) => { if (isOpen(k) === on) return; if (k === 'miss') { foodOpen.miss = on ? missNow() : ''; return; } folds[foKey(k)] = on ? 1 : 0; try { localStorage.setItem('gym-fold', JSON.stringify(folds)); } catch (e) {} };
+const foKey = (k) => (WIDE.matches ? 'w ' : '') + k, missNow = () => st.p + st.w + st.d, isOpen = (k) => { if (k === 'miss') return foodOpen.miss === missNow(); const v = folds[foKey(k)]; return v == null ? k !== 'buy' && (WIDE.matches || !/^(s-|w-ex|w-plan)/.test(k)) : !!v; }, setOpen = (k, on) => { if (isOpen(k) === on) return; if (k === 'miss') { foodOpen.miss = on ? missNow() : ''; return; } folds[foKey(k)] = on ? 1 : 0; try { localStorage.setItem('gym-fold', JSON.stringify(folds)); } catch (e) {} };
 const foldSec = (k, t, h) => '<details class="fs" data-fo="' + k + '"' + (isOpen(k) ? ' open' : '') + '><summary>' + CHEV + '<span>' + t + '</span></summary><div>' + h + '</div></details>';
 const MNAME = { B: 'Breakfast', L: 'Lunch', D: 'Dinner', S: 'Snack', '-': 'Extra' }, MKEYS = ['B', 'L', 'D', 'S', '-'];
 // Sizes: from what was saved; the first amount in the name goes with it ("bread, 2 slices" x 1.5 = "bread, 3 slices").
@@ -2024,7 +2073,6 @@ function foodClick(e) { // true = it was a food button
   if ((b = q('[data-po]'))) { const v = b.dataset.po; if (+v > 0 ? per().more : st.po > 0) st.po += +v; keep(); foc('[data-po="' + v + '"]'); return true; }
   if ((b = q('[data-go]'))) { const [k, o] = b.dataset.go.split(','); st.pr = k; st.po = Math.max(0, +o); mem('gym-pr', k); render(); window.scrollTo(0, 0); return true; }
   if ((b = q('[data-tp]'))) { st.tp = b.dataset.tp; mem('gym-tp', st.tp); keep(); foc('[data-tp="' + st.tp + '"]'); return true; }
-  if ((b = q('[data-adv]'))) { askAdvice(b); return true; }
   if ((b = q('[data-day]'))) { st.d = b.dataset.day; render(); window.scrollTo(0, 0); return true; }
   return false;
 }
@@ -2050,12 +2098,39 @@ function foodSee(s) { // what stands out, the most useful first, 4 at most
   return o.slice(0, 4);
 }
 // AI advice, one per person, workouts or meals, and period. Kept on this phone.
-let advice = {}, asking = {}; try { advice = JSON.parse(localStorage.getItem('gym-advice2') || '{}'); } catch (e) {}
-const advKey = (p, kind, P) => p + kind + P.k + P.a;
+// Dec 29, Roman: no button. It is asked for by itself after a change; until the new one is there (Google busy, no internet) the one before stays, without a word about it.
+let advice = {}, asking = '', advLater = {}, advT = 0; try { advice = JSON.parse(localStorage.getItem('gym-advice2') || '{}'); } catch (e) {}
+const advKey = (p, kind, P) => p + kind + P.k + P.a, ADV_DAY = 40, ADV_WAIT = [1, 3, 10, 30, 60]; // at most 40 a day from one phone; after a miss it waits 1, 3, 10, 30, then 60 minutes
+const advSeen = (p, kind, P) => advice[advKey(p, kind, P)] || (!P.o && P.more && advice[advKey(p, kind, per(P.k, 1))]); // a new week starts with the advice of the week before
+const tipsHTML = (v, wait) => v ? '<ul class="see">' + v.tips.map((x) => '<li><b>→</b><span>' + esc(x) + '</span></li>').join('') + '</ul>' : wait;
 function aiHTML(p, kind, P, ready, wait) {
-  if (!Sync.ai) return ''; const k = advKey(p, kind, P), v = advice[k], b = asking[k];
-  return '<div class="sec">AI advice</div><div class="kbox">' + (v ? '<ul class="see">' + v.tips.map((x) => '<li><b>→</b><span>' + esc(x) + '</span></li>').join('') + '</ul><p class="hint">From ' + dayTxt(v.d) + '. A guess by an AI, not a doctor.</p>' : '') +
-    (ready ? '<button class="edbtn go" data-adv="' + kind + '"' + (b ? ' disabled' : '') + '>' + (b ? 'Thinking…' : v ? 'Ask again' : 'Give me advice for ' + P.word) + '</button><p class="hint" id="advh">' + (kind === 'f' ? 'Sends Google\'s AI only what you ate and percents. No name, no weight, no target.' : 'Sends Google\'s AI only which workouts were done and how the exercises changed in percent. No name, no body weight.') + '</p>' : v ? '' : wait) + '</div>';
+  if (!Sync.ai) return ''; advSoon(1500);
+  return '<div class="sec">AI advice</div><div class="kbox" id="aibox" data-k="' + advKey(p, kind, P) + '">' + tipsHTML(advSeen(p, kind, P), ready ? 'Your advice shows up here by itself.' : wait) + '</div>';
+}
+const advSig = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36) + t.length; };
+// Tips have to make sense: no foods they never eat, no links, not empty.
+const okTips = (l) => (Array.isArray(l) ? l : []).map((x) => clean(String(x || '')).slice(0, 300)).filter((x) => x.length > 7 && !/https?:|\b(pork|bacon|ham|mushrooms?|olives|eggplants?|zucchinis?)\b/i.test(x)).slice(0, 4);
+function advNext() { // the first one that needs new advice: what is on the screen, then the running period of the person this phone belongs to
+  const now = Date.now(), p0 = owner || st.p, L = [...(st.pg === 1 ? [[st.p, st.sv === 'f' ? 'f' : 'w', per(), 1]] : []), ...['w', 'f'].map((k) => [p0, k, per(st.pr, 0), 0])];
+  for (const [p, kind, P, seen] of L) {
+    const k = advKey(p, kind, P), was = advice[k], w = advLater[k]; if (w && w.at > now) continue;
+    if (kind === 'f' ? !target(p) || !foodSum(p, P).n : !trainSum(p, P.a, P.b, P.k === 'w').did) continue;
+    const data = kind === 'f' ? adviceData(p, P) : gymData(p, P), s = advSig(JSON.stringify(data)); if (was && was.s === s) continue;
+    if (was && was.t && now >= was.t && now - was.t < (seen ? 2 : 15) * 6e4) continue; // in the middle of a workout every tick is a change: not one question per tick
+    return { k, kind, data, s };
+  }
+}
+const advSoon = (ms) => { clearTimeout(advT); advT = setTimeout(autoAdvice, ms || 8000); };
+async function autoAdvice() {
+  if (!Sync.ai || asking || document.hidden || editing) return; if (Sync.state === 'busy') return advSoon(3000); if (Sync.state !== 'ok') return; // first the newest ticks of the other phone
+  let c = {}; try { c = JSON.parse(localStorage.getItem('gym-advn') || '{}'); } catch (e) {} if (c.d !== dkey) c = { d: dkey, n: 0 }; if (c.n >= ADV_DAY) return;
+  const q = advNext(); if (!q) return; asking = q.k; c.n++; try { localStorage.setItem('gym-advn', JSON.stringify(c)); } catch (e) {}
+  try {
+    const tips = okTips((await Sync.food({ data: q.data }, q.kind === 'f' ? 'advice' : 'gymadvice')).tips); if (!tips.length) throw new Error('no tips');
+    delete advLater[q.k]; delete advice[q.k]; advice[q.k] = { t: Date.now(), s: q.s, tips }; for (const x of Object.keys(advice).slice(0, -40)) delete advice[x]; try { localStorage.setItem('gym-advice2', JSON.stringify(advice)); } catch (e) {}
+    const b = $('aibox'); if (b && b.dataset.k === q.k) b.innerHTML = tipsHTML(advice[q.k]);
+  } catch (e) { const n = Math.min((advLater[q.k] || { n: 0 }).n + 1, ADV_WAIT.length); advLater[q.k] = { n, at: Date.now() + ADV_WAIT[n - 1] * 6e4 }; }
+  asking = ''; advSoon(1500); // the next one, if there is one
 }
 const who = (p) => p === 'r' ? 'Roman' : 'Mariia';
 // The big card of Stats: the numbers, and the same two symbols as at the top to choose workouts or meals.
@@ -2071,7 +2146,7 @@ function foodStats(p) {
   const bars = (k, g) => meter(k, T, over(k, T)) + (Pr ? meter(g, Pr, '#5cc8ff') : ''), nums = (k, g) => '<span class="kc" style="color:' + over(k, T) + '">' + n10(k) + '</span> of ' + n0(T) + ' kcal' + (Pr ? ' · <span class="pc">' + Math.round(g) + '</span> of ' + Pr + ' g protein' : ''), W = weightHTML(p, P);
   if (!n) { // no finished day yet
     const a = ate(p, tw, td), wait = P.o ? 'Nothing was logged in ' + P.nm + '.' : 'Tomorrow the first full day of ' + P.word + ' shows up here. The days before: tap ‹ or Month.';
-    return [(P.o ? statHero(hero, 'Nothing logged', 'No meals in ' + P.nm + '.', '') : statHero(hero + ', today so far', n10(a.k) + ' kcal', nums(a.k, a.p), bars(a.k, a.p))) + perHTML(P) + '<div class="pgrid">' + (WIDE.matches || !W ? '' : '<div>' + W + '</div>') + '<div>' + (P.o ? '' : '<div class="sec">What comes next</div><div class="kbox">' + wait + '</div>' + aiHTML(p, 'f', P, false, 'After the first full day of ' + P.word + ' you can ask here.')) + '</div></div>', WIDE.matches ? W : ''];
+    return [(P.o ? statHero(hero, 'Nothing logged', 'No meals in ' + P.nm + '.', '') : statHero(hero + ', today so far', n10(a.k) + ' kcal', nums(a.k, a.p), bars(a.k, a.p))) + perHTML(P) + '<div class="pgrid">' + (WIDE.matches || !W ? '' : '<div>' + W + '</div>') + '<div>' + (P.o ? '' : '<div class="sec">What comes next</div><div class="kbox">' + wait + '</div>' + aiHTML(p, 'f', P, false, 'After the first full day of ' + P.word + ' your advice shows up here by itself.')) + '</div></div>', WIDE.matches ? W : ''];
   }
   const see = foodSee(s), pt = parts(P).map((q) => { const l = D.filter((x) => x.i >= q.a && x.i <= q.b), m = (f) => l.reduce((a, x) => a + f(x), 0) / l.length; return { ...q, c: l.length, k: l.length ? m((x) => x.k) : 0, p: l.length ? m((x) => x.p) : 0, pl: l.length > 0 && l.every((x) => x.pl) }; }), top = Math.max(T * 1.25, ...pt.map((x) => x.k)) * 1.02, one = P.k === 'w';
   const cats = !s.cat.length ? '' : '<div class="sec">Not from the plan, a day</div><div class="kbox">' + s.cat.map(([g, k]) => '<div class="fst">' + esc(g) + ' <small>· ' + n10(k) + ' kcal</small>' + meter(k, Math.max(s.cat[0][1], T * .25), 'var(--acc)') + '</div>').join('') + '</div>';
@@ -2092,15 +2167,6 @@ function adviceData(p, P = per()) {
 function gymData(p, P = per()) {
   const s = trainSum(p, P.a, P.b, P.k === 'w'), by = liftsIn(p, P);
   return { period: PERS[P.k], running: !P.o, done: s.did, planned: s.of, weights: s.wt, cardio: s.ca, missed: s.miss.slice(-12).map((x) => [x.d, isAB(x.k) ? 'weights' : 'cardio']), minutes: s.vs.length ? Math.round(s.min / s.vs.length) : null, exercises: Object.entries(by).map(([n, x]) => [n, x.l.length, x.was ? Math.round((x.z / x.was - 1) * 100) : null]).slice(0, 30) };
-}
-async function askAdvice(btn) {
-  const p = st.p, kind = btn.dataset.adv, P = per(), k = advKey(p, kind, P); if (btn.disabled || asking[k]) return; asking[k] = 1; btn.disabled = true; btn.textContent = 'Thinking…'; let err = '';
-  try {
-    const j = await (kind === 'f' ? Sync.food({ data: adviceData(p, P) }, 'advice') : Sync.food({ data: gymData(p, P) }, 'gymadvice')), tips = (j.tips || []).map((x) => clean(x).slice(0, 300)).filter(Boolean).slice(0, 4); if (!tips.length) throw Object.assign(new Error('No advice this time. Try again later.'), { server: true });
-    delete advice[k]; advice[k] = { d: dkey, tips }; for (const x of Object.keys(advice).slice(0, -40)) delete advice[x]; try { localStorage.setItem('gym-advice2', JSON.stringify(advice)); } catch (e) {}
-  } catch (e) { err = e.server ? e.message : 'No connection right now.'; }
-  delete asking[k]; if (st.pg !== 1) return; const y = window.scrollY; render(); window.scrollTo(0, y);
-  if (err && $('advh') && advKey(st.p, st.sv, per()) === k) $('advh').textContent = err;
 }
 const statHTML = (p) => st.sv === 'f' ? foodStats(p) : progressHTML(p); // [the page, the left column on wide screens]
 let cur = { dk: '', steps: [] };
@@ -2160,8 +2226,8 @@ function render() {
   const ms = isToday && !editing ? missed(st.p) : null;
   if (ms) h += '<div class="note"><span>↺</span><span><b>' + esc(titleOf((st.p === 'r' ? roman : mariia)(...ms).h)) + '</b> from ' + ms[1] + ' is not done.<br><button class="edbtn go" data-go="' + ms.join() + '">▶&#xFE0E; Do it today</button></span></div>';
   if (editing) h += '<div class="edtools"><p>Changes count for every ' + (titleOf(KN[r0.k] || '') || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks. A new name shows everywhere, for both of you.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo names + every-day</button>' : '') + '</div>';
-  if (st.p === 'r' && (r0.k === 'run' || r0.k === 'fri') && r.steps.length) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. ' + (r0.k === 'fri' && fast(st.w) ? 'Heart rate over 170: walk until it is under 150.' : 'Heart rate over 155: slow down 0.3 mph or walk 1 min.') + '</span></div>';
-  const wt = st.p === 'r' && !editing && pulseOn(date); if (wt && all.some((i) => tk(i) > 1)) h += watchHTML(wt, { r0, key, steps: r.steps }, st.w) + '<div class="sec">Exercises</div>';
+  if (st.p === 'r' && r.steps.some(isRun) && (editing || !real.length || doneN < real.length)) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. ' + (r0.k === 'fri' && fast(st.w) ? 'Heart rate over 170: walk until it is under 150.' : 'Heart rate over 155: slow down 0.3 mph or walk 1 min.') + '</span></div>';
+  const wt = st.p === 'r' && !editing && pulseOn(date); if (wt && (all.some((i) => tk(i) > 1) || (isToday && now))) h += watchHTML(wt, { r0, key, steps: r.steps }, st.w) + '<div class="sec">Exercises</div>';
   const firstLift = editing ? -1 : r.steps.findIndex((x) => x.lift); // the 'take turns' tip sits right above the first machine
   let grp = ''; // warm-ups after each other share one card
   h += '<div class="sg">' + r.steps.map((x, i) => { const g = editing ? '' : mini(x), o = (grp && grp !== g ? '</div>' : '') + (g && grp !== g ? '<div class="grp ph-' + g + '"><div class="tag"><span>' + (g === 'w' ? 'Warm-up' : 'Cool-down') + '</span></div>' : ''); grp = g; return o + (i === firstLift ? '<div class="note"><span>⇄</span><span>' + TURNS + '</span></div>' : '') + stepHTML(x, i, key, nowI); }).join('') + (grp ? '</div>' : '') + '</div>';
@@ -2185,7 +2251,7 @@ const gymHelp = () => `
 <li><b>Cardio:</b> calves, front of the hip.</li>
 <li>Every week shows another way to do them.</li></ul></div></details>
 <details><summary>Heart rate · Roman</summary><div><div class="hr">
-<span>Warm-up walk</span><b>105-120</b><span>Easy run</span><b>120-155</b><span>Fast minutes (some Fridays from week 9)</span><b>150-170</b><span>Cool-down</span><b>below 120</b><span>Wednesday walk</span><b>105-130</b></div>
+<span>Warm-up walk</span><b>105-120</b><span>Easy run</span><b>120-155</b><span>Fast minutes (some Fridays from week 9)</span><b>150-170</b><span>Cool-down</span><b>below 120</b><span>Wednesday run</span><b>120-155</b></div>
 <p><b>After the workout</b> your Apple Watch data shows up on that day by itself: pulse, speed and what fits the plan. On a treadmill the watch only estimates the speed, so it can differ from the display.</p>
 <p>Over 170: slow down or walk 1 min until under 150. Chest pain, fainting, or a racing heart that won't slow with rest: call 911. Dizziness or skipping heartbeat: see a doctor (Health Links nurse line 204-788-8200).</p></div></details>
 <details><summary>Exercises + weights</summary><div><ul>
@@ -2198,8 +2264,8 @@ const gymHelp = () => `
 <details><summary>How the week works · both</summary><div><ul>
 <li><b>Mon + Thu: weights together.</b> Same exercises, same order, your own weights. Two full rest days from weights between Mon and Thu, three before Mon.</li>
 <li><b>Tue: cardio together.</b> Roman runs, Mariia walks on an incline next to him. Then the same core.</li>
-<li><b>Wed: optional easy walk.</b> Tired? Skip this one first.</li>
-<li><b>Fri: rest until week 5,</b> then cardio together.</li>
+<li><b>Wed: optional.</b> Roman a short easy run, Mariia an easy walk. Tired? Skip this one first.</li>
+<li><b>Fri: cardio.</b> Roman runs from week 2, Mariia joins from week 5.</li>
 ${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>' : ''}
 <li><b>The plan never ends.</b> Weeks 1-12 build up. After that: 1 easy week, 5 normal weeks, and again. Exercises and weights go on by themselves.</li>
 <li><b>Swipe the dates</b> for another week. Tap the logo to come back to today.</li>
@@ -2218,7 +2284,7 @@ ${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>'
 <li>Warm-up: walking is the best warm-up; short stretches under 60 sec per muscle barely affect strength, longer ones cut it by 4-7% (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680">Chaabene 2019</a>), so the stretches stay at the end.</li>
 <li>Sauna max 15-20 min, water after (<a href="https://www.harvardhealth.org/healthy-aging-and-longevity/saunas-and-your-health">Harvard Health</a>). Hydromassage max 15 min (<a href="https://dahlc.mayoclinic.org/?p=2784">Mayo Clinic</a>).</li></ul></div></details>`;
 
-const statHelp = () => fold_('Help', ulist(['<b>⚡ or fork and knife:</b> workouts or meals.', '<b>Week, Month, Year:</b> ‹ and › go back and forward. Tap a week or a month in the lists and charts to open it.', '<b>Foods you added:</b> everything that was not from the plan, by how often, calories or protein.', '<b>AI advice:</b> looks at the period you picked, for workouts and for meals.', '<b>Meals:</b> only finished days count, today would look too low. Orange = more than 100 kcal over the target. Tap a bar to open that day.', '<b>Pale green = only the plan:</b> nothing was tapped by hand that day.', '<b>Workouts:</b> a day counts when most of its exercises are ticked, on the date it was really done. Filled = done, gray frame = today. The Wednesday walk is a bonus.', '<b>Pulse and runs:</b> the real numbers from the Apple Watch. Blue = under 120, green = 120 to 155 (easy run), orange = up to 170, red = over 170. Tap a run to open that day.', '<b>The arrow at the top</b> goes from Gym to Meals to Stats. Swipe right = back.']));
+const statHelp = () => fold_('Help', ulist(['<b>⚡ or fork and knife:</b> workouts or meals.', '<b>Week, Month, Year:</b> ‹ and › go back and forward. Tap a week or a month in the lists and charts to open it.', '<b>Foods you added:</b> everything that was not from the plan, by how often, calories or protein.', '<b>AI advice:</b> comes by itself after a change, for the period you picked. It is a guess by Google\'s AI, not a doctor. The AI only gets which workouts were done, foods and percents. No name, weight, pulse or target.', '<b>Meals:</b> only finished days count, today would look too low. Orange = more than 100 kcal over the target. Tap a bar to open that day.', '<b>Pale green = only the plan:</b> nothing was tapped by hand that day.', '<b>Workouts:</b> a day counts when most of its exercises are ticked, on the date it was really done. Filled = done, gray frame = today. Wednesday is a bonus.', '<b>Pulse and runs:</b> the real numbers from the Apple Watch. Blue = under 120, green = 120 to 155 (easy run), orange = up to 170, red = over 170. Tap a run to open that day.', '<b>The arrow at the top</b> goes from Gym to Meals to Stats. Swipe right = back.']));
 // ---- toast
 let toastT;
 function toast(msg, undo, label) { // over an open window it has to be inside of it
@@ -2288,6 +2354,7 @@ const outClick = (e) => {
   if (b) { const row = b.closest('[data-i]'); edAct(b, b.dataset.a, +row.dataset.i); return; }
   tog(e);
 };
+for (const x of ['pointerdown', 'pointermove']) $('out').addEventListener(x, hrTouch, { passive: true });
 $('out').addEventListener('click', outClick); $('side').addEventListener('click', outClick);
 WIDE.addEventListener('change', () => render()); // fold, unfold, turn: Dinners and History change their column
 for (const id of ['out', 'side']) {
@@ -2493,7 +2560,8 @@ $('syncchip').addEventListener('click', () => { if (!Sync.on) { Sync.login(); re
 const syncNow = () => Sync.pull().then(() => { Sync.paint(); toast(document.querySelector('#syncchip.ok') ? '✓ Synced' : '⚠ Not synced. Check the internet.'); });
 for (const box of ['sync', 'app']) $(box).addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const a = b.dataset.s;
   if (a === 'in') Sync.login(); else if (a === 'out') confirm2(b, 'Sure? Log out', Sync.logout); else { b.textContent = 'Syncing…'; syncNow(); } });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) Sync.pull(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { Sync.pull(); advSoon(); } });
+setInterval(advSoon, 60000, 1000); window.addEventListener('online', () => advSoon()); // a change from the other phone, or Google was busy: looked at every minute while the app is open
 $('share').addEventListener('click', async () => {
   if (!Object.keys(edits).some((k) => k !== '_v')) { toast('No changes to send'); return; }
   const url = location.origin + location.pathname + '#e=' + btoa(unescape(encodeURIComponent(JSON.stringify(edits))));
@@ -2575,7 +2643,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { lef
 (function () {
   const out = $('out'), app = navigator.standalone || matchMedia('(display-mode: standalone)').matches; let s = null;
   const mv = (x, ms) => { out.style.transition = ms ? 'transform ' + ms + 'ms ease-out' : 'none'; out.style.transform = x ? 'translateX(' + x + 'px)' : ''; }, stop = () => { if (s && s.on) mv(0, 160); s = null; };
-  window.addEventListener('touchstart', (e) => { if (e.touches.length > 1) return stop(); const t = e.touches[0]; s = document.querySelector('dialog[open]') || (e.target.closest && e.target.closest('#days,input,textarea,select')) || (!app && t.clientX < 24) ? null : { x: t.clientX, y: t.clientY, t: Date.now(), d: 0 }; }, { passive: true });
+  window.addEventListener('touchstart', (e) => { if (e.touches.length > 1) return stop(); const t = e.touches[0]; s = document.querySelector('dialog[open]') || (e.target.closest && e.target.closest('#days,.hrc,input,textarea,select')) || (!app && t.clientX < 24) ? null : { x: t.clientX, y: t.clientY, t: Date.now(), d: 0 }; }, { passive: true });
   window.addEventListener('touchmove', (e) => {
     if (!s) return; const t = e.touches[0], dx = t.clientX - s.x, dy = Math.abs(t.clientY - s.y);
     if (!s.on) { if (Math.abs(dx) < 10 && dy < 10) return; if (dx <= 0 || dy > dx * .6 || !canBack()) { s = null; return; } s.on = 1; }

@@ -521,7 +521,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261230201300';
+  const BUILD = '20261230215800';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -839,11 +839,31 @@ const EQUIP = { m: 'machine', a: 'machine', c: 'cable', d1: 'dumbbell', d2: 'dum
 const alwKey = (p, slot) => swKey(p, 1, 'Mon', 'alw ' + slot); // another exercise in this place every week (asked for in the Coach chat)
 const setsOf = (w, big) => (w <= 3 || easyW(w) || !big) ? 2 : 3; // from week 4: 3 sets of the big moves, 2 of the small ones
 const rotAt = (w, day, rot) => w === 2 && day === 'A' ? 1 % rot.length : 0;
+// Left out, extra exercises, other sets (asked for in the Coach chat, Dec 30). One day: 'skip <slot>', 'add <name>', 'sets <name>' (1 = on, 2 = not this time, sets 1 = as planned). Every week: 'alw skip <slot>', 'alw add <A|B> <name>' = first day + 1,
+// 'alw sets <name>' = (first day + 1) * 1e6 + sets. Sets = sets * 1e4 + reps * 100 + most reps. Workouts that were done before stay as they were, a ticked exercise never disappears.
+const fromNow = (p, w, d, a) => !!a && (dayNo(w, d) >= a - 1 || doneNo(p, w, d) < 0);
+const exOn = (p, w, d, k, ak) => { const v = ticks[swKey(p, w, d, k)]; return v ? v === 1 : fromNow(p, w, d, ticks[alwKey(p, ak || k)]); };
+const setsFor = (p, w, d, nm) => { const v = ticks[swKey(p, w, d, 'sets ' + nm)], a = ticks[alwKey(p, 'sets ' + nm)]; return v ? (v > 1 ? v : 0) : fromNow(p, w, d, Math.floor((a || 0) / 1e6)) ? a % 1e6 : 0; };
+const setsTxt = (v, e, n) => { const lo = Math.floor(v / 100) % 100, hi = v % 100; return (v ? Math.floor(v / 1e4) : n) + ' x ' + (lo ? lo + (hi ? '-' + hi : '') + (e.kind === 'h' ? ' sec' : '') : e.reps.replace(' steps', '')); };
+function extras(p, w, d, day) { // names of the exercises that were added
+  const id = 'ex' + p; if (!BC[id]) { const o = BC[id] = []; for (const k in ticks) { const m = k[0] === p && ticks[k] && k.match(/^[rm](\d+[A-Z][a-z]{2})2099-12-31:swap (?:alw add ([AB])|add) (.+)$/); if (m && LIB[m[3]]) o.push({ on: m[1], ab: m[2], nm: m[3] }); } o.sort((a, b) => a.nm < b.nm ? -1 : 1); }
+  return [...new Set(BC[id].filter((x) => (x.ab ? x.ab === day : x.on === w + d) && exOn(p, w, d, 'add ' + x.nm, 'add ' + day + ' ' + x.nm)).map((x) => x.nm))];
+}
+const slotsOf = (p, w, d, day) => placeOf(p, w, day).map(([slot, m, rot]) => { const al = ticks[alwKey(p, slot)], def = al && al <= POOL[m].L.length ? al - 1 : rot[rotAt(w, day, rot)]; return { slot, m, nm: POOL[m].L[pick(p, w, d, slot, POOL[m].L.length, def).i][0] }; });
+const leftOut = (p, w, d, x) => exOn(p, w, d, 'skip ' + x.slot) && !ticks[p + w + d + dateFor(p, w, d) + ':' + x.nm + '#1'];
 function lifts(p, w, d, day) {
+  const out = slotsOf(p, w, d, day).filter((x) => leftOut(p, w, d, x)).map((x) => x.slot), L = planLifts(p, w, d, day).filter((x) => !out.includes(x.sw.slot));
+  for (const nm of extras(p, w, d, day)) if (!L.some((x) => x.nm === nm)) { const e = LIB[nm]; L.push(liftOf(p, w, d, e, 0)); }
+  return L;
+}
+function liftOf(p, w, d, e, big) {
+  const start = e.num ? startText(p, e) : { b: 'body', bd: 'light band', h: 'body', x: 'your help' }[e.kind];
+  return { ...S(e.nm, (p === 'm' && MCUE[e.nm]) || e.how, [[setsTxt(setsFor(p, w, d, e.nm), e, setsOf(w, big)), (e.kind === 'h' ? 'sets x time' : /steps/.test(e.reps) ? 'sets x steps' : 'sets x reps') + (e.per ? ', ' + e.per : '')], start.push ? start : [start, 'weight'], [e.rest, 'rest']]), lift: 1 };
+}
+function planLifts(p, w, d, day) {
   return placeOf(p, w, day).map(([slot, m, rot]) => {
     const al = ticks[alwKey(p, slot)], def = al && al <= POOL[m].L.length ? al - 1 : rot[rotAt(w, day, rot)], sw = pick(p, w, d, slot, POOL[m].L.length, def, arrowOrder(m, def, p)), e = LIB[POOL[m].L[sw.i][0]];
-    const start = e.num ? startText(p, e) : { b: 'body', bd: 'light band', h: 'body', x: 'your help' }[e.kind];
-    return { ...S(e.nm, (p === 'm' && MCUE[e.nm]) || e.how, [[setsOf(w, POOL[m].big) + ' x ' + e.reps.replace(' steps', ''), (e.kind === 'h' ? 'sets x time' : /steps/.test(e.reps) ? 'sets x steps' : 'sets x reps') + (e.per ? ', ' + e.per : '')], start.push ? start : [start, 'weight'], [e.rest, 'rest']]), lift: 1, sw, slot: slot + '#1' };
+    return { ...liftOf(p, w, d, e, POOL[m].big), sw, slot: slot + '#1' };
   });
 }
 // The light set before the first exercise follows that exercise.
@@ -987,37 +1007,75 @@ const wasDone = (p, w, d) => { const o = doneIdx()[p + w + d] || {}, need = /^[A
 const planDate = (w, d) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + DAYS.indexOf(d));
 // The app opens on what you do today: a day picked with "Do it today", or one with ticks from today.
 const pins = (p) => Object.keys(ticks).filter((k) => (!p || k[0] === p) && k.endsWith(ND + ':today'));
-function home(p) {
+function chosen(p) {
   const wd = (k) => { const m = k.match(/^[rm](\d+)([A-Z][a-z]{2})/); return [+m[1], m[2]]; }, first = (l) => l.map(wd).sort((a, b) => a[0] - b[0] || DAYS.indexOf(a[1]) - DAYS.indexOf(b[1]))[0], o = doneIdx();
-  return first(pins(p).filter((k) => ticks[k] === ymd(dkey))) || first(Object.keys(o).filter((k) => k[0] === p && o[k][dkey])) || [tw, td];
+  return first(pins(p).filter((k) => ticks[k] === ymd(dkey))) || first(Object.keys(o).filter((k) => k[0] === p && o[k][dkey])) || null;
 }
-// Moved to a later day in the Coach chat: the same key with that day. On that day the app opens on it by itself.
-const pinDay = (v) => dnum(new Date(Math.floor(v / 1e4), Math.floor(v / 100) % 100 - 1, v % 100)), movedTo = (p, w, d) => { const v = ticks[p + w + d + ND + ':today'] || 0; return v > ymd(dkey) ? pinDay(v) : -1; };
-const movedIn = (p, n) => n <= todayNo() ? [] : pins(p).filter((k) => ticks[k] > ymd(dkey) && pinDay(ticks[k]) === n).map((k) => { const m = k.match(/^[rm](\d+)([A-Z][a-z]{2})/); return titleOf((p === 'r' ? roman : mariia)(+m[1], m[2]).h); });
-const moveTxt = (p, w, d) => { const n = movedTo(p, w, d), i = movedIn(p, dayNo(w, d)); return n >= 0 ? 'Moved to ' + dateTxt(...dayAt(n)) + '. ' : i.length ? i.join(' + ') + ' is moved to this day. ' : ''; };
+// The calendar shows what is really done (Dec 30, Roman): a workout stands on the day it was done. Its old day is then free (isFree): a rest day, or the workout that had to make room when that one is part of the plan.
+// Inside, every day of the plan stands on exactly one date, so nothing gets lost: a planned workout that ended up in the past undone is offered again (missed). Weights on two days after each other: the second one moves on by a day.
+const pinDay = (v) => dnum(new Date(Math.floor(v / 1e4), Math.floor(v / 100) % 100 - 1, v % 100)), stepsOf = (p, w, d) => dayOf(p, w, d).steps.filter((x) => !x.sec && !x.opt).length;
+const doneNo = (p, w, d) => { const o = doneIdx()[p + w + d] || {}, own = dayNo(w, d), l = Object.keys(o).filter((x) => o[x] >= (isAB(week(w, d, p)) ? 4 : 2)).map((x) => dnum(new Date(dateMs(x)))); return !l.length ? -1 : l.includes(own) ? own : Math.max(...l); };
+function board(p) { // at: date -> day of the plan, pos: the other way round
+  const id = 'pm' + p; if (BC[id]) return BC[id]; const at = {}, pos = {}, seen = {}, taken = {}, M = [], c = chosen(p), A = (n) => n in at ? at[n] : n, Q = (n) => n in pos ? pos[n] : n;
+  if (c) M.push([dayNo(...c), todayNo(), 0]);
+  for (const k in doneIdx()) if (k[0] === p) { const w = +k.slice(1, -3), d = k.slice(-3), n = doneNo(p, w, d); if (n >= 0) M.push([dayNo(w, d), n, isAB(week(w, d, p)) ? 1 : 2]); }
+  for (const k of pins(p)) if (ticks[k] > ymd(dkey)) { const m = k.match(/^[rm](\d+)([A-Z][a-z]{2})/); M.push([dayNo(+m[1], m[2]), pinDay(ticks[k]), 3]); }
+  for (const [P, n] of M.sort((a, b) => a[2] - b[2] || a[1] - b[1] || a[0] - b[0])) { if (seen[P] || taken[n]) continue; seen[P] = taken[n] = 1; const x = A(n), y = Q(P); if (x === P) continue; at[n] = P; pos[P] = n; at[y] = x; pos[x] = y; }
+  const ab = (P) => isAB(week(...dayAt(P), p)), T = todayNo();
+  for (let q = T; q < T + 10; q++) { const x = A(q), y = A(q + 1), b = A(q - 1); if (ab(x) && ab(b) && (q > T || doneNo(p, ...dayAt(b)) === q - 1) && !taken[q] && !taken[q + 1] && !ab(y)) { at[q] = y; pos[y] = q; at[q + 1] = x; pos[x] = q + 1; } }
+  return (BC[id] = { at: A, pos: Q });
+}
+const planAt = (p, n) => dayAt(board(p).at(n)), shownOn = (p, w, d) => board(p).pos(dayNo(w, d));
+const home = (p) => chosen(p) || planAt(p, todayNo());
+const moveTxt = (p, w, d) => shownOn(p, w, d) === dayNo(w, d) ? '' : 'Moved here from ' + dateTxt(w, d) + '. ';
+function isFree(p, n) { // nothing to do on this date any more: its workout was done or moved to another day
+  const x = planAt(p, n), t = doneNo(p, ...x), P = dayNo(...x), c = chosen(p); if (P === n || t === n) return false; if (t >= 0) return !(n === todayNo() && c && c.join() === x.join());
+  if (n === todayNo() ? c && c.join() === x.join() : n > todayNo() && ticks[pinKey(p, ...x)] === ymd(dstr(n))) return false; return n < todayNo() || !planned(week(...x, p));
+}
+const freeTxt = (p, n) => { const o = dayAt(n), m = shownOn(p, ...o), nm = titleOf((p === 'r' ? roman : mariia)(...o).h), rest = !stepsOf(p, ...o); return rest ? '' : nm + (doneNo(p, ...o) === m ? (n < todayNo() ? ' was done on ' : ' is already done, on ') : ' is moved to ') + dateTxt(...dayAt(m)) + '.'; };
+const pinKey = (p, w, d) => p + w + d + ND + ':today';
+function dropPin(p, w, d) { delete ticks[pinKey(p, w, d)]; const own = dayNo(w, d); for (const k of pins(p)) if (ticks[k] > ymd(dkey) && pinDay(ticks[k]) === own) delete ticks[k]; BC = {}; } // and the one that took its place
+function movePlan(p, w, d, n) { // this workout goes to date n, the one that stood there takes its place
+  BC = {}; const from = shownOn(p, w, d), [a, b] = planAt(p, n), X = dayNo(a, b), P = dayNo(w, d); dropPin(p, w, d); if (n !== P || n === todayNo()) ticks[pinKey(p, w, d)] = ymd(dstr(n));
+  if (X !== P) { delete ticks[pinKey(p, a, b)]; if (from !== X && from >= todayNo() && doneNo(p, a, b) < 0 && planned(week(a, b, p))) ticks[pinKey(p, a, b)] = ymd(dstr(from)); } BC = {};
+}
+function pairPins() { // a workout done early without the button: the widget needs to know which one took its place
+  let ch = 0; for (const p of ['r', 'm']) { const c = chosen(p); if (c && doneNo(p, ...c) !== todayNo()) continue; for (let n = todayNo(); n < todayNo() + 7; n++) { const [a, b] = planAt(p, n); if (dayNo(a, b) !== n && !ticks[pinKey(p, a, b)] && doneNo(p, a, b) < 0 && planned(week(a, b, p))) { ticks[pinKey(p, a, b)] = ymd(dstr(n)); ch = 1; BC = {}; } } }
+  if (ch) save();
+}
+const pinsBack = (old) => () => { for (const k of pins()) delete ticks[k]; Object.assign(ticks, old); BC = {}; }, oldPins = () => Object.fromEntries(pins().map((k) => [k, ticks[k]]));
 function doToday(w, d) { // for both of you: you train together
-  const old = {}, v = ymd(dkey);
-  for (const k of pins()) if (ticks[k] <= v || k.slice(1).startsWith(w + d + ND)) { old[k] = ticks[k]; delete ticks[k]; }
-  for (const p of ['r', 'm']) ticks[p + w + d + ND + ':today'] = v;
+  const back = pinsBack(oldPins()), v = ymd(dkey);
+  for (const k of pins()) if (ticks[k] && ticks[k] <= v) { const m = k.match(/^([rm])(\d+)([A-Z][a-z]{2})/); dropPin(m[1], +m[2], m[3]); }
+  for (const p of ['r', 'm']) movePlan(p, w, d, todayNo());
   st.w = w; st.d = d; save(); render(); window.scrollTo(0, 0);
-  toast('Today: ' + titleOf((st.p === 'r' ? roman : mariia)(w, d).h), () => { for (const p of ['r', 'm']) delete ticks[p + w + d + ND + ':today']; Object.assign(ticks, old); save(); render(); });
+  toast('Today: ' + titleOf((st.p === 'r' ? roman : mariia)(w, d).h), () => { back(); save(); render(); });
 }
+const undoneToday = () => { // without the button and today's ticks of this workout: gives them back
+  const pb = pinsBack(oldPins()), old = {}, mine = st.p + st.w + st.d + dkey + ':';
+  for (const k of pins()) if (ticks[k] && ticks[k] <= ymd(dkey)) { const m = k.match(/^([rm])(\d+)([A-Z][a-z]{2})/); dropPin(m[1], +m[2], m[3]); }
+  for (const p of ['r', 'm']) dropPin(p, st.w, st.d);
+  for (const k of Object.keys(ticks)) if (k.startsWith(mine)) { old[k] = ticks[k]; delete ticks[k]; }
+  BC = {}; return () => { pb(); Object.assign(ticks, old); BC = {}; };
+};
+const canBack_ = () => { const back = undoneToday(), y = shownOn(st.p, st.w, st.d) !== todayNo() || isFree(st.p, todayNo()); back(); return y; }; // false = the calendar put it here by itself
 function notToday() { // takes "Do it today" back for both, and today's ticks of this day for the person shown
-  const old = {}, mine = st.p + st.w + st.d + dkey + ':';
-  for (const k of [...pins().filter((k) => ticks[k] <= ymd(dkey)), ...Object.keys(ticks).filter((k) => k.startsWith(mine))]) { old[k] = ticks[k]; delete ticks[k]; }
+  const back = undoneToday();
   goHome(); save(); render();
-  toast('Back to the plan', () => { Object.assign(ticks, old); BC = {}; [st.w, st.d] = home(st.p); save(); render(); });
+  toast('Back to the plan', () => { back(); [st.w, st.d] = home(st.p); save(); render(); });
 }
 // The logo: back to today, on the page that is open.
 const nowDay = () => st.pg === 2 ? [tw, td] : home(st.p);
 function goHome() { setToday(); BC = {}; editing = false; [st.w, st.d] = nowDay(); render(); window.scrollTo(0, 0); }
 // A weights day of the last 6 days that was not done, when today fits: a day off weights before and after.
 function missed(p) {
-  const own = week(tw, td); if (/^[AB]$/.test(own) || home(p).join() !== tw + ',' + td) return null;
+  const c = chosen(p); if (isAB(week(...home(p), p)) || (c && c.join() !== tw + ',' + td)) return null;
   const near = (n) => { const t = new Date(today); t.setDate(t.getDate() + n); const i = Math.round((t - START) / 864e5); return i < 0 ? null : [Math.floor(i / 7) + 1, DAYS[i % 7]]; };
-  const next = near(1); if (next && /^[AB]$/.test(week(...next))) return null;
-  for (const o of Object.values(['r', 'm'].flatMap((q) => q === p ? Object.keys(doneIdx()).filter((k) => k[0] === p && /^[AB]$/.test(week(+k.slice(1, -3), k.slice(-3)))) : []))) { const y = new Date(today); y.setDate(y.getDate() - 1); if ((doneIdx()[o][y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate()] || 0) > 3) return null; }
-  for (let n = 1; n <= 6; n++) { const x = near(-n); if (x && /^[AB]$/.test(week(...x))) return wasDone(p, ...x) ? null : x; }
+  const T = todayNo(), kd = (n) => week(...planAt(p, n), p); let ok = !(isAB(kd(T + 1)) && (isAB(kd(T + 2)) || isAB(kd(T + 3))));
+  if (isAB(doneDays(p)[T - 1] || '')) ok = false;
+  if (ok) for (let n = 1; n <= 6; n++) { const x = near(-n); if (x && isAB(week(...x, p))) { if (!wasDone(p, ...x) && shownOn(p, ...x) < T) return x; break; } }
+  if (doneDays(p)[T] || (planned(kd(T)) && !isFree(p, T))) return null;
+  for (let n = T - 1; n >= Math.floor(T / 7) * 7; n--) { const x = dayAt(n), k = week(...x, p); if (planned(k) && !isAB(k) && doneNo(p, ...x) < 0 && shownOn(p, ...x) < T && !(p === 'r' && gym.visits.some((v) => v.d === dstr(n)) && !doneDays(p)[n])) return x; }
   return null;
 }
 // One day exactly as the card shows it (the app and the widget use the same).
@@ -1253,7 +1311,7 @@ function widgetCards() {
   const w0 = Math.max(1, tw - 1);
   for (const p of ['r', 'm']) for (let w = w0; w < w0 + 12; w++) for (const d of DAYS) {
     const { r0, steps } = dayOf(p, w, d);
-    const mv = w >= tw && w < tw + 3 ? moveTxt(p, w, d).trim() : ''; cards[p].push(JSON.stringify({ w, d, h: titleOf(r0.h), ...(mv ? { mv } : {}), s: steps.filter((x) => !x.sec && !x.opt).map(step), ...(w >= tw && w < tw + 2 ? foodCard(p, w, d) : {}) }));
+    const near = w < tw + 3, mv = near ? moveTxt(p, w, d).trim() : ''; cards[p].push(JSON.stringify({ w, d, h: titleOf(r0.h), ...(near ? { at: shownOn(p, w, d) } : {}), ...(near && wasDone(p, w, d) ? { dn: 1 } : {}), ...(mv ? { mv } : {}), ...(near && isFree(p, shownOn(p, w, d)) ? { fr: freeTxt(p, shownOn(p, w, d)) || 'Rest day.' } : {}), s: steps.filter((x) => !x.sec && !x.opt).map(step), ...(w >= tw && w < tw + 2 ? foodCard(p, w, d) : {}) }));
   }
   let h = 5381; for (const c of [...cards.r, ...cards.m]) for (let i = 0; i < c.length; i++) h = (h * 33 ^ c.charCodeAt(i)) >>> 0;
   return { cards, hash: h.toString(36), from: (w0 - 1) * 7 };
@@ -1404,7 +1462,7 @@ function doneDays(p) {
 }
 function trainDays(p, a, b) { // on = done that day, due = planned and not done on another day of the same week
   const D = doneDays(p), o = [];
-  for (let n = a; n <= b; n++) { const [w, d] = dayAt(n), k = week(w, d, p), t = D[n] ? '' : wasDone(p, w, d), m = t ? dnum(new Date(dateMs(t))) : -1; o.push({ n, d, k: D[n] || k, on: !!D[n], due: !D[n] && planned(k) && !(m >= 0 && Math.floor(m / 7) === w - 1), moved: m >= 0 && Math.floor(m / 7) === w - 1 }); }
+  for (let n = a; n <= b; n++) { const [w, d] = planAt(p, n), k = week(w, d, p), t = D[n] ? '' : wasDone(p, w, d), m = t ? dnum(new Date(dateMs(t))) : -1; o.push({ n, d: DAYS[n % 7], k: D[n] || k, on: !!D[n], due: !D[n] && planned(k) && !(m >= 0 && Math.floor(m / 7) === Math.floor(n / 7)), moved: (m >= 0 && Math.floor(m / 7) === Math.floor(n / 7)) || (!D[n] && isFree(p, n)) }); }
   return o;
 }
 function trainSum(p, a, b, all) { // all = also the days still to come (the running week)
@@ -2366,10 +2424,9 @@ const statHTML = (p) => st.sv === 'f' ? foodStats(p) : progressHTML(p); // [the 
 // ===== One brain (Dec 30, 2026): training, food, sleep, steps and weight know about each other =====
 const TDAY0 = 10, SHARE = 150; // from Dec 31: a weights day gets 150 kcal more, the rest days give it back, so the week stays the same
 function kindOf(p, n) { // what the day really is: w weights, c cardio, r rest, m missed. A workout done or moved to another day counts there.
-  const id = 'kd' + p + n; if (BC[id]) return BC[id]; const [w, d] = dayAt(n), D = doneDays(p)[n], t = todayNo(); let k = week(w, d, p), v = '';
+  const id = 'kd' + p + n; if (BC[id]) return BC[id]; const [w, d] = planAt(p, n), D = doneDays(p)[n], t = todayNo(), k = week(w, d, p); let v = '';
   if (D) v = isAB(D) ? 'w' : 'c';
-  else if (n === t && home(p).join() !== w + ',' + d) k = week(...home(p), p);
-  else if (planned(k) && wasDone(p, w, d)) v = 'r';
+  else if (isFree(p, n) || (planned(k) && wasDone(p, w, d))) v = 'r';
   if (!v) v = n < t && planned(k) ? (p === 'r' && gym.visits.some((x) => x.d === dstr(n)) ? 'c' : 'm') : isAB(k) ? 'w' : planned(k) ? 'c' : 'r';
   return (BC[id] = v);
 }
@@ -2460,27 +2517,30 @@ function coachDo(x) { // one row -> the answer. A wish that can't be done throws
     if (/^(every week|always|every)$/i.test(C(x.day))) {
       for (const p of W) { let hit = 0;
         for (const ab of 'AB') { const L = placeOf(p, tw + 1, ab).map(([slot, m, rot]) => { const a = ticks[alwKey(p, slot)]; return { slot, m, def: rot[0], nm: POOL[m].L[a ? a - 1 : rot[0]][0] }; }), s = L.find((y) => same(y.nm, from)) || L.find((y) => same(y.slot, from)); if (!s || hit) continue; hit = 1; fits(s.m);
-          if (T && L.some((y) => y !== s && y.nm === T.nm)) no(T.nm + ' is already in Weights ' + ab); put.push([alwKey(p, s.slot), T && T.i !== s.def ? T.i + 1 : 0]); out.push(who(p) + ', Weights ' + ab + ' every week: ' + (T ? T.nm : POOL[s.m].L[s.def][0])); }
+          if (T && L.some((y) => y !== s && y.nm === T.nm)) no(T.nm + ' is already in Weights ' + ab); if (T && ticks[alwKey(p, 'add ' + ab + ' ' + T.nm)]) no(T.nm + ' is already in Weights ' + ab); put.push([alwKey(p, s.slot), T && T.i !== s.def ? T.i + 1 : 0], [alwKey(p, 'skip ' + s.slot), 0]); out.push(who(p) + ', Weights ' + ab + ' every week: ' + (T ? T.nm : POOL[s.m].L[s.def][0])); }
         if (!hit) no('"' + from + '" is not in the weights plan of ' + who(p)); }
     } else {
-      const n = day(x.day), [w, d] = dayAt(n); if (n < t0 && movedTo(W[0], w, d) < 0 && !pinned(W[0], w, d)) no('that day is over');
-      for (const p of W) { const D = dayOf(p, w, d), L = D.steps.filter((s) => s.lift && s.sw), s = L.find((y) => same(y.nm, from) || same(LIB[y.sw.slot] && POOL[LIB[y.sw.slot].m].L[y.sw.i][0], from)) || L.find((y) => same(y.sw.slot, from));
-        if (!L.length) no(txt(n) + ' has no weights for ' + who(p)); if (!s) no('"' + from + '" is not in the workout of ' + txt(n) + '. In it: ' + L.map((y) => y.nm).join(', '));
-        const m = LIB[s.sw.slot].m; fits(m); if (ticks[D.key + s.id]) no(s.nm + ' is already done'); if (T && L.some((y) => y !== s && POOL[LIB[y.sw.slot].m].L[y.sw.i][0] === T.nm)) no(T.nm + ' is already in this workout');
-        put.push([swKey(p, w, d, s.sw.slot), T ? T.i + 1 : 0]); out.push(who(p) + ', ' + txt(n) + ': ' + (T ? T.nm : 'as planned')); }
+      const n = day(x.day); if (n < t0) no('that day is over');
+      for (const p of W) { const [w, d] = planAt(p, n), D = dayOf(p, w, d), L = D.steps.filter((s) => s.lift && s.sw), gone = isAB(D.r0.k) ? slotsOf(p, w, d, D.r0.k).filter((y) => leftOut(p, w, d, y)).map((y) => ({ nm: y.nm, id: y.nm + '#1', sw: { slot: y.slot, i: LIB[y.nm].i } })) : [], s = [...L, ...gone].find((y) => same(y.nm, from) || same(LIB[y.sw.slot] && POOL[LIB[y.sw.slot].m].L[y.sw.i][0], from)) || L.find((y) => same(y.sw.slot, from));
+        if (!L.length) no(txt(n) + ' has no weights for ' + who(p)); if (!s && D.steps.some((y) => y.lift && same(y.nm, from))) no(from + ' was added. Use Skip exercise for it and Add exercise for the other one'); if (!s) no('"' + from + '" is not in the workout of ' + txt(n) + '. In it: ' + L.map((y) => y.nm).join(', '));
+        const m = LIB[s.sw.slot].m; fits(m); if (ticks[D.key + s.id]) no(s.nm + ' is already done'); if (T && L.some((y) => y !== s && POOL[LIB[y.sw.slot].m].L[y.sw.i][0] === T.nm)) no(T.nm + ' is already in this workout'); if (T && D.steps.some((y) => y.lift && !y.sw && y.id === T.nm + '#1')) no(T.nm + ' is already in this workout');
+        put.push([swKey(p, w, d, s.sw.slot), T ? T.i + 1 : 0], ...(gone.includes(s) ? [[swKey(p, w, d, 'skip ' + s.sw.slot), ticks[alwKey(p, 'skip ' + s.sw.slot)] ? 2 : 0]] : [])); out.push(who(p) + ', ' + txt(n) + ': ' + (T ? T.nm : 'as planned')); }
     }
     for (const [k, v] of put) if (v) ticks[k] = v; else delete ticks[k]; save(); return out.join('; ');
   }
+  if (what === 'skip exercise' || what === 'add exercise' || what === 'sets') return coachPlan(what, W, C(x.day), from, to, { back, no, day, txt, exOf, same });
   if (what === 'exercise weight') {
     const e = exOf(from) || no('there is no exercise "' + from + '"'); if (!e.num) no(e.nm + ' has no weight'); const p = one(); let [v, u] = num(to); if (/^kg/.test(u)) v = v * 2.20462; v = Math.round(v * 2) / 2; if (!(v >= 1 && v <= 1000)) no('the weight must look like 25 lb');
     const was = brain(p, ymd(dkey) + 1).now(e.nm); if (was && v > was * 1.25 + 10) no('from ' + was + ' to ' + v + ' lb is too big a jump, go up in small steps'); setWeight(p, e.nm, v); return who(p) + ': ' + e.nm + ' ' + lbText(e, v);
   }
   if (what === 'move workout') {
-    const n = day(x.day), [w, d] = dayAt(n), k = week(w, d, 'r'), old = () => { for (const p of 'rm') delete ticks[p + w + d + ND + ':today']; }; if (!/^(A|B|run|walk|fri)$/.test(k)) no('there is no workout on ' + txt(n)); if (back) { old(); save(); return titleOf(roman(w, d).h) + ' is back on ' + txt(n); }
-    const t = day(to); if (t < t0) no('the new day is over'); if (Math.abs(t - n) > 6) no('move it by 6 days at most'); if (wasDone('r', w, d) || wasDone('m', w, d)) no('that workout is already done');
-    const pinAB = pins('r').filter((y) => !y.slice(1).startsWith(w + d + ND)).map((y) => [pinDay(ticks[y]), y.match(/^r(\d+)([A-Z][a-z]{2})/)]).filter(([, y]) => isAB(week(+y[1], y[2], 'r'))).map((y) => y[0]);
-    if (isAB(k)) for (const q of [t - 1, t, t + 1]) { if (q < 0 || q === n) continue; const [a, b] = dayAt(q); if (isAB(doneDays('r')[q] || doneDays('m')[q] || '') || pinAB.includes(q) || (q >= t0 && isAB(week(a, b, 'r')) && !wasDone('r', a, b) && movedTo('r', a, b) < 0)) no('weights need a day between them, and there are weights on ' + txt(q)); }
-    for (const p of 'rm') ticks[p + w + d + ND + ':today'] = ymd(dstr(t)); save(); return titleOf(roman(w, d).h) + ' for both: ' + txt(n) + ' → ' + txt(t);
+    const n = day(x.day), [w, d] = planAt('r', n), k = isFree('r', n) ? '' : week(w, d, 'r'), nm = titleOf(roman(w, d).h), done = wasDone('r', w, d) || wasDone('m', w, d); if (!/^(A|B|run|walk|fri)$/.test(k)) no('there is no workout on ' + txt(n)); if (done) no('that workout is already done');
+    if (back) { for (const p of 'rm') dropPin(p, w, d); save(); return nm + ' is back on ' + txt(dayNo(w, d)); }
+    const t = day(to), undo = pinsBack(oldPins()), was = {}; for (let q = t0; q < t0 + 15; q++) was[q] = shownOn('r', ...dayAt(q)); if (t < t0) no('the new day is over'); if (t === n) no('it already stands on ' + txt(t)); if (Math.abs(t - n) > 6) no('move it by 6 days at most');
+    for (const p of 'rm') if (doneNo(p, ...planAt(p, t)) >= 0) no('a workout is already done on ' + txt(t));
+    for (const p of 'rm') movePlan(p, w, d, t);
+    for (const p of 'rm') for (let q = Math.max(0, Math.min(n, t) - 1); q <= Math.max(n, t); q++) if (isAB(week(...planAt(p, q), p)) && isAB(week(...planAt(p, q + 1), p))) { undo(); no('weights need a day between them, and then there would be weights on ' + txt(q) + ' and ' + txt(q + 1)); }
+    save(); return nm + ' for both: ' + txt(n) + ' → ' + txt(t) + Object.keys(was).filter((q) => +q !== dayNo(w, d) && planned(week(...dayAt(+q), 'r')) && shownOn('r', ...dayAt(+q)) !== was[q]).map((q) => ', ' + titleOf(roman(...dayAt(+q)).h) + ' → ' + txt(shownOn('r', ...dayAt(+q)))).join('');
   }
   if (what === 'meal') {
     const n = day(x.day), [w, d] = dayAt(n), m = meal(from), nm = to.replace(/ \(\d+ min\)$/, ''); if (n < t0) no('that day is over, use Ate for what was eaten'); if (m === '-') no('use Ate for something extra');
@@ -2501,6 +2561,46 @@ function coachDo(x) { // one row -> the answer. A wish that can't be done throws
   if (what === 'calorie target') { const p = one(), [v] = num(to), k = Math.round(v / 10) * 10; if (!target(p)) no('set the first target in the app'); if (!(k >= lowOf(p))) no('the lowest safe number is ' + n0(lowOf(p)) + ' kcal'); if (k > 4500) no('that is too much'); foodSet(() => { ticks[tKey(p, 'kcal')] = k; ticks[tKey(p, 'at')] = Math.max(1, t0); }); return who(p) + ': ' + n0(k) + ' kcal a day'; }
   return no('What must be one of the words in the tab Coach guide');
 }
+function coachPlan(what, W, when, from, to, { back, no, day, txt, exOf, same }) { // leave out, add, other sets: one day or every week. All or nothing.
+  const always = /^(every week|always|every)$/i.test(when), t0 = todayNo(), n = always ? 0 : day(when), old = {}, out = []; let was = '';
+  const put = (k, v) => { if (!(k in old)) old[k] = ticks[k]; if (v) ticks[k] = v; else delete ticks[k]; BC = {}; };
+  const undo = () => { for (const k in old) if (old[k] === undefined) delete ticks[k]; else ticks[k] = old[k]; if (was) { edits = JSON.parse(was); saveEd(); } BC = {}; };
+  if (!always && n < t0) no('that day is over');
+  const T = what === 'add exercise' ? exOf(to) || no('there is no exercise "' + to + '", take the exact name from the tab Choices') : null; let v = 0;
+  if (what === 'sets' && !back) { const m = to.match(/^(\d+)(?:\s*sets?)?(?:\s*(?:x|×|of)\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*(?:reps?|sec|seconds|s)?)?$/i); if (!m) no('write it like: 3 or 3 x 10 or 3 x 10-12'); if (+m[1] < 1 || +m[1] > 5) no('1 to 5 sets'); if (m[2] && (+m[2] < 3 || +m[2] > 90)) no('that number of reps can\'t be right'); if (m[3] && !(+m[3] > +m[2] && +m[3] <= 90)) no('write it like: 3 x 10-12'); v = +m[1] * 1e4 + (+m[2] || 0) * 100 + (+m[3] || 0); }
+  const okReps = (e) => { const lo = Math.floor(v / 100) % 100, hi = v % 100 || lo; if (lo && e.kind === 'h' && lo < 10) no(e.nm + ' is held for seconds, for example 2 x 30'); if (lo && e.kind !== 'h' && hi > 30) no('30 reps at most'); };
+  try {
+    for (const p of W) {
+      const days = []; // [w, d, A or B, words for the answer]
+      if (always) { for (const ab of 'AB') { let q = t0; while (q < t0 + 21 && !(week(...dayAt(q), p) === ab && doneNo(p, ...dayAt(q)) < 0)) q++; days.push([...dayAt(q), ab, who(p) + ', Weights ' + ab + ' every week']); } }
+      else { const [w, d] = planAt(p, n), k = week(w, d, p); if (!isAB(k) || isFree(p, n)) no(txt(n) + ' has no weights for ' + who(p)); days.push([w, d, k, who(p) + ', ' + txt(n)]); }
+      let hit = 0; const all = [];
+      for (const [w, d, ab, say] of days) {
+        const D = dayOf(p, w, d), L = D.steps.filter((y) => y.lift), shown = L.find((y) => same(y.nm, from)), nm = shown ? shown.id.replace(/#\d+$/, '') : from, names = () => dayOf(p, w, d).steps.filter((y) => y.lift).length, key = (s) => always ? alwKey(p, s) : swKey(p, w, d, s), slot = slotsOf(p, w, d, ab).find((y) => same(y.nm, T ? T.nm : nm)); all.push(...L.map((y) => y.nm));
+        if (T) {
+          if (always && !/^(weights )?[ab]$/i.test(from)) no('for every week write in From: Weights A or Weights B'); if (always && from.slice(-1).toUpperCase() !== ab) continue; hit = 1;
+          if (slot && leftOut(p, w, d, slot)) { put(key('skip ' + slot.slot), !always && ticks[alwKey(p, 'skip ' + slot.slot)] ? 2 : 0); out.push(say + ': ' + T.nm + ' is back'); continue; }
+          if (slot || L.some((y) => y.id === T.nm + '#1')) no(T.nm + ' is already in it'); if (extras(p, w, d, ab).length >= 3) no('3 extra exercises at most');
+          if (always) put(alwKey(p, 'add ' + ab + ' ' + T.nm), t0 + 1); else put(swKey(p, w, d, 'add ' + T.nm), ticks[alwKey(p, 'add ' + ab + ' ' + T.nm)] ? 0 : 1); out.push(say + ': ' + T.nm + ' added'); continue;
+        }
+        if (what === 'skip exercise') {
+          const ex = always ? 'add ' + ab + ' ' + nm : 'add ' + nm, real = (exOf(nm) || {}).nm, added = real && !slot && (always ? ticks[alwKey(p, 'add ' + ab + ' ' + real)] : extras(p, w, d, ab).includes(real)); if (!slot && !added) continue; hit = 1; const off = slot && (always ? ticks[alwKey(p, 'skip ' + slot.slot)] : exOn(p, w, d, 'skip ' + slot.slot));
+          if (back) { if (!off) no(nm + ' is not left out'); put(key('skip ' + slot.slot), !always && ticks[alwKey(p, 'skip ' + slot.slot)] ? 2 : 0); out.push(say + ': ' + slot.nm + ' is back'); continue; }
+          if (!always && ticks[D.key + (slot ? slot.nm : real) + '#1']) no(nm + ' is already done'); if (off) no(slot.nm + ' is already left out');
+          if (slot) put(key('skip ' + slot.slot), always ? t0 + 1 : 1); else if (always) put(alwKey(p, 'add ' + ab + ' ' + real), 0); else put(swKey(p, w, d, 'add ' + real), ticks[alwKey(p, 'add ' + ab + ' ' + real)] ? 2 : 0);
+          if (names() < 3) no('at least 3 exercises have to stay. Use Move workout, or rest that day'); out.push(say + ': without ' + (slot ? slot.nm : real)); continue;
+        }
+        const s = shown || L.find((y) => same(y.id.replace(/#\d+$/, ''), nm)); if (!s) continue; hit = 1; const e = LIB[s.id.replace(/#\d+$/, '')]; if (!e) no(from + ' has no sets'); if (!back) okReps(e); if (!always && ticks[D.key + s.id]) no(s.nm + ' is already done');
+        put(key('sets ' + e.nm), back ? (!always && ticks[alwKey(p, 'sets ' + e.nm)] ? 1 : 0) : (always ? (t0 + 1) * 1e6 : 0) + v); const now = () => dayOf(p, w, d).steps.find((y) => y.id === s.id).big[0][0], fits = () => back || (always && ticks[swKey(p, w, d, 'sets ' + e.nm)]) || (Math.floor(v / 100) % 100 ? now() === setsTxt(v, e, 0) : now().startsWith(Math.floor(v / 1e4) + ' x '));
+        if (!fits()) { // sets that were typed by hand with the pencil win over the plan: the newest wish counts
+          const h = ((edits[D.dk] || {}).ed || {})[s.id]; if (!always || !h) no('the sets of ' + s.nm + ' were typed by hand in the app. Write it with "every week"'); was = was || JSON.stringify(edits); if (h.bigd) delete h.bigd[0]; else delete h.big; tidy(); saveEd(); if (!fits()) no('the sets of ' + s.nm + ' were typed by hand in the app, change them there'); }
+        out.push(say + ': ' + s.nm + ' ' + now());
+      }
+      if (!hit) no('"' + from + '" is not in ' + (always ? 'the weights plan of ' + who(p) : 'the workout of ' + txt(n)) + '. In it: ' + all.join(', '));
+    }
+  } catch (e) { undo(); throw e; }
+  save(); return out.join('; ');
+}
 function coachRun(L) { // [{id, t, who, day, what, from, to}] -> [[id, answer]]. An answer that got lost on the way is sent again, the change is not made twice.
   const out = []; let ok = 0, bad = 0;
   for (const x of L.slice(0, 30)) { if (!x || !x.id) continue; let a = coachSeen[x.id]; if (!a) { try { a = 'Done. ' + coachDo(x); ok++; } catch (e) { a = 'Not possible: ' + String(e && e.message || e).slice(0, 300); bad++; } coachSeen[x.id] = a; } out.push([x.id, a]); }
@@ -2511,8 +2611,8 @@ function coachRun(L) { // [{id, t, who, day, what, from, to}] -> [[id, answer]].
 function logData() {
   const t = todayNo(), from = Math.max(0, t - 45), o = { from, r: [], m: [] }, NM = (k, p, n) => isAB(k) ? 'Weights ' + k : k === 'walk' ? (p === 'r' && n > 6 ? 'Easy run' : 'Easy walk') : planned(k) ? (p === 'r' ? 'Run' : 'Incline walk') : 'Rest';
   for (const p of ['r', 'm']) { const W = {}; for (const [n, kg] of weights(p)) W[n] = kg;
-    for (let n = from; n <= t; n++) { const [w, d] = dayAt(n), D = doneDays(p)[n], k = n === t && !D ? week(...home(p), p) : week(w, d, p), a = ate(p, w, d), x = kindOf(p, n), r = Math.round;
-      o[p].push([D ? NM(D, p, n) : x === 'r' && planned(k) ? 'Rest' : x === 'r' && k === 'walk' && n < t ? 'Rest' : NM(k, p, n), D ? 'Yes' : x === 'm' ? 'Missed' : '', r(a.k), a.k || n === t ? tday(p, w, d) : 0, r(a.p), r(a.c), r(a.f), W[n] || 0]); } }
+    for (let n = from; n <= t; n++) { const [w, d] = dayAt(n), D = doneDays(p)[n], k = week(...planAt(p, n), p), a = ate(p, w, d), x = kindOf(p, n), r = Math.round;
+      o[p].push([D ? NM(D, p, n) : x === 'r' && (planned(k) || isFree(p, n)) ? 'Rest' : x === 'r' && k === 'walk' && n < t ? 'Rest' : NM(k, p, n), D ? 'Yes' : x === 'm' ? 'Missed' : '', r(a.k), a.k || n === t ? tday(p, w, d) : 0, r(a.p), r(a.c), r(a.f), W[n] || 0]); } }
   return { log: o, hash: advSig(JSON.stringify(o)) };
 }
 // ---- the other half for the AI advice, only percents
@@ -2560,7 +2660,7 @@ function stepHTML(x, i, key, nowI) {
   return head + '<div class="big n' + x.big.length + '">' + x.big.map((b, n) => { const t = n === 1 && x.lb ? 'button' : 'div'; return '<' + t + (t === 'button' ? ' type="button" class="wt" data-wt="' + i + '" aria-label="Change the weight, ' + esc(b[0]) + '"' : '') + '>' + esc(b[0]) + (b[1] ? '<small>' + esc(b[1]) + '</small>' : '') + '</' + t + '>'; }).join('') + '</div></div>';
 }
 function nextDay(p, w, d) { // the next day with a workout
-  for (let i = 1; i < 9; i++) { const n = dayNo(w, d) + i, [a, b] = dayAt(n), r = dayOf(p, a, b), c = r.steps.filter((x) => !x.sec && !x.opt).length; if (c) return { w: a, d: b, c, l: r.steps.filter((x) => !x.sec && !x.opt), h: titleOf(r.r0.h), t: n === todayNo() + 1 ? 'Tomorrow' : dateTxt(a, b) }; }
+  for (let i = 1; i < 9; i++) { const n = shownOn(p, w, d) + i, [a, b] = planAt(p, n), r = dayOf(p, a, b), c = isFree(p, n) ? 0 : r.steps.filter((x) => !x.sec && !x.opt).length; if (c) return { w: a, d: b, c, l: r.steps.filter((x) => !x.sec && !x.opt), h: titleOf(r.r0.h), t: n === todayNo() + 1 ? 'Tomorrow' : dateTxt(...dayAt(n)) }; }
 }
 const dateOf = (w, i) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + i).getDate();
 // Dec 27: one arrow goes round Gym, Meals, Stats. A swipe to the right goes back, one step at a time.
@@ -2576,25 +2676,29 @@ function goBack() { // an open edit, then another day, then the page before
 }
 function render() {
   document.querySelectorAll('#who button').forEach((b) => b.classList.toggle('on', b.dataset.p === st.p));
-  $('days').innerHTML = DAYS.map((d, i) => '<button data-d="' + d + '" class="' + (st.d === d ? 'on ' : '') + (td === d && tw === st.w ? 'today' : '') + '">' + dateOf(st.w, i) + '<small>' + d + '</small></button>').join('');
+  const no = st.pg ? dayNo(st.w, st.d) : shownOn(st.p, st.w, st.d), [rw, rd] = dayAt(no); // the date on the calendar
+  $('days').innerHTML = DAYS.map((d, i) => '<button data-d="' + d + '" class="' + (rd === d ? 'on ' : '') + (td === d && tw === rw ? 'today' : '') + '">' + dateOf(rw, i) + '<small>' + d + '</small></button>').join('');
   $('days').hidden = st.pg === 1; const [nm, ic] = PAGES[st.pg], nx = PAGES[NEXT[st.pg]][0]; if ($('home').dataset.n !== nm) { $('home').dataset.n = nm; $('home').innerHTML = ic + '<span><b>' + nm + '</b><small id="when"></small></span>'; $('home').setAttribute('aria-label', nm + ', back to today'); $('nxt').setAttribute('aria-label', 'Next page: ' + nx); $('nxt').title = nx; document.title = nm; }
   $('when').textContent = today.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace('.', '') + ' · Week ' + tw;
   if ($('help').dataset.pg !== '' + st.pg) { $('help').dataset.pg = st.pg; $('help').innerHTML = [gymHelp, statHelp, foodHelp][st.pg](); $('gtk').hidden = st.pg === 1; $('app').hidden = st.pg !== 0; } gtkShow(); // each page has its own help
   const [page, side] = st.pg === 2 ? foodHTML() : st.pg ? statHTML(st.p) : ['', '']; $('side').hidden = !side; $('side').innerHTML = side;
   if (st.pg) { $('out').innerHTML = page; $('out').dataset.key = ''; return; }
-  const isToday = st.w === tw && st.d === td;
-  const { r0, dk, date, key, steps } = dayOf(st.p, st.w, st.d), now = date === dkey, pin = pinned(st.p, st.w, st.d);
+  const isToday = no === todayNo(), moved = no !== dayNo(st.w, st.d);
+  const free = isFree(st.p, no), X_ = dayOf(st.p, st.w, st.d), { r0, dk, date, key, steps } = free ? { ...X_, r0: { ...X_.r0, h: 'Rest day', s: freeTxt(st.p, no) || 'Nothing planned.', steps: [] }, steps: [] } : X_, now = date === dkey, pin = pinned(st.p, st.w, st.d);
   const r = { ...r0, steps }; cur = { dk, date, h0: r0.h, steps: r.steps, base: withIds(r0.steps), baseDay: applyAll(r0.steps) };
   const all = r.steps.map((x, i) => x.sec ? -1 : i).filter((i) => i >= 0);
   const real = all.filter((i) => !r.steps[i].opt); // optional lunch doesn't count in the progress bar
   const tk = (i) => ticks[key + r.steps[i].id];
   const doneN = real.filter((i) => tk(i)).length;
-  const nowI = real.find((i) => !tk(i)), soon = !real.length && !editing && planDate(st.w, st.d) >= today ? nextDay(st.p, st.w, st.d) : null; // a rest day shows what comes next
-    let h = '<div class="hero gh"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + planDate(st.w, st.d).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') + ' · Week ' + st.w + (pin || (isToday && now) ? ' · Today' : now ? '' : ' · Done ' + dayTxt(date)) + '</div><h2>' + esc(titleOf(r.h)) + '</h2><p>' + esc((editing ? '' : moveTxt(st.p, st.w, st.d)) + r.s) + '</p>' +
-    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + (editing ? '<button class="edbtn on" id="edbtn">✓ Done editing</button>' : '<button class="hgear pn" id="edbtn" aria-label="Edit this day" title="Edit this day">' + PEN + '</button>') + (soon ? '<button class="nxd" data-nd="' + soon.w + ',' + soon.d + '"><small>' + soon.t + '</small><b>' + esc(soon.h) + '</b></button>' : '') + (!editing && real.length && !pin && !(isToday && now) && !(now && doneN) ? '<button class="edbtn go" id="gobtn">▶&#xFE0E; ' + (now ? 'Do it today' : 'Do it again today') + '</button>' : '') + (!editing && !isToday && (pin || (now && all.some(tk))) ? '<button class="edbtn" id="nobtn">↩&#xFE0E; Not today</button>' : '') + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
-  if (!editing) h += dayStrip(st.p, st.w, st.d) + Roast.html();
-  const ms = isToday && !editing ? missed(st.p) : null;
+  const nowI = real.find((i) => !tk(i)), soon = !real.length && !editing && no >= todayNo() ? nextDay(st.p, st.w, st.d) : null; // a rest day shows what comes next
+    let h = '<div class="hero gh"><div class="eyebrow">' + (st.p === 'r' ? 'Roman' : 'Mariia') + ' · ' + dday(no).toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') + ' · Week ' + rw + (pin || (isToday && now) ? ' · Today' : now ? '' : ' · Done ' + dayTxt(date)) + '</div><h2>' + esc(titleOf(r.h)) + '</h2><p>' + esc((editing || free ? '' : moveTxt(st.p, st.w, st.d)) + r.s) + '</p>' +
+    (real.length && !editing ? '<div class="prog"><b>' + doneN + '<span> / ' + real.length + '</span></b><div class="bar"><i style="width:' + Math.round(doneN / real.length * 100) + '%"></i></div></div>' : '') + (editing ? '<button class="edbtn on" id="edbtn">✓ Done editing</button>' : '<button class="hgear pn" id="edbtn" aria-label="Edit this day" title="Edit this day"' + (free ? ' hidden' : '') + '>' + PEN + '</button>') + (soon ? '<button class="nxd" data-nd="' + soon.w + ',' + soon.d + '"><small>' + soon.t + '</small><b>' + esc(soon.h) + '</b></button>' : '') + (!editing && real.length && !pin && !(isToday && now) && !(now && doneN) ? '<button class="edbtn go" id="gobtn">▶&#xFE0E; ' + (now ? 'Do it today' : 'Do it again today') + '</button>' : '') + (!editing && isToday && moved && !free && now && canBack_() ? '<button class="edbtn" id="nobtn">↩&#xFE0E; Not today</button>' : '') + (editing ? '<button class="edbtn" id="hbtn">✎ Rename title</button>' : '') + '</div>';
+  if (!editing) h += dayStrip(st.p, rw, rd) + Roast.html();
+  const ms = isToday && !editing ? missed(st.p) : null, xt = free && !ms && isToday && doneNo(st.p, st.w, st.d) < 0 && X_.steps.some((x) => !x.sec && !x.opt);
+  if (xt) h += '<div class="note"><span>＋</span><span>Feel like moving? <b>' + esc(titleOf(X_.r0.h)) + '</b> as an extra.<br><button class="edbtn go" data-go="' + st.w + ',' + st.d + '">▶&#xFE0E; Do it today</button></span></div>';
   if (ms) h += '<div class="note"><span>↺</span><span><b>' + esc(titleOf((st.p === 'r' ? roman : mariia)(...ms).h)) + '</b> from ' + ms[1] + ' is not done.<br><button class="edbtn go" data-go="' + ms.join() + '">▶&#xFE0E; Do it today</button></span></div>';
+  const lo = free || editing || !isAB(r0.k) || no < todayNo() || doneNo(st.p, st.w, st.d) >= 0 ? [] : slotsOf(st.p, st.w, st.d, r0.k).filter((x) => ticks[swKey(st.p, st.w, st.d, 'skip ' + x.slot)] === 1 && leftOut(st.p, st.w, st.d, x));
+  if (lo.length) h += '<div class="note"><span>−</span><span>Left out this time: <b>' + lo.map((x) => esc(x.nm)).join(', ') + '</b><br><button class="edbtn" data-unskip="1">Put back</button></span></div>';
   if (editing) h += '<div class="edtools"><p>Changes count for every ' + (titleOf(KN[r0.k] || '') || (r0.k === 'FriRest' ? 'Friday rest day' : st.d)) + ' for ' + (st.p === 'r' ? 'Roman' : 'Mariia') + ', all weeks. A new name shows everywhere, for both of you.</p><button data-t="add">+ Exercise</button><button data-t="addt">+ Treadmill</button>' + (edits[dk] ? '<button data-t="reset">Undo all changes</button>' : '') + (edits['*'] ? '<button data-t="resetall">Undo names + every-day</button>' : '') + '</div>';
   if (st.p === 'r' && r.steps.some(isRun) && (editing || !real.length || doneN < real.length)) h += '<div class="note"><span>⚡</span><span>The treadmill shows <b>mph</b>. Use the big lime number. ' + (r0.k === 'fri' && fast(st.w) ? 'Heart rate over 170: walk until it is under 150.' : 'Heart rate over 155: slow down 0.3 mph or walk 1 min.') + '</span></div>';
   const wt = st.p === 'r' && !editing && pulseOn(date); if (wt && (all.some((i) => tk(i) > 1) || (isToday && now))) h += watchHTML(wt, { r0, key, steps: r.steps }, st.w) + '<div class="sec">Exercises</div>';
@@ -2636,6 +2740,7 @@ const gymHelp = () => `
 <details><summary>How the week works · both</summary><div><ul>
 <li><b>Mon + Thu: weights together.</b> The same order, your own weights. Two full rest days from weights between Mon and Thu, three before Mon.</li>
 <li><b>Tue: cardio together.</b> Roman runs, Mariia walks on an incline next to him. Then the same core.</li>
+<li><b>Another day than planned?</b> Open that workout and tap "Do it today". It then stands on the day you do it, and its old day is free. Something still open shows up again on a free day of the week, also Saturday and Sunday. Weights on Sunday? Then Monday is the run and Tuesday Weights A.</li>
 <li><b>Wed: optional.</b> Roman a short easy run, Mariia an easy walk. Tired? Skip this one first.</li>
 <li><b>Fri: cardio.</b> Roman runs from week 2, Mariia joins from week 5.</li>
 ${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>' : ''}
@@ -2730,13 +2835,13 @@ function toast(msg, undo, label) { // over an open window it has to be inside of
 }
 
 // ---- events
-$('who').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.p = b.dataset.p; save(); render(); } });
+$('who').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { const n = st.pg ? 0 : shownOn(st.p, st.w, st.d); st.p = b.dataset.p; if (!st.pg) [st.w, st.d] = planAt(st.p, n); save(); render(); } });
 $('nxt').addEventListener('click', () => goPg(NEXT[st.pg]));
 $('home').addEventListener('click', goHome);
 // Swipe the dates = another week, as often as you like. Mac: drag, two fingers on the trackpad, or the arrow keys.
 function goWeek(n) {
-  const w = st.w + n, el = $('days'); if (w < 1 || w > 520) return;
-  st.w = w; if (st.pg !== 2) st.pg = 0; editing = false; render();
+  const o = st.pg ? dayNo(st.w, st.d) : shownOn(st.p, st.w, st.d), x = o + n * 7, el = $('days'); if (x < 0 || x >= 3640) return;
+  [st.w, st.d] = st.pg ? dayAt(x) : planAt(st.p, x); if (st.pg !== 2) st.pg = 0; editing = false; render();
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (const b of el.children) b.animate([{ transform: 'translateX(' + n * 70 + 'px)', opacity: .1 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'ease-out' });
 }
 let swiped = 0;
@@ -2750,7 +2855,7 @@ let swiped = 0;
   el.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const t = Date.now(); if (t - wt < 450) return; wx += e.deltaX; if (Math.abs(wx) > 50) { goWeek(wx > 0 ? 1 : -1); wx = 0; wt = t; } }, { passive: false });
   el.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!n) return; e.preventDefault(); goWeek(n); const b = el.querySelector('.on'); if (b) b.focus({ preventScroll: true }); });
 })();
-$('days').addEventListener('click', (e) => { if (Date.now() - swiped < 350) return; const b = e.target.closest('button'); if (b) { st.d = b.dataset.d; if (st.pg !== 2) st.pg = 0; render(); } });
+$('days').addEventListener('click', (e) => { if (Date.now() - swiped < 350) return; const b = e.target.closest('button'); if (b) { if (st.pg === 2) st.d = b.dataset.d; else { const n = dayNo(dayAt(shownOn(st.p, st.w, st.d))[0], b.dataset.d); st.pg = 0; [st.w, st.d] = planAt(st.p, n); } render(); } });
 let lastTap = { k: '', t: 0 };
 const tog = (e) => {
   const s = e.target.closest('.step'); if (!s || e.target.closest('a')) return;
@@ -2775,6 +2880,7 @@ const outClick = (e) => {
   if (e.target.closest('#gobtn')) { doToday(st.w, st.d); return; }
   const no = e.target.closest('#nobtn');
   if (no) { const n = cur.steps.filter((x) => !x.sec && ticks[$('out').dataset.key + x.id]).length; if (n) confirm2(no, 'Sure? Removes ' + n + (n > 1 ? ' ticks' : ' tick'), notToday); else notToday(); return; }
+  if (e.target.closest('[data-unskip]')) { const { p, w, d } = st, old = {}; for (const [slot] of placeOf(p, w, week(w, d, p))) { const k = swKey(p, w, d, 'skip ' + slot); if (ticks[k] !== 1) continue; old[k] = 1; if (ticks[alwKey(p, 'skip ' + slot)]) ticks[k] = 2; else delete ticks[k]; } save(); render(); toast('Back in the workout', () => { Object.assign(ticks, old); save(); render(); }); return; }
   const go = e.target.closest('[data-go]'); if (go) { const [w, d] = go.dataset.go.split(','); doToday(+w, d); return; }
   const by = e.target.closest('[data-buy]'); if (by) { if (by.dataset.buy === 'add') shopAdd(); else sendList(); return; }
   const sh = e.target.closest('[data-sh]');
@@ -3135,7 +3241,7 @@ if (!Sync.on) fillLogs(); // with sync: after the first answer, so both phones k
 window.__keep = () => { try { sessionStorage.setItem('gym-view', JSON.stringify({ ...here(), p: st.p, t: Date.now() })); } catch (e) {} };
 let kept = null; try { kept = JSON.parse(sessionStorage.getItem('gym-view') || 'null'); sessionStorage.removeItem('gym-view'); } catch (e) {}
 if (kept && Date.now() - kept.t < 6e4 && kept.p) st.p = kept.p;
-[st.w, st.d] = home(st.p); if (kept && Date.now() - kept.t < 6e4) { st.pg = kept.pg; st.w = kept.w; st.d = kept.d; } else kept = null;
+pairPins(); [st.w, st.d] = home(st.p); if (kept && Date.now() - kept.t < 6e4) { st.pg = kept.pg; st.w = kept.w; st.d = kept.d; } else kept = null;
 Roast.next(); render(); if (kept) window.scrollTo(0, kept.y);
 Sync.paint();
 ownLabel(); if (!owner) askOwner();

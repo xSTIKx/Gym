@@ -521,7 +521,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261230215800';
+  const BUILD = '20261230234000';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -1510,16 +1510,18 @@ function progressHTML(p) {
 const FG = {
   'Meat + fish': { 'chicken breast': [120, 22.5], 'boneless chicken thighs': [121, 19.7], 'lean ground beef': [176, 20], 'beef round steak': [140, 22], 'sirloin steak': [155, 22], 'stewing beef': [150, 21], 'lean ground turkey': [150, 19], 'turkey slices': [105, 17], 'white fish, frozen': [82, 18], 'salmon or trout': [208, 20], 'shrimp, frozen': [85, 19] },
   'Vegetables + fruit': { potatoes: [77, 2], 'sweet potatoes': [86, 1.6], onions: [40, 1.1, 150], carrots: [41, .9], cabbage: [25, 1.3], beets: [43, 1.6], 'bell peppers': [26, 1, 150], tomatoes: [18, .9], cucumber: [15, .7], lettuce: [15, 1.4], lemon: [29, 1, 60], avocado: [160, 2, 150], banana: [89, 1.1, 118], apples: [52, .3, 180], oranges: [47, .9, 140] },
-  'Eggs + dairy': { eggs: [143, 12.6, 50], milk: [50, 3.4], 'plain yogurt': [73, 6], 'Greek yogurt': [73, 10], 'cottage cheese': [81, 10.4], 'sour cream': [160, 3], cheddar: [403, 23], mozzarella: [280, 22], feta: [264, 14], parmesan: [420, 36], butter: [717, .9] },
+  'Eggs + dairy': { eggs: [143, 12.6, 50], milk: [50, 3.4], 'plain yogurt': [73, 6], 'Greek yogurt': [73, 10], 'cottage cheese': [81, 10.4], 'whole milk': [64, 3.6], 'sour cream': [160, 3], cheddar: [403, 23], mozzarella: [280, 22], feta: [264, 14], parmesan: [420, 36], butter: [717, .9] },
   Frozen: { 'frozen spinach': [29, 3.6], 'frozen broccoli': [34, 2.8], 'frozen peas and carrots': [55, 3.3], 'frozen corn': [88, 3], 'frozen berries': [50, .8] },
-  'Dry + cans': { rice: [365, 7.1], pasta: [371, 13], couscous: [376, 12.8], buckwheat: [343, 13.3], oats: [389, 16.9], flour: [364, 10], bread: [265, 9, 40, 'slice'], tortillas: [300, 8, 49], pita: [275, 9, 60], 'burger buns': [270, 9, 55], 'light tuna': [116, 25.5, 120, 'can'], 'canned salmon': [140, 21, 150, 'can'], 'canned tomatoes': [24, 1.2, 800, 'big can'], 'light coconut milk': [70, .7, 400, 'can'], 'tomato paste': [82, 4.3], salsa: [29, 1.2], pickles: [12, .5], 'soy sauce': [53, 8], honey: [304, .3], 'peanut butter': [588, 25], nuts: [610, 20], 'dark chocolate': [580, 8], 'popcorn kernels': [375, 11], 'protein powder': [400, 80, 30, 'scoop'], oil: [884, 0] } };
+  'Dry + cans': { rice: [365, 7.1], pasta: [371, 13], couscous: [376, 12.8], buckwheat: [343, 13.3], oats: [389, 16.9], flour: [364, 10], bread: [265, 9, 40, 'slice'], tortillas: [300, 8, 49], pita: [275, 9, 60], 'burger buns': [270, 9, 55], 'light tuna': [116, 25.5, 120, 'can'], 'canned salmon': [140, 21, 150, 'can'], 'canned tomatoes': [24, 1.2, 800, 'big can'], 'light coconut milk': [70, .7, 400, 'can'], 'tomato paste': [82, 4.3], salsa: [29, 1.2], pickles: [12, .5], 'soy sauce': [53, 8], honey: [304, .3], 'peanut butter': [588, 25], nuts: [610, 20], 'dark chocolate': [580, 8], 'popcorn kernels': [375, 11], 'protein powder': [400, 80, 30, 'scoop'], oil: [884, 0],
+    'large flake oats': [350, 12.5], 'GoodProtein powder': [170 / .44, 21 / .44, 30, 'scoop'], 'Leanfit powder': [110 / .3, 21 / .3, 30, 'scoop'], 'psyllium fibre': [200, 0], 'cooled espresso': [5, .1] } }; // this line and whole milk: Roman's own labels (Dec 30). GoodProtein: 170 kcal on the label is for 44 g, his level scoop weighs 30 g
 const FI = Object.assign({}, ...Object.values(FG));
 // Carbs (with fibre, as on Canadian labels) and fat, g per 100 g raw (Dec 29). A new food needs a line here too.
 const FCF = { 'chicken breast': [0, 2.6], 'boneless chicken thighs': [0, 4.1], 'lean ground beef': [0, 10], 'beef round steak': [0, 5], 'sirloin steak': [0, 7], 'stewing beef': [0, 6.5], 'lean ground turkey': [0, 8], 'turkey slices': [4, 2], 'white fish, frozen': [0, .7], 'salmon or trout': [0, 13.4], 'shrimp, frozen': [.9, .6],
   potatoes: [17.5, .1], 'sweet potatoes': [20, .1], onions: [9.3, .1], carrots: [9.6, .2], cabbage: [5.8, .1], beets: [9.6, .2], 'bell peppers': [6, .3], tomatoes: [3.9, .2], cucumber: [3.6, .1], lettuce: [2.9, .2], lemon: [9.3, .3], avocado: [8.5, 14.7], banana: [22.8, .3], apples: [13.8, .2], oranges: [11.8, .1],
   eggs: [.7, 9.5], milk: [4.8, 2], 'plain yogurt': [6, 2.8], 'Greek yogurt': [4, 2], 'cottage cheese': [4.5, 2.3], 'sour cream': [5.5, 14], cheddar: [2, 33.5], mozzarella: [3, 20], feta: [4, 21.5], parmesan: [5, 28.5], butter: [.1, 81],
   'frozen spinach': [4.2, .6], 'frozen broccoli': [6.6, .4], 'frozen peas and carrots': [10, .4], 'frozen corn': [20.7, .8], 'frozen berries': [12, .4],
-  rice: [80, .7], pasta: [75, 1.5], couscous: [77.4, .6], buckwheat: [71.5, 3.4], oats: [66.3, 6.9], flour: [76, 1], bread: [49, 3.2], tortillas: [50, 7.5], pita: [55.7, 1.2], 'burger buns': [49, 4], 'light tuna': [0, .8], 'canned salmon': [0, 6], 'canned tomatoes': [5, .2], 'light coconut milk': [2.5, 6.5], 'tomato paste': [18.9, .5], salsa: [6.5, .2], pickles: [2.4, .3], 'soy sauce': [4.9, .6], honey: [82.4, 0], 'peanut butter': [22, 50], nuts: [21, 53], 'dark chocolate': [46, 42], 'popcorn kernels': [74, 4.5], 'protein powder': [8, 5], oil: [0, 100] };
+  rice: [80, .7], pasta: [75, 1.5], couscous: [77.4, .6], buckwheat: [71.5, 3.4], oats: [66.3, 6.9], flour: [76, 1], bread: [49, 3.2], tortillas: [50, 7.5], pita: [55.7, 1.2], 'burger buns': [49, 4], 'light tuna': [0, .8], 'canned salmon': [0, 6], 'canned tomatoes': [5, .2], 'light coconut milk': [2.5, 6.5], 'tomato paste': [18.9, .5], salsa: [6.5, .2], pickles: [2.4, .3], 'soy sauce': [4.9, .6], honey: [82.4, 0], 'peanut butter': [22, 50], nuts: [21, 53], 'dark chocolate': [46, 42], 'popcorn kernels': [74, 4.5], 'protein powder': [8, 5], oil: [0, 100],
+  'whole milk': [4.8, 3.2], 'large flake oats': [67.5, 6.25], 'GoodProtein powder': [13 / .44, 5 / .44], 'Leanfit powder': [2 / .3, 2.5 / .3], 'psyllium fibre': [85, 0], 'cooled espresso': [.8, 0] };
 // [name, time, what for 4 plates (g or pieces), steps, second time]. NEVER reorder, only add at the end: saved picks point to the position. The order they come in = ROT.
 const DISH = {
   c: ['Chicken', 'w', [
@@ -1622,7 +1624,9 @@ const BREAK = [
   ['Turkey and cheese toast', '3 min', { bread: 2, 'turkey slices': 80, cheddar: 20, tomatoes: 80 }, ['Toast, turkey, thin cheddar, tomato.']],
   ['Hot oats with apple', '3 min', { oats: 40, milk: 200, apples: 1, 'protein powder': .5 }, ['Oats, milk and apple pieces, 2 min in the microwave. Then stir in the protein powder and cinnamon.']],
   ['Apple pie yogurt', '1 min', { 'Greek yogurt': 250, 'peanut butter': 15, apples: 1 }, ['Apple in small pieces, yogurt, peanut butter, cinnamon.']],
-  ['Egg and feta pita', '3 min', { pita: 1, eggs: 2, feta: 20, cucumber: 80 }, ['Eggs in a mug, 1 min in the microwave, stir, 20-30 sec more until set. In the pita with feta and cucumber.']]
+  ['Egg and feta pita', '3 min', { pita: 1, eggs: 2, feta: 20, cucumber: 80 }, ['Eggs in a mug, 1 min in the microwave, stir, 20-30 sec more until set. In the pita with feta and cucumber.']],
+  // Roman's own shakes (Dec 30): not in ROT, so they never come by themselves, only when somebody takes them. The same names and numbers stand in EXTRA.
+  ...['GoodProtein', 'Leanfit'].map((b) => [b + ' berry-banana oat shake', '3 min', { 'large flake oats': 40, 'whole milk': 300, [b + ' powder']: 1, banana: .5, 'frozen berries': 75, 'psyllium fibre': 5, 'Greek yogurt': 30, 'cooled espresso': 35 }, ['Blend the oats alone first, then add everything else and blend until smooth.', '1 level scoop = 30\u00a0g\u00a0powder, 5\u00a0g\u00a0psyllium = 1\u00a0teaspoon, 30\u00a0g\u00a0yogurt = 2\u00a0tablespoons.', 'Drink it right away, the psyllium makes it thick.']])
 ];
 // Snacks, one portion. The app picks 1-3 that fill what is left of the day.
 const SNACK = [
@@ -1634,28 +1638,29 @@ const SNACK = [
 const EXTRA = {
   'Any meal, by size': [['Small plate', 400, 20], ['Normal plate', 650, 35], ['Big plate', 950, 50], ['Big restaurant meal', 1200, 55]],
   Sweets: [['Chocolate, 2 squares', 110, 1], ['Chocolate bar', 240, 3], ['Candy, a handful', 150, 0], ['Cookie, small', 80, 1], ['Cookie, big', 200, 2], ['Donut', 270, 4], ['Cake, 1 slice', 380, 5], ['Cheesecake, 1 slice', 400, 7], ['Pie, 1 slice', 400, 4], ['Brownie', 240, 3], ['Muffin', 400, 6], ['Cinnamon bun', 420, 7], ['Croissant', 270, 5], ['Ice cream, 2 scoops', 280, 5], ['Ice cream bar', 250, 3], ['Granola bar', 130, 2], ['Honey or jam, 1 spoon', 60, 0]],
-  Drinks: [['Coffee with cream + sugar', 150, 2], ['Latte', 180, 10], ['Iced sweet coffee', 330, 3], ['Hot chocolate', 250, 6], ['Pop, 1 can', 140, 0], ['Juice, 1 glass', 110, 1], ['Smoothie, bought', 300, 4], ['Beer, 1 can', 150, 1], ['Wine, 1 glass', 125, 0], ['Strong drink, 1 shot', 100, 0], ['Protein shake', 120, 24], ['GoodProtein shake, 400 g milk', 425, 35], ['Leanfit protein shake, 400 g milk', 365, 35]], // the last two: Roman's own numbers from the labels, powder + milk together (Dec 30)
-  Meals: [['Burger', 550, 27], ['Fries, medium', 350, 4], ['Pizza, 1 slice', 290, 12], ['Shawarma wrap', 650, 35], ['Sushi, 8 pieces', 350, 12], ['Sandwich or sub', 450, 25], ['Breakfast sandwich', 400, 18], ['Hot dog', 300, 11], ['Chicken nuggets, 10', 450, 24], ['Fried chicken, 2 pieces', 500, 35], ['Poutine', 750, 22], ['Taco, 1', 200, 10], ['Burrito', 800, 35], ['Curry with rice', 800, 40], ['Noodles, takeout', 700, 25], ['Pasta with sauce', 600, 20], ['Dumplings or perogies, 8', 450, 15], ['Soup, 1 bowl', 200, 10], ['Salad with chicken', 400, 30], ['Pancakes with syrup, 3', 500, 10], ['Omelette, 3 eggs', 300, 20]],
+  Drinks: [['Coffee with cream + sugar', 150, 2], ['Latte', 180, 10], ['Iced sweet coffee', 330, 3], ['Hot chocolate', 250, 6], ['Pop, 1 can', 140, 0], ['Juice, 1 glass', 110, 1], ['Smoothie, bought', 300, 4], ['Beer, 1 can', 150, 1], ['Wine, 1 glass', 125, 0], ['Strong drink, 1 shot', 100, 0], ['Protein shake', 120, 24], ['GoodProtein shake, 400 g milk', 372, 29], ['Leanfit protein shake, 400 g milk', 365, 35], ['GoodProtein berry-banana oat shake', 0, 0], ['Leanfit berry-banana oat shake', 0, 0]], // the last four: Roman's own numbers from the labels, powder + milk together (Dec 30); the oat shakes are counted from their recipe in BREAK
+  Meals: [['Burger', 550, 27], ['Fries, medium', 350, 4], ['Pizza, 1 slice', 290, 12], ['Shawarma wrap', 650, 35], ['Sushi, 8 pieces', 350, 12], ['Sandwich or sub', 450, 25], ['Breakfast sandwich', 400, 18], ['Hot dog', 300, 11], ['Chicken nuggets, 10', 450, 24], ['Fried chicken, 2 pieces', 500, 35], ['Poutine', 750, 22], ['Taco, 1', 200, 10], ['Burrito', 800, 35], ['Curry with rice', 800, 40], ['Noodles, takeout', 700, 25], ['Pasta with sauce', 600, 20], ['Dumplings or perogies, 8', 450, 15], ['Soup, 1 bowl', 200, 10], ['Salad with chicken', 400, 30], ['Pancakes with syrup, 3', 500, 10], ['Omelette, 3 eggs', 300, 20], ['Cottage cheese perogies + sour cream, 14', 735, 35]], // perogies: 14 pieces = 380 g, like a usual cottage cheese brand (177 kcal per 100 g), + 2 spoons of sour cream, 60 kcal (Dec 30)
   Snacks: [['Banana or apple', 100, 1], ['Handful of nuts', 180, 6], ['Chips, small bag', 220, 3], ['Popcorn, cinema', 600, 8], ['Crackers, 10', 160, 3], ['Bread with butter', 150, 3], ['Toast with peanut butter', 200, 7], ['Slice of cheese', 100, 6], ['Boiled egg', 70, 6], ['Sweet yogurt', 150, 5]] };
 // Carbs and fat of the foods above, in the same order (Dec 29). Alcohol has kcal that are neither.
 const ECF = { 'Any meal, by size': [[40, 17], [65, 27], [90, 43], [115, 57]],
   Sweets: [[12, 7], [27, 13], [37, 0], [11, 4], [27, 9], [31, 14], [53, 16], [31, 28], [56, 18], [32, 12], [58, 16], [62, 16], [31, 14], [32, 15], [25, 15], [20, 5], [16, 0]],
-  Drinks: [[19, 7], [18, 7], [55, 11], [38, 8], [38, 0], [26, 0], [67, 2], [13, 0], [4, 0], [0, 0], [3, 2], [32, 18], [21, 15]],
-  Meals: [[42, 30], [46, 16], [35, 11], [60, 30], [60, 7], [48, 17], [33, 22], [24, 18], [28, 27], [17, 32], [82, 37], [17, 10], [95, 31], [95, 29], [95, 24], [90, 18], [66, 14], [25, 7], [15, 24], [82, 15], [2, 23]],
+  Drinks: [[19, 7], [18, 7], [55, 11], [38, 8], [38, 0], [26, 0], [67, 2], [13, 0], [4, 0], [0, 0], [3, 2], [28, 16], [21, 15], [0, 0], [0, 0]],
+  Meals: [[42, 30], [46, 16], [35, 11], [60, 30], [60, 7], [48, 17], [33, 22], [24, 18], [28, 27], [17, 32], [82, 37], [17, 10], [95, 31], [95, 29], [95, 24], [90, 18], [66, 14], [25, 7], [15, 24], [82, 15], [2, 23], [119, 12]],
   Snacks: [[26, 0], [6, 15], [22, 14], [62, 36], [26, 5], [16, 8], [18, 11], [1, 8], [1, 5], [23, 4]] };
+const grams = (n, q) => FI[n][2] ? q * FI[n][2] : q;
+// [kcal, protein, carbs, fat]
+const energy = (b) => Object.entries(b).reduce((s, [n, q]) => { const g = grams(n, q) / 100; return [s[0] + g * FI[n][0], s[1] + g * FI[n][1], s[2] + g * FCF[n][0], s[3] + g * FCF[n][1]]; }, [0, 0, 0, 0]);
 for (const g in ECF) ECF[g].forEach((x, i) => { [EXTRA[g][i][5], EXTRA[g][i][6]] = x; });
+for (const x of EXTRA.Drinks) { const v = !x[1] && BREAK.find((y) => y[0] === x[0]); if (v) [x[1], x[2], x[5], x[6]] = energy(v[2]).map(Math.round); }
 // The order they come in: new ones first, and rice / potatoes / pasta / bread change within a week.
 const ROT = { c: [2, 9, 13, 16, 12, 8, 15, 10, 11, 4, 7, 0, 6, 1, 14, 5, 3], b: [4, 12, 9, 13, 7, 0, 8, 6, 11, 5, 10, 1, 3, 2], o: [3, 12, 11, 8, 9, 5, 7, 6, 13, 0, 1, 4, 2, 10], s: [3, 8, 7, 1, 4, 0, 2, 10, 6, 9, 5], l: [4, 15, 11, 2, 13, 18, 0, 12, 19, 8, 1, 14, 5, 3, 7, 16, 6, 17, 10, 9, 20], break: [6, 8, 9, 3, 12, 10, 2, 13, 0, 1, 7, 4, 5, 11] };
 const FOOD = { c: DISH.c[2], b: DISH.b[2], o: DISH.o[2], s: DISH.s[2], l: LUNCH, break: BREAK };
 const COOK = { Mon: 'c', Tue: 'c', Wed: 'b', Thu: 'b', Fri: 'o', Sat: 'o', Sun: 's' }, NTH = { Tue: 1, Thu: 1, Sat: 1 }; // NTH = the second evening of the same pot
-const grams = (n, q) => FI[n][2] ? q * FI[n][2] : q;
-// [kcal, protein, carbs, fat]
-const energy = (b) => Object.entries(b).reduce((s, [n, q]) => { const g = grams(n, q) / 100; return [s[0] + g * FI[n][0], s[1] + g * FI[n][1], s[2] + g * FCF[n][0], s[3] + g * FCF[n][1]]; }, [0, 0, 0, 0]);
 const plus = (...l) => l.reduce((a, b) => a.map((x, i) => x + (b[i] || 0)), [0, 0, 0, 0]);
 const amount = (n, q) => {
   const [, , g, pc] = FI[n], half = q % 1 ? '½' : '', num = (Math.floor(q) || '') + half;
   if (g) return pc ? num + ' ' + pc + (q > 1 ? 's' : '') + ' of ' + n.replace('canned ', '') : num + ' ' + (q <= 1 ? n.replace(/^(.*[^s])s$/, '$1') : n.replace(/([^s])$/, '$1s'));
-  return n === 'oil' ? 'oil, ' + Math.max(1, Math.round(q / 15)) + ' spoon' + (q > 22 ? 's' : '') : (/milk|soy/.test(n) ? q + ' ml ' : q >= 1000 ? +(q / 1000).toFixed(2) + ' kg ' : q + ' g ') + n;
+  return n === 'oil' ? 'oil, ' + Math.max(1, Math.round(q / 15)) + ' spoon' + (q > 22 ? 's' : '') : (/milk|soy|espresso/.test(n) ? q + ' ml ' : q >= 1000 ? +(q / 1000).toFixed(2) + ' kg ' : q + ' g ') + n;
 };
 // The same amount for the shopping list, name first: "Milk", "500 ml".
 const qty = (n, q) => FI[n][3] ? Math.ceil(q) + ' ' + FI[n][3] + (Math.ceil(q) > 1 ? 's' : '') : FI[n][2] ? String(Math.ceil(q)) : /milk|soy/.test(n) ? Math.ceil(q / 10) * 10 + ' ml' : q >= 1000 ? Math.ceil(q / 100) / 10 + ' kg' : Math.ceil(q / 10) * 10 + ' g';
@@ -1816,7 +1821,7 @@ function shopNeed(w) { // a whole week for both: 4 pots, 6 lunches, breakfasts a
     if (d !== 'Mon' || w < 3) { const l = foodPick('l', w, d); seen(l.key); add(pot(l.v, LUN, P)); }
     for (const p of ['r', 'm']) { const s = dayPlan(p, w, d).S; if (s) { seen(s.key); for (const i of s.set) add(SNACK[i][1]); } }
   }
-  return { at, l: Object.keys(FI).filter((n) => all[n] && n !== 'oil').map((n) => [n, n[0].toUpperCase() + n.slice(1), qty(n, all[n])]) };
+  return { at, l: Object.keys(FI).filter((n) => all[n] && n !== 'oil' && n !== 'cooled espresso').map((n) => [n, n[0].toUpperCase() + n.slice(1), qty(n, all[n])]) };
 }
 const FOOD_AT = new Date(2026, 11, 27).getTime(); // the new Food page: its list wins over an older list for the same week
 const shopSend = () => { const want = {}; for (let w = tw; w < tw + 5; w++) want[w] = shopNeed(w); return { want, ed: { ...shop.ed } }; };
@@ -2165,7 +2170,7 @@ function xWords(c) { // for every food of the window: the words of its name, and
 }
 // "1 scoop Leanfit with 400 ml milk" = the ready shake, one line. Anything else in the sentence ("and a banana") = as typed, so nothing gets lost.
 const SHAKEW = new Set('g gr gram grams ml cup cups scoop scoops serving servings one milk protein powder shake whey vegan'.split(' '));
-const shakeOf = (t) => { const s = low(t), b = s.match(/\b(good ?protein|lean ?fit)\b/); return b && !s.replace(b[0], ' ').split(/[^\p{L}]+/u).some((w) => w && !STOPW.has(w) && !SHAKEW.has(w)) ? b[0].replace(' ', '') : t; };
+const shakeOf = (t) => { const s = low(t), b = s.match(/\b(good ?protein|lean ?fit)\b/); return b && !s.replace(b[0], ' ').split(/[^\p{L}]+/u).some((w) => w && !STOPW.has(w) && !SHAKEW.has(w)) ? b[0].replace(' ', '') + (/\b(milk|scoops?|powder|servings?)\b/.test(s) ? ' milk' : '') : t; };
 function xFind(t) { // {number in c.L: 0 best ... 4}, only what fits every word
   const c = edCtx, all = wordsOf(shakeOf(t)), some = all.filter((w) => !STOPW.has(w)), Q = some.length ? some : all, key = Q.join(' '); if (c.fr && c.fq === key) return c.fr;
   if (!c.S) c.S = xWords(c); const o = {}; c.fq = key; c.fr = o; c.near = false; if (!Q.length) return o; const F = Q.map(formsOf);

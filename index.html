@@ -521,7 +521,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261230200900';
+  const BUILD = '20261230201300';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -835,6 +835,7 @@ function arrowOrder(m, def, p) {
   const her = (e) => station(e) === at && at !== 'free' ? 4 : /^[mc]$/.test(e.kind) ? 1 : /^d/.test(e.kind) ? 3 : 2;
   return [def, ...L.map((_, i) => i).filter((i) => i !== def).sort((a, b) => (p === 'm' ? her(L[a]) - her(L[b]) : at === 'free' ? 0 : rank(L[a]) - rank(L[b])) || a - b)];
 }
+const EQUIP = { m: 'machine', a: 'machine', c: 'cable', d1: 'dumbbell', d2: 'dumbbells' }, kindOfEx = (e) => EQUIP[e.kind] || 'own body';
 const alwKey = (p, slot) => swKey(p, 1, 'Mon', 'alw ' + slot); // another exercise in this place every week (asked for in the Coach chat)
 const setsOf = (w, big) => (w <= 3 || easyW(w) || !big) ? 2 : 3; // from week 4: 3 sets of the big moves, 2 of the small ones
 const rotAt = (w, day, rot) => w === 2 && day === 'A' ? 1 % rot.length : 0;
@@ -1575,13 +1576,13 @@ const SNACK = [
 const EXTRA = {
   'Any meal, by size': [['Small plate', 400, 20], ['Normal plate', 650, 35], ['Big plate', 950, 50], ['Big restaurant meal', 1200, 55]],
   Sweets: [['Chocolate, 2 squares', 110, 1], ['Chocolate bar', 240, 3], ['Candy, a handful', 150, 0], ['Cookie, small', 80, 1], ['Cookie, big', 200, 2], ['Donut', 270, 4], ['Cake, 1 slice', 380, 5], ['Cheesecake, 1 slice', 400, 7], ['Pie, 1 slice', 400, 4], ['Brownie', 240, 3], ['Muffin', 400, 6], ['Cinnamon bun', 420, 7], ['Croissant', 270, 5], ['Ice cream, 2 scoops', 280, 5], ['Ice cream bar', 250, 3], ['Granola bar', 130, 2], ['Honey or jam, 1 spoon', 60, 0]],
-  Drinks: [['Coffee with cream + sugar', 150, 2], ['Latte', 180, 10], ['Iced sweet coffee', 330, 3], ['Hot chocolate', 250, 6], ['Pop, 1 can', 140, 0], ['Juice, 1 glass', 110, 1], ['Smoothie, bought', 300, 4], ['Beer, 1 can', 150, 1], ['Wine, 1 glass', 125, 0], ['Strong drink, 1 shot', 100, 0], ['Protein shake', 120, 24], ['GoodProtein shake, 400 g milk', 330, 30], ['Leanfit protein shake, 400 g milk', 270, 30]], // the last two: Roman's own numbers from the labels, powder + milk together (Dec 30)
+  Drinks: [['Coffee with cream + sugar', 150, 2], ['Latte', 180, 10], ['Iced sweet coffee', 330, 3], ['Hot chocolate', 250, 6], ['Pop, 1 can', 140, 0], ['Juice, 1 glass', 110, 1], ['Smoothie, bought', 300, 4], ['Beer, 1 can', 150, 1], ['Wine, 1 glass', 125, 0], ['Strong drink, 1 shot', 100, 0], ['Protein shake', 120, 24], ['GoodProtein shake, 400 g milk', 425, 35], ['Leanfit protein shake, 400 g milk', 365, 35]], // the last two: Roman's own numbers from the labels, powder + milk together (Dec 30)
   Meals: [['Burger', 550, 27], ['Fries, medium', 350, 4], ['Pizza, 1 slice', 290, 12], ['Shawarma wrap', 650, 35], ['Sushi, 8 pieces', 350, 12], ['Sandwich or sub', 450, 25], ['Breakfast sandwich', 400, 18], ['Hot dog', 300, 11], ['Chicken nuggets, 10', 450, 24], ['Fried chicken, 2 pieces', 500, 35], ['Poutine', 750, 22], ['Taco, 1', 200, 10], ['Burrito', 800, 35], ['Curry with rice', 800, 40], ['Noodles, takeout', 700, 25], ['Pasta with sauce', 600, 20], ['Dumplings or perogies, 8', 450, 15], ['Soup, 1 bowl', 200, 10], ['Salad with chicken', 400, 30], ['Pancakes with syrup, 3', 500, 10], ['Omelette, 3 eggs', 300, 20]],
   Snacks: [['Banana or apple', 100, 1], ['Handful of nuts', 180, 6], ['Chips, small bag', 220, 3], ['Popcorn, cinema', 600, 8], ['Crackers, 10', 160, 3], ['Bread with butter', 150, 3], ['Toast with peanut butter', 200, 7], ['Slice of cheese', 100, 6], ['Boiled egg', 70, 6], ['Sweet yogurt', 150, 5]] };
 // Carbs and fat of the foods above, in the same order (Dec 29). Alcohol has kcal that are neither.
 const ECF = { 'Any meal, by size': [[40, 17], [65, 27], [90, 43], [115, 57]],
   Sweets: [[12, 7], [27, 13], [37, 0], [11, 4], [27, 9], [31, 14], [53, 16], [31, 28], [56, 18], [32, 12], [58, 16], [62, 16], [31, 14], [32, 15], [25, 15], [20, 5], [16, 0]],
-  Drinks: [[19, 7], [18, 7], [55, 11], [38, 8], [38, 0], [26, 0], [67, 2], [13, 0], [4, 0], [0, 0], [3, 2], [25, 13], [14, 11]],
+  Drinks: [[19, 7], [18, 7], [55, 11], [38, 8], [38, 0], [26, 0], [67, 2], [13, 0], [4, 0], [0, 0], [3, 2], [32, 18], [21, 15]],
   Meals: [[42, 30], [46, 16], [35, 11], [60, 30], [60, 7], [48, 17], [33, 22], [24, 18], [28, 27], [17, 32], [82, 37], [17, 10], [95, 31], [95, 29], [95, 24], [90, 18], [66, 14], [25, 7], [15, 24], [82, 15], [2, 23]],
   Snacks: [[26, 0], [6, 15], [22, 14], [62, 36], [26, 5], [16, 8], [18, 11], [1, 8], [1, 5], [23, 4]] };
 for (const g in ECF) ECF[g].forEach((x, i) => { [EXTRA[g][i][5], EXTRA[g][i][6]] = x; });
@@ -2477,8 +2478,8 @@ function coachDo(x) { // one row -> the answer. A wish that can't be done throws
   if (what === 'move workout') {
     const n = day(x.day), [w, d] = dayAt(n), k = week(w, d, 'r'), old = () => { for (const p of 'rm') delete ticks[p + w + d + ND + ':today']; }; if (!/^(A|B|run|walk|fri)$/.test(k)) no('there is no workout on ' + txt(n)); if (back) { old(); save(); return titleOf(roman(w, d).h) + ' is back on ' + txt(n); }
     const t = day(to); if (t < t0) no('the new day is over'); if (Math.abs(t - n) > 6) no('move it by 6 days at most'); if (wasDone('r', w, d) || wasDone('m', w, d)) no('that workout is already done');
-    if (isAB(k)) for (const q of [t - 1, t, t + 1]) { if (q < 0 || q === n) continue; const [a, b] = dayAt(q), D = doneDays('r')[q] || doneDays('m')[q], plan = isAB(week(a, b, 'r')) && !wasDone('r', a, b) && movedTo('r', a, b) < 0, here = Object.keys(ticks).some((y) => y[0] === 'r' && y.endsWith(ND + ':today') && !y.slice(1).startsWith(w + d + ND) && ticks[y] === ymd(dstr(q)) && isAB(week(...(({ 1: g, 2: h }) => [+g, h])(y.match(/^r(\d+)([A-Z][a-z]{2})/)), 'r')));
-      if ((D && isAB(D)) || plan || here) no('weights need a day between them, and there are weights on ' + txt(q)); }
+    const pinAB = pins('r').filter((y) => !y.slice(1).startsWith(w + d + ND)).map((y) => [pinDay(ticks[y]), y.match(/^r(\d+)([A-Z][a-z]{2})/)]).filter(([, y]) => isAB(week(+y[1], y[2], 'r'))).map((y) => y[0]);
+    if (isAB(k)) for (const q of [t - 1, t, t + 1]) { if (q < 0 || q === n) continue; const [a, b] = dayAt(q); if (isAB(doneDays('r')[q] || doneDays('m')[q] || '') || pinAB.includes(q) || (q >= t0 && isAB(week(a, b, 'r')) && !wasDone('r', a, b) && movedTo('r', a, b) < 0)) no('weights need a day between them, and there are weights on ' + txt(q)); }
     for (const p of 'rm') ticks[p + w + d + ND + ':today'] = ymd(dstr(t)); save(); return titleOf(roman(w, d).h) + ' for both: ' + txt(n) + ' → ' + txt(t);
   }
   if (what === 'meal') {
@@ -2831,7 +2832,6 @@ function openName(head, val, ctx) { // only a name: day title or section line
   $('edbody').innerHTML = '<label>Name<input name="nm" value="' + esc(val) + '" required></label>';
   showEd(true, 0, 'Shows everywhere, for both of you.');
 }
-const KINDS = { m: 'machine', a: 'machine', c: 'cable', d1: 'dumbbell', d2: 'dumbbells' }, kindOfEx = (e) => KINDS[e.kind] || 'own body';
 function swList(x) { // [[position, label]]: what can take the place of this step, for one day
   if (!x.lift) return x.sw.lab.map((n, i) => [i, n]);
   const m = LIB[x.sw.slot].m, al = ticks[alwKey(st.p, x.sw.slot)], def = al ? al - 1 : LIB[x.sw.slot].i; return arrowOrder(m, def, st.p).map((i) => { const e = LIB[POOL[m].L[i][0]]; return [i, e.nm + ' (' + kindOfEx(e) + ')']; });

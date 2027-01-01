@@ -523,7 +523,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261231001800';
+  const BUILD = '20261231232800';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -2670,7 +2670,7 @@ function nextDay(p, w, d) { // the next day with a workout
   for (let i = 1; i < 9; i++) { const n = shownOn(p, w, d) + i, [a, b] = planAt(p, n), r = dayOf(p, a, b), c = isFree(p, n) ? 0 : r.steps.filter((x) => !x.sec && !x.opt).length; if (c) return { w: a, d: b, c, l: r.steps.filter((x) => !x.sec && !x.opt), h: titleOf(r.r0.h), t: n === todayNo() + 1 ? 'Tomorrow' : dateTxt(...dayAt(n)) }; }
 }
 const dateOf = (w, i) => new Date(START.getFullYear(), START.getMonth(), START.getDate() + (w - 1) * 7 + i).getDate();
-// Dec 27: one arrow goes round Gym, Meals, Stats. A swipe to the right goes back, one step at a time.
+// Dec 27: one arrow goes round Gym, Meals, Stats, a swipe to the left too (Dec 31). A swipe to the right goes back, one step at a time.
 const NEXT = { 0: 2, 2: 1, 1: 0 }, PAGES = { 0: ['Gym', '<svg viewBox="0 0 22 30" aria-hidden="true"><path d="M14 0 2 17h7l-3 13L20 11h-7l4-11z" fill="currentColor"/></svg>'], 2: ['Meals', '<svg class="k" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v5a2.500 2.500 0 0 0 5 0V2M6.500 2v16M14.500 18v-6.500M14.500 11.500c-2 0-2.600-2-2.600-4.500S13 2 14.500 2z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>'], 1: ['Stats', '<svg class="k" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V11M8 17V7M13 17V9M18 17V3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'] };
 let trail = []; const here = () => ({ pg: st.pg, w: st.w, d: st.d, y: Math.round(window.scrollY) });
 function goPg(n) { trail.push(here()); if (trail.length > 30) trail.shift(); st.pg = n; st.po = 0; editing = false; [st.w, st.d] = nowDay(); render(); window.scrollTo(0, 0); if (n === 1 && Sync.on) Sync.pull(); }
@@ -2754,7 +2754,7 @@ const gymHelp = () => `
 ${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>' : ''}
 <li><b>The plan never ends.</b> Weeks 1-12 build up. After that: 1 easy week, 5 normal weeks, and again. Exercises and weights go on by themselves.</li>
 <li><b>Swipe the dates</b> for another week. Tap the logo to come back to today.</li>
-<li><b>The arrow at the top</b> goes from Gym to Meals to Stats. Swipe right = back. Pull the page down = sync, it says if it worked.</li>
+<li><b>The arrow at the top</b> goes from Gym to Meals to Stats, a swipe to the left does the same. Swipe right = back. Pull the page down = sync, it says if it worked.</li>
 <li><b>Missed a weights day?</b> Open it and tap "Do it today". Keep at least 1 day between two weights days. Changed your mind? Tap "Not today".</li></ul></div></details>
 <details><summary>Mariia · lunch, if you feel like it</summary><div><ul>
 <li>The evenings are the whole plan. Lunch is only a bonus, on Tue, Wed or Fri.</li>
@@ -2769,7 +2769,7 @@ ${tw === 1 ? '<li><b>This week only (Dec 21-27):</b> weights on Tue + Sat.</li>'
 <li>Warm-up: walking is the best warm-up; short stretches under 60 sec per muscle barely affect strength, longer ones cut it by 4-7% (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6895680">Chaabene 2019</a>), so the stretches stay at the end.</li>
 <li>Sauna max 15-20 min, water after (<a href="https://www.harvardhealth.org/healthy-aging-and-longevity/saunas-and-your-health">Harvard Health</a>). Hydromassage max 15 min (<a href="https://dahlc.mayoclinic.org/?p=2784">Mayo Clinic</a>).</li></ul></div></details>`;
 
-const statHelp = () => fold_('Help', ulist(['<b>⚡ or fork and knife:</b> workouts or meals.', '<b>Week, Month, Year:</b> ‹ and › go back and forward. Tap a week or a month in the lists and charts to open it.', '<b>Foods you added:</b> everything that was not from the plan. Pick what the list is sorted by: how often, calories, protein, carbs or fat. The numbers are the sum of the period, 2 × 4 pieces = eaten twice.', '<b>AI advice:</b> comes by itself after a change, for the period you picked. It is a guess by Google\'s AI, not a doctor. The AI only gets which workouts were done, foods and percents (also of sleep and steps). No name, weight, pulse or target.', '<b>Weekly review:</b> written by Claude every Sunday evening from the Google Sheet, for both of you: training, food, protein, sleep, steps, weight, and the one thing that helps most.', '<b>Sleep and steps:</b> from the iPhone and the Apple Watch. A pale bar = clearly under the line.', '<b>Meals:</b> only finished days count, today would look too low. Orange = more than 100 kcal over the target. Tap a bar to open that day.', '<b>Pale green = only the plan:</b> nothing was tapped by hand that day.', '<b>Workouts:</b> a day counts when most of its exercises are ticked, on the date it was really done. Filled = done, gray frame = today. Wednesday is a bonus.', '<b>Pulse and runs:</b> the real numbers from the Apple Watch. Blue = under 120, green = 120 to 155 (easy run), orange = up to 170, red = over 170. Tap a run to open that day.', '<b>The arrow at the top</b> goes from Gym to Meals to Stats. Swipe right = back.']));
+const statHelp = () => fold_('Help', ulist(['<b>⚡ or fork and knife:</b> workouts or meals.', '<b>Week, Month, Year:</b> ‹ and › go back and forward. Tap a week or a month in the lists and charts to open it.', '<b>Foods you added:</b> everything that was not from the plan. Pick what the list is sorted by: how often, calories, protein, carbs or fat. The numbers are the sum of the period, 2 × 4 pieces = eaten twice.', '<b>AI advice:</b> comes by itself after a change, for the period you picked. It is a guess by Google\'s AI, not a doctor. The AI only gets which workouts were done, foods and percents (also of sleep and steps). No name, weight, pulse or target.', '<b>Weekly review:</b> written by Claude every Sunday evening from the Google Sheet, for both of you: training, food, protein, sleep, steps, weight, and the one thing that helps most.', '<b>Sleep and steps:</b> from the iPhone and the Apple Watch. A pale bar = clearly under the line.', '<b>Meals:</b> only finished days count, today would look too low. Orange = more than 100 kcal over the target. Tap a bar to open that day.', '<b>Pale green = only the plan:</b> nothing was tapped by hand that day.', '<b>Workouts:</b> a day counts when most of its exercises are ticked, on the date it was really done. Filled = done, gray frame = today. Wednesday is a bonus.', '<b>Pulse and runs:</b> the real numbers from the Apple Watch. Blue = under 120, green = 120 to 155 (easy run), orange = up to 170, red = over 170. Tap a run to open that day.', '<b>The arrow at the top</b> goes from Gym to Meals to Stats, a swipe to the left does the same. Swipe right = back.']));
 // ---- Roast (Dec 29, Roman; Dec 31: a button right under the dates, on both pages): one rude line, another one with every tap and each time the app is opened, never the same twice.
 // The AI script writes them in advance and remembers every joke it ever sent. A few wait on the phone, so a tap answers at once and also without internet.
 // First start or nothing in stock: the starter lines below, each only once. Those used up too: a tap asks the AI and the circle turns until the new one is there.
@@ -3220,17 +3220,18 @@ document.addEventListener('visibilitychange', () => {
 let leftAt = 0;
 document.addEventListener('visibilitychange', () => { if (document.hidden) { leftAt = Date.now(); return; } if (leftAt && Date.now() - leftAt >= 6e4 && !editing && !document.querySelector('dialog[open]')) { toOwner(); Roast.next(); Roast.put(); } leftAt = 0; });
 
-// ---- swipe to the right anywhere = back (the dates keep their own swipe). In Safari the left edge belongs to Safari.
+// ---- swipe to the right anywhere = back, to the left = the next page like the arrow (the dates and anything that scrolls sideways keep their own swipe). In Safari both edges belong to Safari.
 (function () {
   const out = $('out'), app = navigator.standalone || matchMedia('(display-mode: standalone)').matches; let s = null;
   const mv = (x, ms) => { out.style.transition = ms ? 'transform ' + ms + 'ms ease-out' : 'none'; out.style.transform = x ? 'translateX(' + x + 'px)' : ''; }, stop = () => { if (s && s.on) mv(0, 160); s = null; };
-  window.addEventListener('touchstart', (e) => { if (e.touches.length > 1) return stop(); const t = e.touches[0]; s = document.querySelector('dialog[open]') || (e.target.closest && e.target.closest('#days,.hrc,input,textarea,select')) || (!app && t.clientX < 24) ? null : { x: t.clientX, y: t.clientY, t: Date.now(), d: 0 }; }, { passive: true });
+  const sideways = (n) => { for (; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; return false; };
+  window.addEventListener('touchstart', (e) => { if (e.touches.length > 1) return stop(); const t = e.touches[0]; s = document.querySelector('dialog[open]') || (e.target.closest && e.target.closest('#days,.hrc,input,textarea,select')) || (!app && (t.clientX < 24 || t.clientX > innerWidth - 24)) || sideways(e.target) ? null : { x: t.clientX, y: t.clientY, t: Date.now(), d: 0 }; }, { passive: true });
   window.addEventListener('touchmove', (e) => {
     if (!s) return; const t = e.touches[0], dx = t.clientX - s.x, dy = Math.abs(t.clientY - s.y);
-    if (!s.on) { if (Math.abs(dx) < 10 && dy < 10) return; if (dx <= 0 || dy > dx * .6 || !canBack()) { s = null; return; } s.on = 1; }
-    s.d = Math.max(0, dx); mv(Math.min(70, s.d * .4));
+    if (!s.on) { if (Math.abs(dx) < 10 && dy < 10) return; if (!dx || dy > Math.abs(dx) * .6 || (dx > 0 ? !canBack() : editing)) { s = null; return; } s.on = dx > 0 ? 1 : -1; }
+    s.d = Math.max(0, dx * s.on); mv(s.on * Math.min(70, s.d * .4));
   }, { passive: true });
-  window.addEventListener('touchend', () => { if (!s || !s.on) { s = null; return; } const ok = s.d > 90 || (s.d > 45 && Date.now() - s.t < 300); if (!ok) return stop(); s = null; goBack(); mv(-24); void out.offsetWidth; mv(0, 160); }, { passive: true });
+  window.addEventListener('touchend', () => { if (!s || !s.on) { s = null; return; } const ok = s.d > 90 || (s.d > 45 && Date.now() - s.t < 300); if (!ok) return stop(); const n = s.on; s = null; if (n > 0) goBack(); else goPg(NEXT[st.pg]); mv(-24 * n); void out.offsetWidth; mv(0, 160); }, { passive: true });
   window.addEventListener('touchcancel', stop, { passive: true });
 })();
 

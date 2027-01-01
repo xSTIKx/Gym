@@ -181,7 +181,7 @@ button.prow{width:100%;text-align:left;color:var(--ink)}button.prow:disabled{opa
 .shr.in i{border-color:var(--acc)}.shr.on span{opacity:.45;text-decoration:line-through}.shr.on i{background:var(--acc);border-color:var(--acc)}
 .food{cursor:default}
 /* Meal card (Dec 27, 3rd): kcal + protein in one line, then up to 4 small symbols with a short name */
-.mac,.vals{margin-top:3px;color:var(--mut);font:600 13.5px/1.35 var(--sans)}.nb{white-space:nowrap}#xai .prow{gap:8px}#xai .xk{width:76px}.mac small{display:block;font:inherit}.mac b,.vals b{font:800 18px/1.2 var(--disp);color:var(--ink)}.vals .k{color:var(--pc)}
+.mac,.vals{margin-top:3px;color:var(--mut);font:600 13.5px/1.35 var(--sans)}.nb{white-space:nowrap}#xai .prow{gap:8px;flex-wrap:wrap}#xai .prow>div:not(.sgm){flex:1 1 0;min-width:0}#xai .prow>.sgm{flex:1 0 100%}#xai .sgm::before{background:#262626}#xai .sgm button.on::before{background:#474747}#xai .xk{width:76px}.mac small{display:block;font:inherit}.mac b,.vals b{font:800 18px/1.2 var(--disp);color:var(--ink)}.vals .k{color:var(--pc)}
 .tbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));max-width:272px;margin:6px 0 -4px -12px}
 .tb{min-height:46px;padding:3px 0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mut);font:600 12px/1.1 var(--sans);white-space:nowrap;border-radius:8px}
 .tb svg,.hid svg{width:21px;height:21px;fill:none;stroke:var(--pc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tb .pen{vertical-align:0}.tb:active,.tb[aria-expanded=true]{background:var(--card2);color:var(--ink)}
@@ -523,7 +523,7 @@ html:has(#login[open]),html:has(#relog[open]),html:has(#mine[open]){overflow:hid
 <script>
 // New version uploaded? Reload once to get it (same as MegaSaver).
 (function () {
-  const BUILD = '20261231232800';
+  const BUILD = '20270101143000';
   window.__BUILD = BUILD; window.__check = check;
   async function check() {
     try {
@@ -2247,13 +2247,29 @@ async function askAI(file) {
     c.ai.push(...l.map((x) => [cut60(whole(clean(x.n || ''))) || 'Food', Math.min(5000, Math.max(0, Math.round(+x.k) || 0)), Math.min(300, Math.max(0, Math.round(+x.p) || 0)), '', '', ...(cfOK(+x.k, +x.p, x.c, x.f, String(x.n || '')) ? [Math.round(+x.c), Math.round(+x.f)] : [])]));
     if (!l.length && text) c.ai.push([cut60(text), 0, 0]); // no calories found, like a zero pop: it can still be added
     if (text && clean(f.xn.value).slice(0, 1000) === text) { f.xn.value = ''; grow(f.xn); }
-    if (!l.length) c.go = 0; aiShow(l.length ? 'A guess. Change a number if it looks wrong, then Save.' : text ? 'No calories found, so it is added with 0 kcal. Not right? Type the number, then Save.' : 'No food found in the photo. Type what it was and press Enter.');
+    if (!l.length) c.go = 0; aiShow(l.length ? 'A guess. Tap how much of it you ate, or type the kcal. Then Save.' : text ? 'No calories found, so it is added with 0 kcal. Not right? Type the number, then Save.' : 'No food found in the photo. Type what it was and press Enter.');
   } catch (e) { c.go = 0; if (edCtx === c) aiShow((e.server ? e.message : 'No connection right now.') + ' Tap a size, or type the kcal yourself.'); }
   c.busy = 0; if (edCtx !== c) return; xShow(); xSum(); if (c.wait && c.wait.length) { const n = c.wait.shift(); if (n || (xLeft() && !xAsk())) { askAI(n); return; } }
   if (c.go) { if (xAsk()) return; if (xLeft()) { askAI(); return; } const l = xItems(); if (!l.length) { c.go = 0; xSum(); return; } edCtx = null; $('ed').close(); addExtra(c, l); } // Save was pressed before it was counted
 }
+// How much of it was eaten (Jan 1, 2027): kcal, protein, carbs and fat go together, always from the whole portion (x.o), so a tap never adds up rounding.
+const PARTS = [[.25, '¼'], [.5, '½'], [.75, '¾'], [1, 'All']];
+const partNm = (t, f) => { // "Pizza, 2 slices" -> "Pizza, 1 slice"; no amount in the name -> ", ½ portion"
+  if (f === 1) return t; const s = PARTS.find((x) => x[0] === f)[1], n = /,\s*\d+(\.\d+)?[\s-]*(inch|in\b|cm|")/i.test(t) ? t : sizeNm(t, f);
+  if (n !== t) return n.replace(/(,\s*(?:1|0?\.\d+) (?:slice|piece|cup|plate|can|bottle|serving|cookie|scoop|bowl|wing|egg))s\b/i, '$1').slice(0, 60);
+  return t.length <= 49 ? t + ', ' + s + ' portion' : cut60(t, 57) + ', ' + s;
+};
+function aiPart(i, f) {
+  const x = edCtx.ai[i]; if (!x) return; const o = x.o = x.o || [...x], was = PARTS.findIndex((y) => y[0] === (x.s || 1)), now = PARTS.findIndex((y) => y[0] === f); x.s = f;
+  x[0] = partNm(o[0], f); x[1] = Math.round(o[1] * f); x[2] = Math.round(o[2] * f); if (o[5] != null) { x[5] = Math.round(o[5] * f); x[6] = Math.round(o[6] * f); }
+  const r = $('xai').querySelectorAll('.prow')[i]; r.querySelector('[data-ak]').value = x[1]; r.querySelector('b').textContent = x[0]; r.querySelector('small').innerHTML = aiSub(x);
+  for (const b of r.querySelectorAll('[data-pt]')) { const on = +b.dataset.pt === f; b.className = on ? 'on' + (was !== now ? ' mv' : '') : ''; if (on) b.style.setProperty('--o', was - now); b.setAttribute('aria-pressed', on); }
+  xSum();
+}
+const aiSub = (x) => 'kcal' + dot(nb(pcf(x[2], x[5] || 0, x[6] || 0)));
+const partBtns = (x, i) => x[1] > 0 ? '<div class="sgm" role="group" aria-label="How much of it did you eat? ' + esc(x[0]) + '">' + PARTS.map(([f, t]) => '<button type="button" data-pt="' + f + '" data-pi="' + i + '"' + ((x.s || 1) === f ? ' class="on"' : '') + ' aria-pressed="' + ((x.s || 1) === f) + '">' + t + '</button>').join('') + '</div>' : '';
 function aiShow(msg) {
-  $('xai').innerHTML = edCtx.ai.map((x, i) => '<div class="prow xr"><button type="button" class="xrm" data-ax="' + i + '" aria-label="Remove ' + esc(x[0]) + '">✕</button><label class="xk"><input type="number" inputmode="numeric" min="0" max="5000" data-ak="' + i + '" value="' + x[1] + '" aria-label="kcal, ' + esc(x[0]) + '"></label><div><b>' + esc(x[0]) + '</b><small>kcal' + dot(nb(pcf(x[2], x[5] || 0, x[6] || 0))) + '</small></div></div>').join('') + (msg ? '<p class="hint">' + esc(msg) + '</p>' : '');
+  $('xai').innerHTML = edCtx.ai.map((x, i) => '<div class="prow xr"><button type="button" class="xrm" data-ax="' + i + '" aria-label="Remove ' + esc(x[0]) + '">✕</button><label class="xk"><input type="number" inputmode="numeric" min="0" max="5000" data-ak="' + i + '" value="' + x[1] + '" aria-label="kcal, ' + esc(x[0]) + '"></label><div><b>' + esc(x[0]) + '</b><small>' + aiSub(x) + '</small></div>' + partBtns(x, i) + '</div>').join('') + (msg ? '<p class="hint">' + esc(msg) + '</p>' : '');
 }
 function xItems() { // what Save would add
   const f = $('edf').elements, nm = cut60(clean(f.xn.value)), k = parseInt(f.xk.value), pr = parseInt(f.xp.value), out = edCtx.ai.map((x) => [...x]);
@@ -2998,8 +3014,9 @@ $('edbody').addEventListener('click', (ev) => { // food: pick a dish, hide one, 
 });
 $('edbody').addEventListener('input', (ev) => { if (edCtx && edCtx.tgt) tgShow(); if (edCtx && edCtx.xtra) { if (ev.target.name === 'xn') { grow(ev.target); xShow(); } xSum(); } });
 $('edbody').addEventListener('change', (ev) => { if (ev.target.matches('[data-ph]') && ev.target.files[0]) { askAI(ev.target.files[0]); ev.target.value = ''; } });
-$('edbody').addEventListener('input', (ev) => { const i = ev.target.dataset.ak; if (i && edCtx && edCtx.ai) { const k = parseInt(ev.target.value); edCtx.ai[i][1] = k > 0 ? Math.min(5000, k) : 0; xSum(); } });
-$('edbody').addEventListener('click', (ev) => { const b = ev.target.closest('[data-yd],[data-ai],[data-ax],[data-own]'); if (!b || !edCtx || !edCtx.xtra) return;
+$('edbody').addEventListener('input', (ev) => { const i = ev.target.dataset.ak; if (i && edCtx && edCtx.ai) { const k = parseInt(ev.target.value); const x = edCtx.ai[i]; x[1] = k > 0 ? Math.min(5000, k) : 0; if (x.o) x.o[1] = Math.min(5000, x[1] / (x.s || 1)); xSum(); } });
+$('edbody').addEventListener('click', (ev) => { const b = ev.target.closest('[data-yd],[data-ai],[data-ax],[data-own],[data-pt]'); if (!b || !edCtx || !edCtx.xtra) return;
+  if (b.dataset.pt) { aiPart(+b.dataset.pi, +b.dataset.pt); return; }
   if (b.dataset.own) { ownKcal(); return; }
   if (b.dataset.yd) { const c = edCtx; edCtx = null; $('ed').close(); c.m = c.ydm; addExtra(c, c.yd); } else if (b.dataset.ai) askAI(); else { edCtx.ai.splice(b.dataset.ax, 1); aiShow(); xSum(); } });
 $('edbody').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.name === 'xn') { ev.preventDefault(); ev.target.blur(); xEnter(); } }); // Enter = count it, not Save
